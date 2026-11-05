@@ -1,0 +1,509 @@
+{
+  "schema": "aquarium-firefly-composition-study-v1",
+  "author": "GPT / Codex; original plugin (C) 2026 Carinoasd",
+  "date": "2026-11-06",
+  "status": "local-art-study-not-runtime",
+  "catalog": [
+    {
+      "id": "building_shell_house",
+      "name": "贝壳小屋",
+      "origin": "candidate",
+      "file": "runtime-candidate/decor/building_shell_house.webp",
+      "sha256": "78156d1db1cfe488036b3b35b0090422bc335d35e5c6bf5fc0c25852aa49d089",
+      "geometry": {
+        "id": "building_shell_house",
+        "source_size": [
+          1024,
+          512
+        ],
+        "source_visible_bbox": [
+          172,
+          31,
+          851,
+          461
+        ],
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "visible_width_ratio": 0.21,
+        "ground_y_ratio": 0.91,
+        "preferred_x": [
+          0.25,
+          0.75
+        ],
+        "default_layer": "front",
+        "depth_band": "mid",
+        "atmosphere": {
+          "max_alpha": 0.08
+        }
+      },
+      "allowed_layers": [
+        "front"
+      ]
+    },
+    {
+      "id": "building_tide_mill",
+      "name": "潮汐风车",
+      "origin": "candidate",
+      "file": "runtime-candidate/decor/building_tide_mill.webp",
+      "sha256": "dd6174f50668ebb06f0cd157659112ec83187ebe1e9646d786a595000d7fd13f",
+      "geometry": {
+        "id": "building_tide_mill",
+        "source_size": [
+          512,
+          512
+        ],
+        "source_visible_bbox": [
+          137,
+          31,
+          375,
+          461
+        ],
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "visible_width_ratio": 0.12,
+        "ground_y_ratio": 0.8,
+        "preferred_x": [
+          0.25,
+          0.75
+        ],
+        "default_layer": "back",
+        "depth_band": "far",
+        "atmosphere": {
+          "max_alpha": 0.08
+        }
+      },
+      "allowed_layers": [
+        "back"
+      ]
+    },
+    {
+      "id": "building_star_clock",
+      "name": "星灯钟楼",
+      "origin": "candidate",
+      "file": "runtime-candidate/decor/building_star_clock.webp",
+      "sha256": "7a0a381aa8157464ce78d3a553f00fd094e8e5ea714eee2041f891d55491c5d8",
+      "geometry": {
+        "id": "building_star_clock",
+        "source_size": [
+          512,
+          512
+        ],
+        "source_visible_bbox": [
+          162,
+          31,
+          350,
+          461
+        ],
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "visible_width_ratio": 0.095,
+        "ground_y_ratio": 0.8,
+        "preferred_x": [
+          0.25,
+          0.75
+        ],
+        "default_layer": "back",
+        "depth_band": "far",
+        "atmosphere": {
+          "max_alpha": 0.08
+        }
+      },
+      "allowed_layers": [
+        "back"
+      ]
+    },
+    {
+      "id": "building_wreck_cafe",
+      "name": "沉船小馆",
+      "origin": "candidate",
+      "file": "runtime-candidate/decor/building_wreck_cafe.webp",
+      "sha256": "b45d16aa66ec51523a78a777cc091e88617a6d2a7d0fc4316f7c61d8b7acbd44",
+      "geometry": {
+        "id": "building_wreck_cafe",
+        "source_size": [
+          1024,
+          512
+        ],
+        "source_visible_bbox": [
+          95,
+          31,
+          929,
+          461
+        ],
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "visible_width_ratio": 0.27,
+        "ground_y_ratio": 0.91,
+        "preferred_x": [
+          0.25,
+          0.75
+        ],
+        "default_layer": "front",
+        "depth_band": "mid",
+        "atmosphere": {
+          "max_alpha": 0.08
+        }
+      },
+      "allowed_layers": [
+        "front"
+      ]
+    },
+    {
+      "id": "scape_moss",
+      "name": "苔绿山石",
+      "origin": "existing",
+      "file": "../../../../source/plugin/gamecenter/games/aquarium/assets/decor/scape_moss.webp",
+      "sha256": "20526df259525924a3ed541c6bcb8caf3a35aecd31a192a28ee11f257a97feb7",
+      "geometry": {
+        "id": "scape_moss",
+        "name": "苔绿山石",
+        "depth_band": "mid",
+        "ground_y_ratio": 0.84,
+        "visible_width_ratio": 0.12,
+        "default_layer": "back",
+        "allowed_layers": [
+          "back"
+        ],
+        "preferred_x": [
+          0.22,
+          0.78
+        ],
+        "placement_preference": "either_side",
+        "must_pair": false,
+        "position_is_hard_constraint": false,
+        "source_size": [
+          512,
+          512
+        ],
+        "source_visible_bbox": [
+          74,
+          31,
+          438,
+          461
+        ],
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "source_file": "decor/scape_moss.webp",
+        "atmosphere": {
+          "mode": "scene_tint_overlay",
+          "max_alpha": 0.025,
+          "desaturate": false
+        },
+        "note": "竖向山石控制高度，按真实可见边界计算"
+      },
+      "allowed_layers": [
+        "back"
+      ]
+    },
+    {
+      "id": "plant_ribbon",
+      "name": "飘带长叶",
+      "origin": "existing",
+      "file": "../../../../source/plugin/gamecenter/games/aquarium/assets/decor/plant_ribbon.webp",
+      "sha256": "5d0b131bec8e56a67c7ee15795de6cfc1b40e19c29f5fbb0ea0d0b56cae22fbc",
+      "geometry": {
+        "id": "plant_ribbon",
+        "name": "飘带长叶",
+        "depth_band": "far",
+        "ground_y_ratio": 0.79,
+        "visible_width_ratio": 0.045,
+        "default_layer": "back",
+        "allowed_layers": [
+          "back"
+        ],
+        "preferred_x": [
+          0.13,
+          0.87
+        ],
+        "placement_preference": "edge_preferred",
+        "must_pair": false,
+        "position_is_hard_constraint": false,
+        "source_size": [
+          512,
+          512
+        ],
+        "source_visible_bbox": [
+          183,
+          31,
+          328,
+          461
+        ],
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "source_file": "decor/plant_ribbon.webp",
+        "atmosphere": {
+          "mode": "scene_tint_overlay",
+          "max_alpha": 0.08,
+          "desaturate": false
+        },
+        "note": "细高叶按可见叶宽定尺寸，不按整张方图宽度放大"
+      },
+      "allowed_layers": [
+        "back"
+      ]
+    },
+    {
+      "id": "plant_lily",
+      "name": "睡莲小丛",
+      "origin": "existing",
+      "file": "../../../../source/plugin/gamecenter/games/aquarium/assets/decor/plant_lily.webp",
+      "sha256": "d1514154987cf974b1a456e01fa8d07f08d1c1a489f85ef62d702e59d17c3bf9",
+      "geometry": {
+        "id": "plant_lily",
+        "name": "睡莲小丛",
+        "depth_band": "near",
+        "ground_y_ratio": 0.94,
+        "visible_width_ratio": 0.13,
+        "default_layer": "front",
+        "allowed_layers": [
+          "front"
+        ],
+        "preferred_x": [
+          0.25,
+          0.75
+        ],
+        "placement_preference": "either_side",
+        "must_pair": false,
+        "position_is_hard_constraint": false,
+        "source_size": [
+          512,
+          512
+        ],
+        "source_visible_bbox": [
+          32,
+          135,
+          480,
+          461
+        ],
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "source_file": "decor/plant_lily.webp",
+        "atmosphere": {
+          "mode": "scene_tint_overlay",
+          "max_alpha": 0,
+          "desaturate": false
+        },
+        "note": "圆叶小花保留可读性，作为近景小件"
+      },
+      "allowed_layers": [
+        "front"
+      ]
+    },
+    {
+      "id": "trinket_crystal",
+      "name": "星晶花簇",
+      "origin": "existing",
+      "file": "../../../../source/plugin/gamecenter/games/aquarium/assets/decor/trinket_crystal.webp",
+      "sha256": "6a0417a0811ef7e43914286df1801ae8579e7d7042d30b19c91d873b7d687aa6",
+      "geometry": {
+        "id": "trinket_crystal",
+        "name": "星晶花簇",
+        "depth_band": "near",
+        "ground_y_ratio": 0.94,
+        "visible_width_ratio": 0.1,
+        "default_layer": "front",
+        "allowed_layers": [
+          "front"
+        ],
+        "preferred_x": [
+          0.28,
+          0.72
+        ],
+        "placement_preference": "either_side",
+        "must_pair": false,
+        "position_is_hard_constraint": false,
+        "source_size": [
+          512,
+          512
+        ],
+        "source_visible_bbox": [
+          74,
+          31,
+          438,
+          461
+        ],
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "source_file": "decor/trinket_crystal.webp",
+        "atmosphere": {
+          "mode": "scene_tint_overlay",
+          "max_alpha": 0,
+          "desaturate": false
+        },
+        "note": "小晶簇不放大为山石，保留原色"
+      },
+      "allowed_layers": [
+        "front"
+      ]
+    }
+  ],
+  "fish": [
+    {
+      "id": "pond_blue",
+      "file": "../../../../source/plugin/gamecenter/games/aquarium/assets/fish/pond_blue.webp",
+      "size": [
+        512,
+        512
+      ],
+      "visible_bbox": [
+        32,
+        95,
+        480,
+        416
+      ],
+      "sha256": "82f2ca6ce2db282e6e825e48ae964bc6d291fae1ba23a7d4b5e0e698bde8af07"
+    },
+    {
+      "id": "pond_peach",
+      "file": "../../../../source/plugin/gamecenter/games/aquarium/assets/fish/pond_peach.webp",
+      "size": [
+        512,
+        512
+      ],
+      "visible_bbox": [
+        32,
+        114,
+        480,
+        397
+      ],
+      "sha256": "34101e74e58c7a395ce9172dce0abd4e770183cbcff4229ea515205c8825b8c5"
+    },
+    {
+      "id": "pond_leaf",
+      "file": "../../../../source/plugin/gamecenter/games/aquarium/assets/fish/pond_leaf.webp",
+      "size": [
+        512,
+        512
+      ],
+      "visible_bbox": [
+        32,
+        183,
+        480,
+        329
+      ],
+      "sha256": "f1ae83959b755786dabd9ea864e516206b0b96ddb8d1218fee36340217560a9d"
+    },
+    {
+      "id": "pond_feather",
+      "file": "../../../../source/plugin/gamecenter/games/aquarium/assets/fish/pond_feather.webp",
+      "size": [
+        512,
+        512
+      ],
+      "visible_bbox": [
+        32,
+        66,
+        480,
+        445
+      ],
+      "sha256": "3f1846563058e60be087e4baeb6f8510af2cc775ecc2892a2011f3a5ec100813"
+    },
+    {
+      "id": "bay_silver",
+      "file": "../../../../source/plugin/gamecenter/games/aquarium/assets/fish/bay_silver.webp",
+      "size": [
+        512,
+        512
+      ],
+      "visible_bbox": [
+        32,
+        160,
+        480,
+        351
+      ],
+      "sha256": "325d553981a17eb2d450759ea7f498ce425b18a0f64a6147f77d9df20fd0399c"
+    },
+    {
+      "id": "bay_coral",
+      "file": "../../../../source/plugin/gamecenter/games/aquarium/assets/fish/bay_coral.webp",
+      "size": [
+        512,
+        512
+      ],
+      "visible_bbox": [
+        32,
+        62,
+        480,
+        449
+      ],
+      "sha256": "b41ad7e1b562e81b83e841ce0ed80808c7f3b9778ff2d5f9634481507933e412"
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "green",
+      "name": "萤光秘境",
+      "file": "runtime-candidate/background/tank_firefly_grove.webp",
+      "sha256": "d6e6fdeda917a7dc6dc31edddba15878eb7148f3181495f08d4c8326bb440e7e"
+    },
+    {
+      "id": "day",
+      "name": "原日光",
+      "file": "../../../../source/plugin/gamecenter/games/aquarium/assets/background/tank_day.webp",
+      "sha256": "36072ab2d94276fc07aeebb7f579eeb935327c5a0ce0d077dd283960aa7cd968"
+    },
+    {
+      "id": "moon",
+      "name": "原月光",
+      "file": "../../../../source/plugin/gamecenter/games/aquarium/assets/background/tank_moon.webp",
+      "sha256": "399eb63a2876532576fd52a4c56f4455150d788945c46dda0c6241e91cfafa4b"
+    }
+  ],
+  "presets": [
+    {
+      "id": "town",
+      "name": "四建筑 · 秘境小镇",
+      "back": [
+        "building_tide_mill",
+        "building_star_clock"
+      ],
+      "front": [
+        "building_shell_house",
+        "building_wreck_cafe"
+      ]
+    },
+    {
+      "id": "mixed",
+      "name": "六件混搭 · 新旧共用",
+      "back": [
+        "building_tide_mill",
+        "scape_moss",
+        "building_star_clock"
+      ],
+      "front": [
+        "building_shell_house",
+        "trinket_crystal",
+        "building_wreck_cafe"
+      ]
+    },
+    {
+      "id": "garden",
+      "name": "轻布置 · 林泉小屋",
+      "back": [
+        "plant_ribbon",
+        "building_star_clock"
+      ],
+      "front": [
+        "building_shell_house",
+        "plant_lily"
+      ]
+    }
+  ],
+  "scope": "All items are available for local art review only. No inventory, shop, saves or new creature art."
+}
