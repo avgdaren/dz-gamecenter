@@ -1,0 +1,72 @@
+{
+  "schema": "aquarium-firefly-native-architecture-style-v1",
+  "author": "GPT / Codex; original plugin (C) 2026 Carinoasd",
+  "date": "2026-11-06",
+  "status": "one-style-sample-awaiting-owner-review",
+  "tool": "built-in image_gen.imagegen",
+  "approved_background": {
+    "file": "../firefly-v1/mothers/tank_firefly_grove-v01.png",
+    "sha256": "3a03ea65936631d580dcbc651f1d8ca6b28a49ccf5e1d7141dc780f4cff51222",
+    "unchanged": true
+  },
+  "direction": "moss stone, curved aged root wood, restrained amber windows, painterly underwater forest architecture",
+  "previous_town_buildings": "retained for history; rejected as the architecture fit for this background",
+  "items": [
+    {
+      "role": "style-sample",
+      "file": "mothers/building_glowroot_cottage-v01.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "transparent_fraction": 0.5200322469075521,
+      "visible_bbox_alpha16": [
+        42,
+        172,
+        1490,
+        871
+      ],
+      "bytes": 2275845,
+      "sha256": "f6f42b0199d0aedd8df7c361db167cefedd517283a8026b82eeaea0767e6b6e0",
+      "source_tool_file": "exec-61504c2e-ca37-4d50-92b3-e8401f9053a7.png",
+      "source_bytes_unchanged": true
+    },
+    {
+      "role": "conceptual-context-preview",
+      "file": "previews/glowroot-cottage-context-v01.png",
+      "size": [
+        1585,
+        992
+      ],
+      "mode": "RGB",
+      "alpha_range": [
+        255,
+        255
+      ],
+      "transparent_fraction": 0.0,
+      "visible_bbox_alpha16": [
+        0,
+        0,
+        1585,
+        992
+      ],
+      "bytes": 2175481,
+      "sha256": "1f6a286853f15046cb89b0fc246241e37ed66693ed7434cd5ded5ffbfb279cb9",
+      "source_tool_file": "exec-e4f9d7e6-714a-49d9-87c8-ff20cfa5e994.png",
+      "source_bytes_unchanged": true
+    }
+  ],
+  "runtime_ready": false,
+  "pricing": "previous four-building bundle pricing is historical, not a quote for the new set",
+  "limits": [
+    "Single new building sample only; full set not made",
+    "Context image is an imagegen concept composite, not an exact-pixel game screenshot",
+    "Transparent source alpha is not yet normalized or edge-cleaned for runtime",
+    "No shop, configuration, deployment or player data changes"
+  ]
+}
