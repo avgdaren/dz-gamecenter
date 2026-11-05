@@ -2,7 +2,7 @@
   "schema": "aquarium-firefly-native-architecture-style-v1",
   "author": "GPT / Codex; original plugin (C) 2026 Carinoasd",
   "date": "2026-11-06",
-  "status": "one-style-sample-awaiting-owner-review",
+  "status": "approved-style-four-building-set-candidate",
   "tool": "built-in image_gen.imagegen",
   "approved_background": {
     "file": "../firefly-v1/mothers/tank_firefly_grove-v01.png",
@@ -13,7 +13,7 @@
   "previous_town_buildings": "retained for history; rejected as the architecture fit for this background",
   "items": [
     {
-      "role": "style-sample",
+      "role": "building-style-approved",
       "file": "mothers/building_glowroot_cottage-v01.png",
       "size": [
         1536,
@@ -34,7 +34,91 @@
       "bytes": 2275845,
       "sha256": "f6f42b0199d0aedd8df7c361db167cefedd517283a8026b82eeaea0767e6b6e0",
       "source_tool_file": "exec-61504c2e-ca37-4d50-92b3-e8401f9053a7.png",
-      "source_bytes_unchanged": true
+      "source_bytes_unchanged": true,
+      "id": "building_glowroot_cottage",
+      "name": "萤根小筑",
+      "owner_review": "style and background fit approved; runtime alpha/export not yet accepted"
+    },
+    {
+      "id": "building_mosswheel_mill",
+      "name": "苔轮水坊",
+      "role": "building-candidate",
+      "file": "mothers/building_mosswheel_mill-v01.png",
+      "size": [
+        1374,
+        1145
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_fraction": 0.5089541897878886,
+      "visible_bbox_alpha16": [
+        48,
+        157,
+        1334,
+        997
+      ],
+      "bytes": 1958177,
+      "sha256": "c1d32f32e56d169ec9b4fdef3ff5ba6525e2bf2ffccb61fa0c368eb253b532f0",
+      "source_tool_file": "exec-2e3062c2-f46a-43d8-bbe5-39097a0a013a.png",
+      "source_bytes_unchanged": true,
+      "owner_review": "same approved style; new individual building awaits review"
+    },
+    {
+      "id": "building_fernlight_watchtower",
+      "name": "蕨光望楼",
+      "role": "building-candidate",
+      "file": "mothers/building_fernlight_watchtower-v01.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "transparent_fraction": 0.6181894938151041,
+      "visible_bbox_alpha16": [
+        148,
+        35,
+        873,
+        1432
+      ],
+      "bytes": 2203372,
+      "sha256": "4ebcbbb440c9146c52b13d3abce0f765b2d004644dcd78f2a9c9a101f2569325",
+      "source_tool_file": "exec-c280b27e-0161-415e-ae7c-9f8ea18f9302.png",
+      "source_bytes_unchanged": true,
+      "owner_review": "same approved style; new individual building awaits review"
+    },
+    {
+      "id": "building_vineleaf_pavilion",
+      "name": "藤叶小亭",
+      "role": "building-candidate",
+      "file": "mothers/building_vineleaf_pavilion-v01.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "transparent_fraction": 0.6072317759195963,
+      "visible_bbox_alpha16": [
+        45,
+        130,
+        1498,
+        900
+      ],
+      "bytes": 2180223,
+      "sha256": "7b96943c257a369c02d88178ec1699d0f3e87d59374eb7b52ea1b1cc32829957",
+      "source_tool_file": "exec-fd4c1268-63af-46ed-b0c3-59a58979fce7.png",
+      "source_bytes_unchanged": true,
+      "owner_review": "same approved style; new individual building awaits review"
     },
     {
       "role": "conceptual-context-preview",
@@ -59,14 +143,72 @@
       "sha256": "1f6a286853f15046cb89b0fc246241e37ed66693ed7434cd5ded5ffbfb279cb9",
       "source_tool_file": "exec-e4f9d7e6-714a-49d9-87c8-ff20cfa5e994.png",
       "source_bytes_unchanged": true
+    },
+    {
+      "id": "firefly_native_set_context",
+      "name": "萤光秘境四建筑整套效果图",
+      "role": "full-set-conceptual-context-preview",
+      "file": "previews/firefly-native-set-context-v01.png",
+      "size": [
+        1585,
+        992
+      ],
+      "mode": "RGB",
+      "alpha_range": [
+        255,
+        255
+      ],
+      "transparent_fraction": 0.0,
+      "visible_bbox_alpha16": [
+        0,
+        0,
+        1585,
+        992
+      ],
+      "bytes": 2428613,
+      "sha256": "2caccba3b87d538baff321b417bfa25412cf2631e593e8e63cae6927b9f0cfc8",
+      "source_tool_file": "exec-87743a66-5e51-48e9-8729-457f5b92167c.png",
+      "source_bytes_unchanged": true
     }
   ],
   "runtime_ready": false,
   "pricing": "previous four-building bundle pricing is historical, not a quote for the new set",
   "limits": [
-    "Single new building sample only; full set not made",
-    "Context image is an imagegen concept composite, not an exact-pixel game screenshot",
-    "Transparent source alpha is not yet normalized or edge-cleaned for runtime",
-    "No shop, configuration, deployment or player data changes"
-  ]
+    "Four mother-image candidates and one full-set conceptual composite made; only the cottage style has owner approval",
+    "Context images are imagegen concept composites, not exact-pixel game screenshots",
+    "Transparent source alpha is not yet normalized or fully edge-cleaned for runtime",
+    "No WebP or 128px export, shop/configuration/deployment/player-data change; new set has no approved price"
+  ],
+  "style_approval": {
+    "date": "2026-11-06",
+    "user_quote": "这个风格没问题，非常契合",
+    "scope": "Glowroot Cottage style and background pairing; new buildings and full-set composition remain candidates"
+  },
+  "theme_members": [
+    "tank_firefly_grove",
+    "building_glowroot_cottage",
+    "building_mosswheel_mill",
+    "building_fernlight_watchtower",
+    "building_vineleaf_pavilion"
+  ],
+  "counts": {
+    "buildings": 4,
+    "context_previews": 2,
+    "new_buildings_this_round": 3
+  },
+  "purchase_plan": {
+    "status": "proposal-not-active",
+    "background_and_buildings_individually_owned": true,
+    "individual_purchase": true,
+    "bundle_discount_on_missing_items": true,
+    "cross_theme_mixing": true,
+    "price_approved": false,
+    "quote": null,
+    "old_town_prices_not_applicable": true
+  },
+  "qc": {
+    "light_dark_contact": "qc/four-buildings-light-dark-v01.png",
+    "result": "all four main PNGs decoded; visible openings retained in small opaque composites; no obvious neon edge in those composites",
+    "limit": "not a 1:1 edge acceptance or final runtime export review"
+  }
 }
