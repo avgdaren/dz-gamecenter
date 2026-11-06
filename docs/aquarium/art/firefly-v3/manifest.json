@@ -3,6 +3,12 @@
   "author": "GPT / Codex; original plugin (C) 2026 Carinoasd",
   "date": "2026-11-06",
   "status": "14-item-diverse-theme-art-candidate-not-runtime",
+  "preset_proposal": {
+    "file": "presets.json",
+    "guide": "PRESETS.md",
+    "count": 4,
+    "runtime_ready": false
+  },
   "tool": "built-in image_gen.imagegen",
   "direction": "approved underwater forest materials; diverse functions and silhouettes; ordinary decorative plants, hardscape and small props",
   "requested_change": "Owner found the four roofed buildings repetitive and requested more types plus ordinary decorations for a complete themed aquarium",
