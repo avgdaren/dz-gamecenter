@@ -121,9 +121,18 @@ class gamecenter_view {
 			}
 			// 1.5.0：獨立記錄的遊戲（天使讨伐令；1.6.0 加天使水族馆）：不進排行、不發積分，卡片只放介紹與開始鈕
 			if(($alone = gamecenter_core::standalone($g)) !== '') {
-				list($sub, $fact) = $alone === 'aquarium'
-					? ['放置养成 · 服务端存档', '独立存档：离线也会继续自动钓鱼，金币只在缸内使用，不进排行榜、不发积分']
-					: ['单人或双人合作 · 服务端结算', '独立记录：保存每人最近十次讨伐，不进排行榜、不发积分'];
+				if($alone === 'aquarium') {
+					$sub = '放置养成 · 服务端存档';
+					$fact = '独立存档：离线也会继续自动钓鱼，金币只在缸内使用，不进排行榜、不发积分';
+				} else {
+					$plays = null;
+					if($alone === 'raid') {
+						require_once __DIR__.'/raid.php';
+						$plays = (new gamecenter_raid())->started_count();
+					}
+					$sub = '单人或双人合作'.($plays !== null ? ' · 已玩 '.$plays.' 局' : '').' · 服务端结算';
+					$fact = '独立记录：保存每人最近十次讨伐，不进排行榜、不发积分';
+				}
 				$h .= '<div class="gc-card"><a class="gc-card-head" href="'.self::game_url($g).'">'.self::icon($g).'<div><h3>'.self::e($g['m']['name']).'</h3>'
 					.'<div class="gc-muted">'.$sub.'</div></div></a>'
 					.'<p class="gc-intro">'.self::e($g['m']['intro']).'</p><ul class="gc-facts">'
