@@ -326,5 +326,14 @@ final class gamecenter_raid {
         }); }
         return count($rows);
     }
+    /** 全站已开战讨伐局数（started_ms > 0）；查询不可用时返回 null，不冒充 0。 */
+    public function started_count(): ?int {
+        try {
+            return $this->db->started_count();
+        } catch(Throwable $e) {
+            if(function_exists('runlog')) { runlog('gamecenter_raid', 'started count failed; code='.(int)$e->getCode()); }
+            return null;
+        }
+    }
 }
 

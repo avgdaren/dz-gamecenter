@@ -43,7 +43,7 @@ function boot(stage, api) {
 <p class="boss-line" data-gcr="boss-line">你选择一人面对魔女，还是和伙伴一起挑战魔女？</p></div>
 </section>
 <p data-gcr="round-feedback" class="round-feedback" role="status" aria-live="polite">尚无已结算回合。</p>
-<section data-gcr="result" class="result" hidden aria-live="polite"><h2 data-gcr="result-title"></h2><p data-gcr="result-text"></p><button data-gcr="again" class="primary">再来一局</button><button data-gcr="again-duo">邀请好友</button><button data-gcr="result-history" class="quiet">查看记录</button></section>
+<section data-gcr="result" class="result" hidden aria-live="polite"><h2 data-gcr="result-title"></h2><p data-gcr="result-text"></p><p data-gcr="result-advice" hidden></p><button data-gcr="again" class="primary">再来一局</button><button data-gcr="again-duo">邀请好友</button><button data-gcr="result-history" class="quiet">查看记录</button></section>
 <section data-gcr="players" class="players" aria-label="玩家行动"></section>
 
 <section class="journal"><h3>战斗记录 <span data-gcr="log-count"></span></h3><ol data-gcr="logs" reversed></ol></section>
@@ -266,6 +266,53 @@ function boot(stage, api) {
     if(nextMode) return send({op:'create',mode:nextMode});
     return resumeQueued();
   }
+  function guardHint(target) {
+    const {preview, hp, mode} = state;
+    if(state.status !== 1 || preview.kind !== 2) return '';
+    if(!preview.targets.includes(target)) {
+      return `本轮重击点名${preview.targets.map(slot).join('、')}，守护被点名的目标才能抓住破绽。`;
+    }
+    const reduced = Math.ceil(preview.damage / 5);
+    if(hp[target] <= reduced) {
+      return `守护后仍会受到 ${reduced} 点伤害，目标至少需要 ${reduced + 1} 点生命才能撑过重击。`;
+    }
+    const reward = `守护后只受 ${reduced} 点伤害。挡住并存活，下轮回气攻击可打 20 点。`;
+    return mode === 'solo' ? reward + '两轮仍能打出 20 点，还能少掉血。' : reward;
+  }
+  function defeatAdvice(s) {
+    const history = s.history;
+    const last = history[history.length - 1];
+    if(!last || s.reason === 'retreated') {
+      return '下次可以先留意重击：守护被点名的目标并存活，下轮回气攻击可打 20 点。';
+    }
+
+    const guarded = (row, target) => row.actions.some(action => action?.kind === 'guard' && action.target === target);
+    if(s.reason === 'knockout' && last.preview.kind === 2) {
+      const target = last.preview.targets.find(i => last.hp[i] === 0);
+      if(target !== undefined) {
+        const reduced = Math.ceil(last.preview.damage / 5);
+        return guarded(last, target)
+          ? `第 ${last.round} 轮守护后仍受 ${reduced} 点重击。下次可在重击前先恢复，至少留 ${reduced + 1} 点生命再挡。`
+          : `第 ${last.round} 轮倒在重击。下次守护被点名的目标，可把 ${last.preview.damage} 点伤害降到 ${reduced} 点。`;
+      }
+    }
+
+    const missedBreak = history.find((row, i) =>
+      row.preview.kind === 3 && history[i - 1]?.exposed && row.actions.some(action => action && action.kind !== 'attack')
+    );
+    if(missedBreak) {
+      return `第 ${missedBreak.round} 轮幽月回气时露出了破绽。下次手上还能行动时，优先抓住这一轮打出 20 点。`;
+    }
+
+    const missedGuard = history.find(row => row.preview.kind === 2 && row.preview.targets.some(i => !guarded(row, i)));
+    if(missedGuard) {
+      return `第 ${missedGuard.round} 轮重击的目标没有受到守护。下次先替被点名的目标减伤，撑过去就能抓住回气破绽。`;
+    }
+
+    return s.reason === 'round_limit'
+      ? `幽月还剩 ${s.boss} 点生命。下次试试把恢复安排在普通轮，把破绽轮留给攻击。`
+      : '下次在重击前留一点生命，再守护被点名的目标。血量吃紧时可以提前恢复。';
+  }
   function renderPlayers() {
     const oldFocus = document.activeElement?.dataset.focus;
     $('players').replaceChildren();
@@ -283,7 +330,7 @@ function boot(stage, api) {
       card.append(make('p', 'intent', status));
       if(i!==state.seat) {$('players').append(card);return;}
       const row = make('div', 'choices'); row.setAttribute('role','group'); row.setAttribute('aria-label',`${slot(i)}行动`);
-      for(const [kind, text, detail] of [['attack','攻击',state.exposed && state.preview.kind === 3 ? '造成 20 伤害' : '造成 10 伤害'], ['guard','守护','减伤至 1/5'], ['heal','恢复','治疗 28 生命']]) {
+      for(const [kind, text, detail] of [['attack','攻击',state.exposed && state.preview.kind === 3 ? '造成 20 伤害' : '造成 10 伤害'], ['guard','守护',state.status === 1 && state.preview.kind === 2 ? '挡重击换 20 伤' : '减伤至 1/5'], ['heal','恢复','治疗 28 生命']]) {
         const btn = make('button', '', text); btn.append(make('small', '', detail)); btn.dataset.kind = kind; btn.dataset.focus = `${i}-${kind}`;
         btn.setAttribute('aria-pressed', String((choices[i]?.kind || locked?.kind) === kind));
         btn.dataset.invalid = String(kind === 'heal' && (state.pots[i] === 0 || !state.hp.some((v,j) => active(j) && v < 40)));
@@ -304,6 +351,10 @@ function boot(stage, api) {
         select.addEventListener('change', () => { choices[i].target = Number(select.value); renderPlayers(); controls(); });
       }
       targetRow.append(select); card.append(targetRow);
+      if(choice?.kind === 'guard') {
+        const hint = guardHint(choice.target);
+        if(hint) card.append(make('small', '', hint));
+      }
       if(choice?.kind === 'heal') {
         const target = choice.target;
         const duplicate = state.intents.some((a,j) => j !== i && a?.kind === 'heal' && a.target === target);
@@ -327,7 +378,8 @@ function boot(stage, api) {
     if(freshLanding){
       $('empty').hidden=false;$('battle').hidden=true;$('result').hidden=true;$('room-panel').hidden=true;$('room-note').hidden=true;$('current').hidden=true;
       root.querySelector('.join-form').hidden=false;$('join-code').hidden=false;$('join').hidden=false;
-      for(const id of ['boss-hp','preview-name','preview-text','result-text','result-title'])$(id).textContent='';
+      for(const id of ['boss-hp','preview-name','preview-text','result-text','result-title','result-advice'])$(id).textContent='';
+      $('result-advice').hidden=true;
       $('players').replaceChildren();$('logs').replaceChildren();face.reset();return;
     }
     $('empty').hidden=!!state; $('battle').hidden=!state || state.status===0 || state.status===4;
@@ -357,7 +409,7 @@ function boot(stage, api) {
     root.querySelector('.forecast').classList[state.status===1&&p.kind===2?'add':'remove']('is-heavy');
     $('preview-text').textContent = p.kind === 3 ? (state.status===1?'本轮回气，可全力进攻。幽月本轮不会攻击。':'幽月正在回气，本轮不会攻击。') :
       `幽月将攻击${p.targets.map(slot).join('、')}：${p.damage} 伤害；守护后为 ${Math.ceil(p.damage/5)}。`;
-    $('weakness').textContent = state.status !== 1 ? '' : state.exposed && p.kind === 3 ? '破绽！本轮攻击造成 20 伤害。' : p.kind === 2 ? '成功守护重击并存活，下轮将出现破绽。' : '';
+    $('weakness').textContent = state.status !== 1 ? '' : state.exposed && p.kind === 3 ? '破绽！本轮攻击造成 20 伤害。' : p.kind === 2 ? '挡下重击并存活，下轮回气攻击可打 20 点。' : '';
     root.querySelector('.arena').className='arena'+(state.status===1 && state.exposed && p.kind===3?' has-weakness':'')+(p.phase===2?' phase-two':'')+(state.status===3?' is-defeated':'')+(state.status===1?' is-active':'');
     $('phase-banner').hidden=p.phase!==2;
     $('boss-line').textContent = state.status === 2 ? (state.mode === 'solo' ? '这一次，算你赢了。' : '这一次，算你们赢了。') :
@@ -371,6 +423,9 @@ function boot(stage, api) {
       $('result-title').textContent = state.status === 2 ? '讨伐成功' : '挑战结束';
       const alive = state.hp.filter((v,i) => v > 0 && !state.left[i]).length;
       $('result-text').textContent = `${reasons[state.reason] || ''} 共 ${state.history.length} 回合，生还 ${alive} 人。`;
+      const advice = state.status === 3 ? defeatAdvice(state) : '';
+      $('result-advice').textContent = advice;
+      $('result-advice').hidden = !advice;
     }
     $('again').textContent=state.mode==='solo'?'再来一局 · 独自挑战':'再来一局 · 邀请好友';
     renderPlayers();

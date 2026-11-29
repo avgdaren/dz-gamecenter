@@ -66,4 +66,11 @@ class gamecenter_raid_store {
         $this->query('UPDATE %t SET slot1_uid=%d,slot1_name=%s,started_ms=%d,status=%d,round_no=%d,version=%d,deadline_ms=%d,state_json=%s,result_json=%s,updated_ms=%d,ended_ms='.($r['ended_ms'] === null ? 'NULL' : (string)(int)$r['ended_ms']).' WHERE id=%d',
             ['gamecenter_raid_room',$r['slot1_uid'],$r['slot1_name'],$r['started_ms'],$r['status'],$r['round_no'],$r['version'],$r['deadline_ms'],$r['state_json'],$r['result_json'],$r['updated_ms'],$r['id']]);
     }
+    public function started_count(): int {
+        $row = $this->first('SELECT COUNT(*) AS n FROM %t WHERE started_ms>0', ['gamecenter_raid_room']);
+        if(!isset($row['n']) || !preg_match('/^[0-9]+$/D', (string)$row['n'])) {
+            throw new RuntimeException('cannot read raid started count');
+        }
+        return (int)$row['n'];
+    }
 }
