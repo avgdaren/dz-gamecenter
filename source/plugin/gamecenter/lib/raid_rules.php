@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 final class gamecenter_raid_rules {
     public const VERSION = 'raid-v3-solo110-p4-duo150-r18';
+    public const RUSH_VERSION = 'raid-v4-rush';
     public const V2_VERSION = 'raid-v2-solo110-p4-duo150';
     public const LEGACY_VERSION = 'raid-v1-p1-balanced';
     public static function config(string $version): array {
@@ -14,6 +15,7 @@ final class gamecenter_raid_rules {
             self::LEGACY_VERSION => ['solo_hp'=>120,'duo_hp'=>130,'solo_potions'=>3,'solo_round_limit'=>16,'duo_round_limit'=>16],
             self::V2_VERSION => ['solo_hp'=>110,'duo_hp'=>150,'solo_potions'=>4,'solo_round_limit'=>16,'duo_round_limit'=>16],
             self::VERSION => ['solo_hp'=>110,'duo_hp'=>150,'solo_potions'=>4,'solo_round_limit'=>18,'duo_round_limit'=>16],
+            self::RUSH_VERSION => ['solo_hp'=>110,'duo_hp'=>150,'solo_potions'=>4,'solo_round_limit'=>15,'duo_round_limit'=>16],
             default => throw new InvalidArgumentException('rules_version'),
         };
     }
@@ -23,7 +25,7 @@ final class gamecenter_raid_rules {
     public static function initial(string $mode, int $now, string $rulesVersion = self::VERSION): array {
         $config=self::config($rulesVersion);
         $limit=$mode==='solo'?$config['solo_round_limit']:$config['duo_round_limit'];
-        if(!in_array($mode, ['solo', 'duo'], true) || $now < 0 || $now > PHP_INT_MAX - self::TURN_MS * ($limit+1)) {
+        if(!in_array($mode, ['solo', 'duo'], true) || ($rulesVersion === self::RUSH_VERSION && $mode !== 'solo') || $now < 0 || $now > PHP_INT_MAX - self::TURN_MS * ($limit+1)) {
             throw new InvalidArgumentException('mode');
         }
         $n = $mode === 'solo' ? 1 : 2;
@@ -44,9 +46,14 @@ final class gamecenter_raid_rules {
     public static function normalize(array $s): array {
         if(!is_string($s['rules_version'] ?? null)) { throw new InvalidArgumentException('rules_version'); }
         $config=self::config($s['rules_version']);
-        if(!in_array($s['mode'] ?? null,['solo','duo'],true)) { throw new InvalidArgumentException('state'); }
-        $limit=$s['mode']==='solo'?$config['solo_round_limit']:$config['duo_round_limit'];
-        if(!array_key_exists('round_limit',$s) && $s['rules_version']!==self::VERSION) { $s['round_limit']=$limit; }
+        $mode = $s['mode'] ?? null;
+        if(!in_array($mode,['solo','duo'],true) || ($s['rules_version'] === self::RUSH_VERSION && $mode !== 'solo')) {
+            throw new InvalidArgumentException('state');
+        }
+        $limit=$mode==='solo'?$config['solo_round_limit']:$config['duo_round_limit'];
+        if(!array_key_exists('round_limit',$s) && in_array($s['rules_version'],[self::V2_VERSION,self::LEGACY_VERSION],true)) {
+            $s['round_limit']=$limit;
+        }
         if(($s['round_limit'] ?? null)!==$limit) { throw new InvalidArgumentException('state'); }
         return $s;
     }
@@ -54,7 +61,7 @@ final class gamecenter_raid_rules {
     /** All external serialized states must be validated before use, including version. */
     public static function validate(array $s): void {
         $s=self::normalize($s);
-        if(($s['schema'] ?? null) !== 1 || !in_array($s['rules_version'] ?? null,[self::VERSION,self::V2_VERSION,self::LEGACY_VERSION],true)) {
+        if(($s['schema'] ?? null) !== 1 || !in_array($s['rules_version'] ?? null,[self::VERSION,self::RUSH_VERSION,self::V2_VERSION,self::LEGACY_VERSION],true)) {
             throw new InvalidArgumentException('rules_version');
         }
         $config=self::config($s['rules_version']);

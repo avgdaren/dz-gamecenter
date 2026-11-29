@@ -26,7 +26,7 @@ final class gamecenter_raid {
             'round'=>'本轮已结算，请根据新预告行动。','locked'=>'本轮已经确认，不能改选。',
             'actor'=>'你已倒地、离场或正在撤退。','heal'=>'恢复次数已用完，或目标仍是满血。',
             'target'=>'目标不能接受这次行动。','conflict'=>'房间状态已变化，正在自动更新，请稍后重试。',
-            'rate'=>'创建房间过于频繁，请稍后再试。','upgrade'=>'请管理员先升级游戏中心。',
+            'rush_locked'=>'通关一次后可开启速讨。','rate'=>'创建房间过于频繁，请稍后再试。','upgrade'=>'请管理员先升级游戏中心。',
             'busy'=>'服务暂时繁忙，请稍后重试。'];
         return ['ok'=>0,'code'=>$code,'msg'=>$messages[$code] ?? $messages['busy'],
             'server_ms'=>$this->now(),'snapshot'=>$r ? $this->snapshot($r,$uid) : null];
@@ -192,13 +192,17 @@ final class gamecenter_raid {
         if(!$allowed) { return $this->error('permission'); }
         if(strlen(serialize($data)) > 4096) { return $this->error('input'); }
         foreach($data as $key=>$v) {
-            if(!is_scalar($v) || !in_array($key,['action','mode','room','round','kind','target','expected_version','request_id','formhash','client_version'],true)) {
+            if(!is_scalar($v) || !in_array($key,['action','mode','room','round','kind','target','expected_version','request_id','formhash','client_version','bounty'],true)) {
                 return $this->error('input');
             }
         }
         if(($data['client_version'] ?? '') !== self::CLIENT) { return $this->error('client'); }
         $action=(string)($data['action'] ?? '');
-        if(!in_array($action,['create','join','current','state','act','retreat','cancel','history'],true)) { return $this->error('input'); }
+        if(!in_array($action,['create','join','current','state','act','retreat','cancel','history','rush_status'],true)) { return $this->error('input'); }
+        if(array_key_exists('bounty',$data) &&
+            ($action !== 'create' || ($data['mode'] ?? '') !== 'solo' || $data['bounty'] !== 'rush')) {
+            return $this->error('input');
+        }
         $code=strtoupper((string)($data['room'] ?? '')); $rid=(string)($data['request_id'] ?? '');
         if(in_array($action,['join','state','act','retreat','cancel'],true) && !preg_match('/\A[A-F0-9]{12}\z/',$code)) { return $this->error('input'); }
         $writes=in_array($action,['create','join','act','retreat','cancel'],true);
@@ -207,6 +211,7 @@ final class gamecenter_raid {
         if($action === 'create') {
             if(!in_array($data['mode'] ?? '',['solo','duo'],true)) { return $this->error('input'); }
             $params['mode']=$data['mode'];
+            if(isset($data['bounty'])) { $params['bounty']=$data['bounty']; }
         }
         if($action === 'act') {
             $round=self::integer($data['round'] ?? null,1,18); $target=self::integer($data['target'] ?? null,-1,1);
@@ -222,6 +227,7 @@ final class gamecenter_raid {
             if($action === 'create') { return $this->create($uid,$name,$rid,$params); }
             if($action === 'join') { return $this->join($uid,$name,$code,$rid,$params); }
             if($action === 'history') { return $this->history($uid); }
+            if($action === 'rush_status') { return $this->ok(null,$uid,['can_rush'=>$this->canRush($uid)]); }
             return $this->db->transaction(function() use($uid,$action,$code,$rid,$params) {
                 if($action === 'current') {
                     $p=$this->db->first('SELECT room_id FROM %t WHERE uid=%d',['gamecenter_raid_member',$uid]);
@@ -253,6 +259,19 @@ final class gamecenter_raid {
             return $this->error((int)$e->getCode() === 1146 ? 'upgrade' : 'busy') + ['retryable'=>1];
         }
     }
+    private function canRush(int $uid): bool {
+        foreach(['slot0_uid','slot1_uid'] as $seat=>$column) {
+            $wins=$this->db->rows('SELECT state_json FROM %t WHERE '.$column.'=%d AND status=%d',
+                ['gamecenter_raid_room',$uid,gamecenter_raid_rules::WON]);
+            foreach($wins as $win) {
+                $state=json_decode($win['state_json'],true,32);
+                if(($state['status'] ?? null) === gamecenter_raid_rules::WON && ($state['left'][$seat] ?? true) === false) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
     private function create(int $uid, string $name, string $rid, array $params): array {
         return $this->db->transaction(function() use($uid,$name,$rid,$params) {
             $p=$this->pointer($uid);
@@ -268,12 +287,15 @@ final class gamecenter_raid {
             $now=$this->now();
             $rate=$this->db->first('SELECT COUNT(*) AS n FROM %t WHERE creator_uid=%d AND created_ms>%d',['gamecenter_raid_room',$uid,$now-600000]);
             if((int)$rate['n'] >= 30) { return $this->error('rate'); }
-            $s=gamecenter_raid_rules::initial($params['mode'],$now);
+            $rush=isset($params['bounty']);
+            if($rush && !$this->canRush($uid)) { return $this->error('rush_locked'); }
+            $rulesVersion=$rush ? gamecenter_raid_rules::RUSH_VERSION : gamecenter_raid_rules::VERSION;
+            $s=gamecenter_raid_rules::initial($params['mode'],$now,$rulesVersion);
             if($params['mode'] === 'duo') { $s['status']=0; $s['deadline_ms']=$now+self::WAIT_MS; }
             $r=$this->pack(['state'=>$s,'created_ms'=>$now,'started_ms'=>$params['mode'] === 'solo' ? $now : 0]);
             $code=strtoupper(bin2hex(random_bytes(6)));
             $this->db->query('INSERT INTO %t (code,creator_uid,creator_name,slot0_uid,create_request,mode,rules_version,status,round_no,version,deadline_ms,state_json,result_json,created_ms,started_ms,updated_ms) VALUES (%s,%d,%s,%d,%s,%s,%s,%d,1,1,%d,%s,%s,%d,%d,%d)',
-                ['gamecenter_raid_room',$code,$uid,$name,$uid,$rid,$params['mode'],gamecenter_raid_rules::VERSION,$s['status'],$s['deadline_ms'],$r['state_json'],'{}',$now,$r['started_ms'],$now]);
+                ['gamecenter_raid_room',$code,$uid,$name,$uid,$rid,$params['mode'],$s['rules_version'],$s['status'],$s['deadline_ms'],$r['state_json'],'{}',$now,$r['started_ms'],$now]);
             $id=(int)DB::insert_id();
             $this->db->query('UPDATE %t SET room_id=%d WHERE uid=%d',['gamecenter_raid_member',$id,$uid]);
             $r=$this->lock('',$id);

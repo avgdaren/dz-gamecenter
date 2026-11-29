@@ -32,7 +32,7 @@ function boot(stage, api) {
 <div data-gcr="message" role="status" aria-live="polite">选择一种模式开始挑战。</div>
 <p data-gcr="connection" class="connection" aria-live="off">正在连接论坛…</p>
 <div data-gcr="retry-box" hidden><p>上一次操作的结果尚未确认。重试会沿用同一请求，不会重复扣恢复次数。</p><button data-gcr="retry">重试上次操作</button></div>
-<div data-gcr="empty" class="empty"><span>☾</span><h2>蚀月魔女 · 幽月，正在等待挑战者</h2><p>每轮先看预告，再选择攻击、守护或恢复。重击后抓住破绽，是胜负的关键。</p><div class="empty-actions"><button class="primary" data-gcr="empty-start">开始游戏</button><button data-gcr="empty-duo">邀请好友 · 合作</button></div></div>
+<div data-gcr="empty" class="empty"><span>☾</span><h2>蚀月魔女 · 幽月，正在等待挑战者</h2><p>每轮先看预告，再选择攻击、守护或恢复。重击后抓住破绽，是胜负的关键。</p><div class="empty-actions"><button class="primary" data-gcr="empty-start">开始游戏</button><button data-gcr="empty-duo">邀请好友 · 合作</button><button data-gcr="rush-start" hidden>速讨 · 15 轮</button></div></div>
 <div data-gcr="battle" hidden>
 <p class="turn-help">每轮有 30 秒选择行动；你和队友都确认后立即结算。没选时会自动守护自己。</p>
 <p data-gcr="idle-hint" class="idle-hint" role="status" hidden></p>
@@ -43,7 +43,7 @@ function boot(stage, api) {
 <p class="boss-line" data-gcr="boss-line">你选择一人面对魔女，还是和伙伴一起挑战魔女？</p></div>
 </section>
 <p data-gcr="round-feedback" class="round-feedback" role="status" aria-live="polite">尚无已结算回合。</p>
-<section data-gcr="result" class="result" hidden aria-live="polite"><h2 data-gcr="result-title"></h2><p data-gcr="result-text"></p><p data-gcr="result-advice" hidden></p><button data-gcr="again" class="primary">再来一局</button><button data-gcr="again-duo">邀请好友</button><button data-gcr="result-history" class="quiet">查看记录</button></section>
+<section data-gcr="result" class="result" hidden aria-live="polite"><h2 data-gcr="result-title"></h2><p data-gcr="result-text"></p><p data-gcr="result-advice" hidden></p><button data-gcr="again" class="primary">再来一局</button><button data-gcr="again-duo">邀请好友</button><button data-gcr="rush-again" hidden>速讨 · 15 轮</button><button data-gcr="copy-report" class="quiet" hidden>复制战报</button><button data-gcr="result-history" class="quiet">查看记录</button><label data-gcr="report-fallback" hidden>战报 <input data-gcr="report-text" type="text" readonly></label></section>
 <section data-gcr="players" class="players" aria-label="玩家行动"></section>
 
 <section class="journal"><h3>战斗记录 <span data-gcr="log-count"></span></h3><ol data-gcr="logs" reversed></ol></section>
@@ -74,6 +74,7 @@ function boot(stage, api) {
     locked:'该席位已经确认，不能修改。', due:'本轮时间已到，正在更新。', generation:'已经开启新局，请查看最新状态。',
     ended:'本局已经结束。', request_conflict:'请求内容冲突，请刷新。', input:'输入无效。', internal:'暂时无法连接，请稍后重试。'};
   let state = null, generation = 0, token = '', offset = 0, busy = false, pending = null;
+  let canRush = false;
   let signature = '', selectionRound = '', choices = {}, lastSuccess = null;
   const feedback = new globalThis.RaidFeedback();
   const music = new globalThis.RaidMusic(musicButton,new URL('assets/battle.mp3?v=0.1.4',assetBase).href,new URL('assets/battle-phase2.mp3?v=0.1.4',assetBase).href);
@@ -169,6 +170,10 @@ function boot(stage, api) {
     $('empty-duo').disabled=disabled || (occupied&&state.leaving[state.seat]);
     $('empty-start').textContent=occupied?'继续讨伐':'开始游戏';
     $('empty-duo').textContent=occupied?'放弃并开新局':'邀请好友 · 合作';
+    for(const id of ['rush-start','rush-again']) {
+      $(id).hidden=!canRush || !!occupied;
+      $(id).disabled=disabled || !canRush || !!occupied;
+    }
     $('join').disabled=disabled || occupied;
     $('current').disabled=busy || !uid;
     $('retry').disabled=busy || !pending || !uid || blocked;
@@ -200,6 +205,7 @@ function boot(stage, api) {
     const batch=feedback.observe(data.snapshot,data.snapshot?.room || 'empty');
     token='forum'; generation=data.snapshot?.room || ''; offset=data.server_ms-Date.now();
     state=data.snapshot;
+    if(state?.seat>=0 && state.left[state.seat]===false && (state.status===2 || isRush(state))) canRush=true;
     music.setActive(!freshLanding && state?.status===1,state?.preview?.phase===2?2:1);
     const next = state ? `${generation}:${state.version}` : 'empty';
     if(next !== signature) {
@@ -237,7 +243,18 @@ function boot(stage, api) {
     const first=!token; busy=true; clearTimeout(pollTimer); controls();
     try {
       const data=await exchange(historyRoom?{op:'state',room:historyRoom}:{op:'current'});
-      if(data.ok) {apply(data);failures=0;connection('已连接论坛 · 状态已同步。');if(first) notice(!freshLanding&&state?'已恢复讨伐，请查看预告及已确认行动。':'选择一种模式开始挑战。');}
+      if(data.ok) {
+        apply(data);failures=0;connection('已连接论坛 · 状态已同步。');
+        if(first) {
+          notice(!freshLanding&&state?'已恢复讨伐，请查看预告及已确认行动。':'选择一种模式开始挑战。');
+          if(!canRush && !hasCurrentRoom()) {
+            try {
+              const eligibility=await exchange({op:'rush_status'});
+              if(eligibility.ok) canRush=eligibility.can_rush===true;
+            } catch (_) { /* The normal entry remains playable. */ }
+          }
+        }
+      }
       else {if(data.snapshot)apply(data);if(['login','permission','client'].includes(data.code))blocked=true;connection(data.msg||'无法同步。',true);}
     } catch (_) {failures++;connection('连接中断，保留上次状态；正在重试。',true);}
     finally {busy=false;controls();schedule();}
@@ -370,7 +387,18 @@ function boot(stage, api) {
     });
     if(oldFocus) root.querySelector(`[data-focus="${oldFocus}"]`)?.focus({preventScroll:true});
   }
+  const isRush = s => s.rules_version === 'raid-v4-rush';
+  function forumReport(s) {
+    const mode = s.mode === 'duo' ? '双人' : '单人';
+    const tag = isRush(s) ? '速讨' : '普通';
+    const hp = s.hp.join(' / ');
+    const exposedCount = s.history.filter(row => row.exposed).length;
+    return `【天使讨伐令】${tag} · ${mode}｜${s.history.length} 轮｜剩余生命 ${hp}｜破绽 ${exposedCount} 次`;
+  }
   function render() {
+    $('copy-report').hidden = state?.status !== 2 || freshLanding;
+    $('report-fallback').hidden = true;
+    $('report-text').value = '';
     $('rule-basics').textContent='每人生命 40。攻击造成 10 伤害；恢复为自己或队友治疗 28，最多回到 40。单人可恢复 '+(!freshLanding&&state?.rules_version==='raid-v1-p1-balanced'?3:4)+' 次，双人各 2 次。';
     $('round-rules').textContent=(!freshLanding&&state?`本局最多 ${state.round_limit??16} 轮。`:'单人最多 18 轮，双人最多 16 轮。')+'每轮确认后不能修改；玩家先于首领行动，上限轮结束后首领仍存活则失败。双人有人倒地后，另一人可以继续，但不会降低首领数值。';
     const occupied=state&&state.status<2&&state.seat>=0&&!state.left[state.seat];
@@ -402,7 +430,7 @@ function boot(stage, api) {
     face.update(p.phase,state.room,state.status===1);
     $('phase').textContent = `第 ${p.phase === 1 ? '一' : '二'} 阶段`;
     $('round').textContent = `回合 ${state.round_no} / ${state.round_limit??16}`;
-    $('mode').textContent = state.mode === 'solo' ? '单人挑战' : '双人 · 合作讨伐';
+    $('mode').textContent = (state.mode === 'solo' ? '单人挑战' : '双人 · 合作讨伐') + (isRush(state) ? ' · 速讨' : '');
     $('boss-hp').textContent = `${state.boss} / ${state.boss_max_hp} 生命`;
     $('boss-bar').max = state.boss_max_hp; $('boss-bar').value = state.boss;
     $('preview-name').textContent = (state.status===1&&p.kind===2?'⚠ 重击 · ':'')+`幽月 · ${names[p.kind]}`;
@@ -439,9 +467,10 @@ function boot(stage, api) {
       $('logs').append(li);
     });
   }
-  function startMode(mode) {
+  function startMode(mode, bounty) {
     if(busy || pending || !uid || blocked || document.hidden) return;
-    const occupied=state && state.status<2 && state.seat>=0 && !state.left[state.seat];
+    const occupied=hasCurrentRoom();
+    if(bounty && (!canRush || occupied)) return;
     if(occupied) {
       if(freshLanding && state.status===1){
         if(!window.confirm(state.mode==='solo'?'放弃当前讨伐并开启新局？':'撤退将在本轮结束后生效，然后开启新局；队友可继续。确定吗？'))return;
@@ -455,8 +484,9 @@ function boot(stage, api) {
       if(window.confirm('你有一场进行中的讨伐，返回当前讨伐？')) {historyRoom=null;return sync();}
       return;
     }
-    historyRoom=null;leaveEntry();return send({op:'create',mode});
+    historyRoom=null;leaveEntry();return send({op:'create',mode,...(bounty ? {bounty} : {})});
   }
+  for(const id of ['rush-start','rush-again']) $(id).addEventListener('click',()=>startMode('solo','rush'));
   $('resume').addEventListener('click',resumeCurrent);
   $('empty-start').addEventListener('click',()=>hasCurrentRoom()?resumeCurrent():startMode('solo'));
   $('empty-duo').addEventListener('click',()=>startMode(hasCurrentRoom()?state.mode:'duo'));
@@ -484,6 +514,25 @@ function boot(stage, api) {
   }
   $('copy').addEventListener('click',()=>copyInvite('invite','邀请链接'));
   $('copy-code').addEventListener('click',()=>copyInvite('room-code','房间号'));
+  $('copy-report').addEventListener('click',async()=>{
+    const completed=state;
+    if(completed?.status!==2 || freshLanding) return;
+    const report=forumReport(completed);
+    try {
+      await navigator.clipboard.writeText(report);
+      if(state===completed && !freshLanding) {
+        $('report-fallback').hidden=true;
+        notice('战报已复制。');
+      }
+    } catch (_) {
+      if(state!==completed || freshLanding) return;
+      const field=$('report-text');
+      field.value=report;
+      $('report-fallback').hidden=false;
+      field.focus();field.select();
+      notice('请复制已选中的战报。');
+    }
+  });
   $('sound').addEventListener('click',()=>{feedback.toggle();if(!feedback.on)music.cancelDuck();soundButton();});
   $('bgm').addEventListener('click',()=>music.toggle());soundButton();musicButton();
   $('retry').addEventListener('click',()=>send(null,true));
