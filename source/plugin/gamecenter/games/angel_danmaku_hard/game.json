@@ -1,0 +1,16 @@
+{
+  "name": "天使弹幕祭 · Hard",
+  "version": "0.7.2",
+  "intro": "穿过星穹回廊、风铃花庭、云渊断层，抵达破晓祭台。四关连续挑战，三档难度各有独立榜单。",
+  "author": "小典 / Codex · 论坛接入：小蓝",
+  "script": "game.js",
+  "icon": "icon.png",
+  "wide": false,
+  "lobby_group": "angel_danmaku",
+  "hidden": true,
+  "displayorder": 101,
+  "unit": "分",
+  "help": "方向键或 WASD 移动并自动射击。Shift 集中，X 或空格释放大招，Esc 暂停。\nP 提升火力，最高 5 级。大招最多 5 枚，满仓后每枚奖励转为 500 分。蓝色晶体加 500 分。\n整局 7 万分奖励 1 枚大招，12 万分奖励 1 条命。第三关单关 1.5 万分再奖励 1 条命。\n登录后，正式挑战的败局和通关都按得分记录。练习与辅助局只显示局内记录。",
+  "replay": true,
+  "order": "desc"
+}

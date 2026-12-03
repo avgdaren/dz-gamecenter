@@ -1,0 +1,8 @@
+/* 论坛宿主样式；v14 页面样式由 game.js 注入。不要在这里隐藏 #cover / #endcard。 */
+#gc-stage {
+  margin: 0;
+  padding: 0;
+}
+#gc-stage > main#game-root {
+  min-height: 0;
+}
