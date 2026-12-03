@@ -4,7 +4,7 @@
   "date": "2026-10-30",
   "status": "candidate-awaiting-real-composite-and-ui-integration",
   "source_issue_comment": 6512172977,
-  "new_count": 13,
+  "new_count": 14,
   "legacy_corrected_count": 3,
   "backgrounds": [
     "tank_day",
@@ -555,6 +555,48 @@
         }
       },
       "composition_note": "庭门是唯一建筑；羽翼和灯分开摆，睡莲贴右缘，保住门内的清空区域。",
+      "group": "new",
+      "cost": 0,
+      "auto_purchase_missing": false
+    },
+    {
+      "id": "sunlit_lily_bank",
+      "name": "日照莲汀",
+      "background": "tank_day",
+      "back": [
+        "scape_layers",
+        "plant_ribbon"
+      ],
+      "front": [
+        "plant_lily",
+        "trinket_shell"
+      ],
+      "concept": "浅灰岩沿岸铺开，睡莲和贝壳分居两侧，给鱼留出开阔的水面。",
+      "main": "scape_layers",
+      "supporting": [
+        "plant_ribbon",
+        "plant_lily",
+        "trinket_shell"
+      ],
+      "placement_hints": {
+        "scape_layers": {
+          "anchor_x": 0.28,
+          "soft": true
+        },
+        "plant_ribbon": {
+          "anchor_x": 0.72,
+          "soft": true
+        },
+        "plant_lily": {
+          "anchor_x": 0.28,
+          "soft": true
+        },
+        "trinket_shell": {
+          "anchor_x": 0.74,
+          "soft": true
+        }
+      },
+      "composition_note": "睡莲在左前，贝壳放在右前，长叶拉高右后景。",
       "group": "new",
       "cost": 0,
       "auto_purchase_missing": false

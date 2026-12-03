@@ -109,8 +109,6 @@
   border-radius: 9px; background: rgba(255,255,255,.9); font-size: 13px; }
 .aq-stat-label { color: var(--aq-muted); font-size: 11px; }
 .aq-stat b { font-size: 14px; font-variant-numeric: tabular-nums; }
-.aq-stat.aq-inline { flex-direction: row; align-items: center; justify-content: space-between; }
-.aq-select { font-size: 13px; padding: 4px 8px; border-radius: 7px; border: 1px solid var(--aq-line); background: #fff; }
 .aq-audio { display: flex; gap: 6px; }
 .aq-audio .aq-btn { flex: 1 1 auto; }
 
