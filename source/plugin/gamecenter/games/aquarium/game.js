@@ -35,6 +35,7 @@
     var FEED_MAX_FISH = 4;
     var FEED_MAX_PELLETS = 8;      // 场上最多同时存在几粒（一次点击只撒一粒）
     var FEED_IDLE_CLEAR = 4000;    // 全被吃掉后再过多久清场
+    var FISH_SIDE_MARGIN = 0.07; // 鱼中心距离缸壁的最小比例
     var FEED_SINK_SPEED = 34;      // 饲料下沉速度 px/s（到底就消失）
 
     /* 各物种运动基线：数值来自 docs/aquarium/release-1-spec/motion-profiles.json
@@ -454,7 +455,9 @@
         return;
       }
 
-      var px = Math.min(W - 14, Math.max(14, x + (Math.random() * 2 - 1) * 10));
+      // 饲料落在鱼能游到的横向范围内。
+      var marginX = Math.min(W / 2, Math.max(14, W * FISH_SIDE_MARGIN));
+      var px = Math.min(W - marginX, Math.max(marginX, x + (Math.random() * 2 - 1) * 10));
       var py = Math.min(H - 14, Math.max(14, y + (Math.random() * 2 - 1) * 8));
       var dot = el('span', 'aq-food');
       dot.style.backgroundImage = 'url("' + FEED_ASSETS + FEED_PELLETS[feed.pellets.length % FEED_PELLETS.length] + '")';
@@ -1469,21 +1472,6 @@
         host.appendChild(eb);
       }
 
-      var bgRow = el('div', 'aq-stat aq-inline');
-      bgRow.appendChild(el('span', 'aq-stat-label', '背景'));
-      var bgSel = el('select', 'aq-select');
-      [['tank_day', '日光'], ['tank_moon', '月光']].forEach(function (o) {
-        var op = el('option', null, o[1]); op.value = o[0];
-        if (background === o[0]) { op.selected = true; }
-        bgSel.appendChild(op);
-      });
-      bgSel.addEventListener('change', function () {
-        playSfx('water');
-        call('layout', { expected_version: snap.version, layout: { fish: fishLayout(), decor: snap.layout.decor, background: bgSel.value } });
-      });
-      bgRow.appendChild(bgSel);
-      host.appendChild(bgRow);
-
       var audio = el('div', 'aq-audio');
       var mb = el('button', 'aq-btn' + (sound.music ? ' is-on' : ''), '♪ 音乐');
       mb.addEventListener('click', toggleMusic);
@@ -1492,7 +1480,6 @@
       audio.appendChild(mb); audio.appendChild(sb);
       host.appendChild(audio);
       dom.audioBtns = { music: mb, sfx: sb };
-      dom.bgSel = bgSel;
     }
 
     function updateSide() {
@@ -1505,7 +1492,6 @@
         dom.audioBtns.music.classList.toggle('is-on', sound.music);
         dom.audioBtns.sfx.classList.toggle('is-on', sound.sfx);
       }
-      if (dom.bgSel) { dom.bgSel.value = background; }
     }
 
     /** 背景主图/手机版路径：优先用服务端目录给的（旧四景在 expansion-v1/ 下），否则按 id 兜底。 */
@@ -1703,7 +1689,7 @@
           f.ny += Math.sin(f.angle) * f.speed * yScale * dt / H;
           if (f.motion) { f.bobPhase += dt * (Math.PI * 2) / f.motion.bobT; }
           var band = (f.motion && f.motion.band) ? f.motion.band : [0.12, 0.82];
-          var mx = 0.07, top = band[0], bottom = band[1];
+          var mx = FISH_SIDE_MARGIN, top = band[0], bottom = band[1];
           // 追食时放开活动带：饲料会一路沉到缸底，否则水母/人鱼这种上层鱼永远够不着
           if (f.feedPellet && !f.feedPellet.consumed) { top = 0.06; bottom = 0.94; }
           if (f.nx < mx) { f.nx = mx; f.angle = Math.PI - f.angle; f.target = f.angle; }
@@ -1801,7 +1787,7 @@
           });
           remountFishSprites();   // 清单到货后，把还在静态图的鱼升级成动画
         }).catch(function () {}),
-      fetch(ASSETS + 'layout/decor-layout-v1.json').then(function (r) { return r.json(); })
+      fetch(withBuild(ASSETS + 'layout/decor-layout-v1.json')).then(function (r) { return r.json(); })
         .then(function (j) { (j.items || []).forEach(function (it) { SPEC[it.id] = it; }); }).catch(function () {}),
       fetch(ASSETS + 'layout/decor-scene-v1.json').then(function (r) { return r.json(); })
         .then(function (j) { SCENE = j; }).catch(function () {}),
