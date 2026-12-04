@@ -1,0 +1,320 @@
+{
+  "author": "GPT / Codex; original plugin (C) 2026 Carinoasd",
+  "status": "PASS-file-contracts-and-transparent-border-check",
+  "scope": "source decode/hash/metadata/alpha>=16 canvas boundary; opaque contact sheets for manual review; not runtime or full 1:1 fringe acceptance",
+  "selected_decor": 14,
+  "selected_bytes": 19793649,
+  "border_hits_alpha16": [],
+  "background_and_two_retained_sources_unchanged": true,
+  "rejected_variant": "ground lantern v01 has white fog; v02 selected",
+  "results": [
+    {
+      "id": "building_glowroot_cottage",
+      "file": "../firefly-v2/mothers/building_glowroot_cottage-v01.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "bytes": 2275845,
+      "sha256": "f6f42b0199d0aedd8df7c361db167cefedd517283a8026b82eeaea0767e6b6e0",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        42,
+        172,
+        1490,
+        871
+      ],
+      "source_unchanged": true
+    },
+    {
+      "id": "building_mosswheel_mill",
+      "file": "../firefly-v2/mothers/building_mosswheel_mill-v01.png",
+      "size": [
+        1374,
+        1145
+      ],
+      "bytes": 1958177,
+      "sha256": "c1d32f32e56d169ec9b4fdef3ff5ba6525e2bf2ffccb61fa0c368eb253b532f0",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        48,
+        157,
+        1334,
+        997
+      ],
+      "source_unchanged": true
+    },
+    {
+      "id": "building_mossstone_bridge",
+      "file": "mothers/building_mossstone_bridge-v01.png",
+      "size": [
+        1774,
+        887
+      ],
+      "bytes": 1474774,
+      "sha256": "a63c1ca39d8bb7c2ef2460bc99409464537d3991972e7b5a79e3f35a395cf647",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        78,
+        158,
+        1706,
+        763
+      ],
+      "source_unchanged": true
+    },
+    {
+      "id": "building_root_archway",
+      "file": "mothers/building_root_archway-v01.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "bytes": 2078486,
+      "sha256": "d196f9971a6c3c20f273b1969d1f795a81cefd6ee6df3dedc70d29d96731cffb",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        40,
+        137,
+        992,
+        1341
+      ],
+      "source_unchanged": true
+    },
+    {
+      "id": "building_glowseed_beacon",
+      "file": "mothers/building_glowseed_beacon-v01.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "bytes": 1967653,
+      "sha256": "a8368c0447a4637c0b614d0dcb59729fdcd6a8910385c88dc47a2bdf76343862",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        175,
+        91,
+        798,
+        1397
+      ],
+      "source_unchanged": true
+    },
+    {
+      "id": "plant_spring_fern",
+      "file": "mothers/plant_spring_fern-v01.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1425600,
+      "sha256": "8385494b7d2422fe1ab5cc422a2e8fd1e111108f1ede4034d368b621a833f8c5",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        61,
+        202,
+        1183,
+        1027
+      ],
+      "source_unchanged": true
+    },
+    {
+      "id": "plant_lavender_bells",
+      "file": "mothers/plant_lavender_bells-v01.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1283259,
+      "sha256": "4bcc234e9a5b886334f7dedca6df968c65b5e3067ef39ab8533cb44b38e599fa",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        163,
+        109,
+        1119,
+        1121
+      ],
+      "source_unchanged": true
+    },
+    {
+      "id": "plant_fineleaf_ribbon",
+      "file": "mothers/plant_fineleaf_ribbon-v01.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 920797,
+      "sha256": "296b785c6c00fe26e096a742cfa377eabf83f19436500cf0604eaea4af4d3f50",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        98,
+        99,
+        1169,
+        1176
+      ],
+      "source_unchanged": true
+    },
+    {
+      "id": "scape_moss_step_path",
+      "file": "mothers/scape_moss_step_path-v01.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 944850,
+      "sha256": "4e04de1eb34c64f4f81bf62c711fd7fb0f021e9990d2d8f9e8a44eb10e6ba3e7",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        131,
+        177,
+        1117,
+        992
+      ],
+      "source_unchanged": true
+    },
+    {
+      "id": "scape_riverstone_cluster",
+      "file": "mothers/scape_riverstone_cluster-v01.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1112354,
+      "sha256": "8cd6908064407658e967d06e2e2b523fa246af335ffd1d70907236c1136bbc25",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        172,
+        312,
+        1050,
+        1052
+      ],
+      "source_unchanged": true
+    },
+    {
+      "id": "trinket_honeyquartz_cluster",
+      "file": "mothers/trinket_honeyquartz_cluster-v01.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1052304,
+      "sha256": "48e0644a085d7fc4650d13f1e11c4e212f3f7d19f0143e870f83d24574f74bc0",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        242,
+        234,
+        994,
+        1041
+      ],
+      "source_unchanged": true
+    },
+    {
+      "id": "trinket_glowseed_lantern",
+      "file": "mothers/trinket_glowseed_lantern-v02.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1211369,
+      "sha256": "c0508cd23fc10b0fe9f83f70b8d53381494c998f664ec2fa814bbbc14497cfc0",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        274,
+        190,
+        1009,
+        1084
+      ],
+      "source_unchanged": true
+    },
+    {
+      "id": "trinket_rootwood_bench",
+      "file": "mothers/trinket_rootwood_bench-v01.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1065329,
+      "sha256": "fdb78472d026e064a51579793b4e6fa7384febbd9b0310bf8c3ba67f7f01c8aa",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        99,
+        312,
+        1138,
+        1001
+      ],
+      "source_unchanged": true
+    },
+    {
+      "id": "trinket_leafway_sign",
+      "file": "mothers/trinket_leafway_sign-v01.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1022852,
+      "sha256": "282a6bca9b1d704928349bfe15d6fcaee02ca55c7d2d687376d3c5c5c697832b",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "edge_alpha_max": 1,
+      "visible_bbox_alpha16": [
+        138,
+        110,
+        1083,
+        1098
+      ],
+      "source_unchanged": true
+    }
+  ]
+}

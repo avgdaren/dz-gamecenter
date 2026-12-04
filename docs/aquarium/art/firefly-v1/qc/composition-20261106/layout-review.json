@@ -1,0 +1,2140 @@
+{
+  "author": "GPT / Codex; original plugin (C) 2026 Carinoasd",
+  "status": "PASS-offline-geometry-not-browser",
+  "geometry_cases": 1945,
+  "arbitrary_selection_cases": 1681,
+  "negative_cases": 8,
+  "scope": "bbox layout and deterministic static-fish reference only; no runtime claims",
+  "baseline_cross_pairs": 2,
+  "candidate_cross_pairs": 0,
+  "scenes": [
+    {
+      "id": "current",
+      "name": "现行排布参考 · 四建筑",
+      "width": 768,
+      "height": 480,
+      "background": "green",
+      "mode": "current",
+      "fade": "visible",
+      "entries": [
+        {
+          "item": "building_tide_mill",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 92.86991596638661,
+              "top": 205.5658487394958,
+              "width": 198.26016806722689,
+              "height": 198.26016806722689
+            },
+            "visible": {
+              "left": 145.92000000000007,
+              "top": 217.5698823529412,
+              "width": 92.16,
+              "height": 166.5075630252101
+            },
+            "ground": {
+              "x": 192.00000000000006,
+              "y": 384
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          }
+        },
+        {
+          "item": "building_star_clock",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 476.65021276595746,
+              "top": 205.17038297872338,
+              "width": 198.69957446808513,
+              "height": 198.69957446808513
+            },
+            "visible": {
+              "left": 539.52,
+              "top": 217.20102127659572,
+              "width": 72.96000000000001,
+              "height": 166.87659574468088
+            },
+            "ground": {
+              "x": 576,
+              "y": 384
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          }
+        },
+        {
+          "item": "building_shell_house",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 70.50556701030929,
+              "top": 327.34812371134024,
+              "width": 243.2263917525773,
+              "height": 121.61319587628866
+            },
+            "visible": {
+              "left": 111.36000000000001,
+              "top": 334.7114226804124,
+              "width": 161.28,
+              "height": 102.1360824742268
+            },
+            "ground": {
+              "x": 192.11876288659795,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          }
+        },
+        {
+          "item": "building_wreck_cafe",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 448.6998561151079,
+              "top": 322.2298705035971,
+              "width": 254.6002877697842,
+              "height": 127.3001438848921
+            },
+            "visible": {
+              "left": 472.31999999999994,
+              "top": 329.9374964028777,
+              "width": 207.36,
+              "height": 106.91223021582735
+            },
+            "ground": {
+              "x": 576,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          }
+        }
+      ],
+      "metrics": {
+        "cross_layer_pairs": 2,
+        "back_bbox_overlap_sum": 0.6209112390209983,
+        "back_top45_overlap_sum": 0,
+        "back_tops_obscured": 0,
+        "swim_lane_bbox_intrusion": 0
+      },
+      "fish": [
+        {
+          "item": "pond_blue",
+          "flip": false,
+          "sprite": {
+            "left": 222.72,
+            "top": 96,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 227.52,
+            "top": 110.25,
+            "width": 67.20000000000002,
+            "height": 48.150000000000006
+          }
+        },
+        {
+          "item": "pond_peach",
+          "flip": true,
+          "sprite": {
+            "left": 457.8554573253299,
+            "top": 213.4929477810833,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 462.6554573253299,
+            "top": 230.5929477810833,
+            "width": 67.20000000000002,
+            "height": 42.45
+          }
+        },
+        {
+          "item": "pond_leaf",
+          "flip": false,
+          "sprite": {
+            "left": 596.83064785659,
+            "top": 148.76725271358757,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 601.6306478565899,
+            "top": 176.21725271358758,
+            "width": 67.20000000000002,
+            "height": 21.900000000000002
+          }
+        }
+      ],
+      "faded": []
+    },
+    {
+      "id": "staggered",
+      "name": "错层候选 · 四建筑",
+      "width": 768,
+      "height": 480,
+      "background": "green",
+      "mode": "staggered",
+      "fade": "visible",
+      "entries": [
+        {
+          "item": "building_tide_mill",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 0.7099159663866175,
+              "top": 205.5658487394958,
+              "width": 198.26016806722689,
+              "height": 198.26016806722689
+            },
+            "visible": {
+              "left": 53.76000000000006,
+              "top": 217.5698823529412,
+              "width": 92.16,
+              "height": 166.5075630252101
+            },
+            "ground": {
+              "x": 99.84000000000006,
+              "y": 384
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.13
+        },
+        {
+          "item": "building_star_clock",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 568.8102127659573,
+              "top": 205.17038297872338,
+              "width": 198.69957446808513,
+              "height": 198.69957446808513
+            },
+            "visible": {
+              "left": 631.6799999999998,
+              "top": 217.20102127659572,
+              "width": 72.96000000000001,
+              "height": 166.87659574468088
+            },
+            "ground": {
+              "x": 668.1599999999999,
+              "y": 384
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.87
+        },
+        {
+          "item": "building_shell_house",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 131.94556701030933,
+              "top": 327.34812371134024,
+              "width": 243.2263917525773,
+              "height": 121.61319587628866
+            },
+            "visible": {
+              "left": 172.80000000000007,
+              "top": 334.7114226804124,
+              "width": 161.28,
+              "height": 102.1360824742268
+            },
+            "ground": {
+              "x": 253.55876288659798,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.33
+        },
+        {
+          "item": "building_wreck_cafe",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 387.25985611510805,
+              "top": 322.2298705035971,
+              "width": 254.6002877697842,
+              "height": 127.3001438848921
+            },
+            "visible": {
+              "left": 410.8800000000001,
+              "top": 329.9374964028777,
+              "width": 207.36,
+              "height": 106.91223021582735
+            },
+            "ground": {
+              "x": 514.5600000000002,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.67
+        }
+      ],
+      "metrics": {
+        "cross_layer_pairs": 0,
+        "back_bbox_overlap_sum": 0,
+        "back_top45_overlap_sum": 0,
+        "back_tops_obscured": 0,
+        "swim_lane_bbox_intrusion": 0
+      },
+      "fish": [
+        {
+          "item": "pond_blue",
+          "flip": false,
+          "sprite": {
+            "left": 222.72,
+            "top": 96,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 227.52,
+            "top": 110.25,
+            "width": 67.20000000000002,
+            "height": 48.150000000000006
+          }
+        },
+        {
+          "item": "pond_peach",
+          "flip": true,
+          "sprite": {
+            "left": 457.8554573253299,
+            "top": 213.4929477810833,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 462.6554573253299,
+            "top": 230.5929477810833,
+            "width": 67.20000000000002,
+            "height": 42.45
+          }
+        },
+        {
+          "item": "pond_leaf",
+          "flip": false,
+          "sprite": {
+            "left": 596.83064785659,
+            "top": 148.76725271358757,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 601.6306478565899,
+            "top": 176.21725271358758,
+            "width": 67.20000000000002,
+            "height": 21.900000000000002
+          }
+        }
+      ],
+      "faded": []
+    },
+    {
+      "id": "mixed",
+      "name": "六件混搭 · 新旧共用",
+      "width": 768,
+      "height": 480,
+      "background": "green",
+      "mode": "staggered",
+      "fade": "visible",
+      "entries": [
+        {
+          "item": "building_tide_mill",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 77.5099159663866,
+              "top": 205.5658487394958,
+              "width": 198.26016806722689,
+              "height": 198.26016806722689
+            },
+            "visible": {
+              "left": 130.56000000000006,
+              "top": 217.5698823529412,
+              "width": 92.16,
+              "height": 166.5075630252101
+            },
+            "ground": {
+              "x": 176.64000000000004,
+              "y": 384
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.22999999999999998
+        },
+        {
+          "item": "scape_moss",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 319.18417582417584,
+              "top": 286.5315164835165,
+              "width": 129.63164835164835,
+              "height": 129.63164835164835
+            },
+            "visible": {
+              "left": 337.92,
+              "top": 294.3803076923077,
+              "width": 92.16,
+              "height": 108.87032967032967
+            },
+            "ground": {
+              "x": 384,
+              "y": 403.2
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.025
+          },
+          "center": 0.5
+        },
+        {
+          "item": "building_star_clock",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 553.4502127659574,
+              "top": 205.17038297872338,
+              "width": 198.69957446808513,
+              "height": 198.69957446808513
+            },
+            "visible": {
+              "left": 616.3199999999999,
+              "top": 217.20102127659572,
+              "width": 72.96000000000001,
+              "height": 166.87659574468088
+            },
+            "ground": {
+              "x": 652.8,
+              "y": 384
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.85
+        },
+        {
+          "item": "building_shell_house",
+          "layer": "front",
+          "scale": 0.94,
+          "rect": {
+            "sprite": {
+              "left": 0.9952329896906917,
+              "top": 333.9152362886598,
+              "width": 228.63280824742267,
+              "height": 114.31640412371134
+            },
+            "visible": {
+              "left": 39.39839999999997,
+              "top": 340.83673731958766,
+              "width": 151.6032,
+              "height": 96.0079175257732
+            },
+            "ground": {
+              "x": 115.31163711340203,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.15
+        },
+        {
+          "item": "trinket_crystal",
+          "layer": "front",
+          "scale": 0.94,
+          "rect": {
+            "sprite": {
+              "left": 210.34760439560438,
+              "top": 359.8096879120879,
+              "width": 101.54479120879122,
+              "height": 101.54479120879122
+            },
+            "visible": {
+              "left": 225.02399999999997,
+              "top": 365.9579076923077,
+              "width": 72.19200000000001,
+              "height": 85.28175824175825
+            },
+            "ground": {
+              "x": 261.12,
+              "y": 451.2
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0
+          },
+          "center": 0.33999999999999997
+        },
+        {
+          "item": "building_wreck_cafe",
+          "layer": "front",
+          "scale": 0.94,
+          "rect": {
+            "sprite": {
+              "left": 410.25786474820137,
+              "top": 329.1040782733813,
+              "width": 239.32427050359715,
+              "height": 119.66213525179857
+            },
+            "visible": {
+              "left": 432.46079999999995,
+              "top": 336.349246618705,
+              "width": 194.91840000000002,
+              "height": 100.49749640287772
+            },
+            "ground": {
+              "x": 529.92,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.69
+        }
+      ],
+      "metrics": {
+        "cross_layer_pairs": 2,
+        "back_bbox_overlap_sum": 0.21366786283893544,
+        "back_top45_overlap_sum": 0,
+        "back_tops_obscured": 0,
+        "swim_lane_bbox_intrusion": 0.03243589743589734
+      },
+      "fish": [
+        {
+          "item": "pond_blue",
+          "flip": false,
+          "sprite": {
+            "left": 222.72,
+            "top": 96,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 227.52,
+            "top": 110.25,
+            "width": 67.20000000000002,
+            "height": 48.150000000000006
+          }
+        },
+        {
+          "item": "pond_peach",
+          "flip": true,
+          "sprite": {
+            "left": 457.8554573253299,
+            "top": 213.4929477810833,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 462.6554573253299,
+            "top": 230.5929477810833,
+            "width": 67.20000000000002,
+            "height": 42.45
+          }
+        },
+        {
+          "item": "pond_leaf",
+          "flip": false,
+          "sprite": {
+            "left": 596.83064785659,
+            "top": 148.76725271358757,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 601.6306478565899,
+            "top": 176.21725271358758,
+            "width": 67.20000000000002,
+            "height": 21.900000000000002
+          }
+        }
+      ],
+      "faded": []
+    },
+    {
+      "id": "crowded",
+      "name": "12 条鱼 · 六件混搭",
+      "width": 768,
+      "height": 480,
+      "background": "green",
+      "mode": "staggered",
+      "fade": "visible",
+      "entries": [
+        {
+          "item": "building_tide_mill",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 77.5099159663866,
+              "top": 205.5658487394958,
+              "width": 198.26016806722689,
+              "height": 198.26016806722689
+            },
+            "visible": {
+              "left": 130.56000000000006,
+              "top": 217.5698823529412,
+              "width": 92.16,
+              "height": 166.5075630252101
+            },
+            "ground": {
+              "x": 176.64000000000004,
+              "y": 384
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.22999999999999998
+        },
+        {
+          "item": "scape_moss",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 319.18417582417584,
+              "top": 286.5315164835165,
+              "width": 129.63164835164835,
+              "height": 129.63164835164835
+            },
+            "visible": {
+              "left": 337.92,
+              "top": 294.3803076923077,
+              "width": 92.16,
+              "height": 108.87032967032967
+            },
+            "ground": {
+              "x": 384,
+              "y": 403.2
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.025
+          },
+          "center": 0.5
+        },
+        {
+          "item": "building_star_clock",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 553.4502127659574,
+              "top": 205.17038297872338,
+              "width": 198.69957446808513,
+              "height": 198.69957446808513
+            },
+            "visible": {
+              "left": 616.3199999999999,
+              "top": 217.20102127659572,
+              "width": 72.96000000000001,
+              "height": 166.87659574468088
+            },
+            "ground": {
+              "x": 652.8,
+              "y": 384
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.85
+        },
+        {
+          "item": "building_shell_house",
+          "layer": "front",
+          "scale": 0.94,
+          "rect": {
+            "sprite": {
+              "left": 0.9952329896906917,
+              "top": 333.9152362886598,
+              "width": 228.63280824742267,
+              "height": 114.31640412371134
+            },
+            "visible": {
+              "left": 39.39839999999997,
+              "top": 340.83673731958766,
+              "width": 151.6032,
+              "height": 96.0079175257732
+            },
+            "ground": {
+              "x": 115.31163711340203,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.15
+        },
+        {
+          "item": "trinket_crystal",
+          "layer": "front",
+          "scale": 0.94,
+          "rect": {
+            "sprite": {
+              "left": 210.34760439560438,
+              "top": 359.8096879120879,
+              "width": 101.54479120879122,
+              "height": 101.54479120879122
+            },
+            "visible": {
+              "left": 225.02399999999997,
+              "top": 365.9579076923077,
+              "width": 72.19200000000001,
+              "height": 85.28175824175825
+            },
+            "ground": {
+              "x": 261.12,
+              "y": 451.2
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0
+          },
+          "center": 0.33999999999999997
+        },
+        {
+          "item": "building_wreck_cafe",
+          "layer": "front",
+          "scale": 0.94,
+          "rect": {
+            "sprite": {
+              "left": 410.25786474820137,
+              "top": 329.1040782733813,
+              "width": 239.32427050359715,
+              "height": 119.66213525179857
+            },
+            "visible": {
+              "left": 432.46079999999995,
+              "top": 336.349246618705,
+              "width": 194.91840000000002,
+              "height": 100.49749640287772
+            },
+            "ground": {
+              "x": 529.92,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.69
+        }
+      ],
+      "metrics": {
+        "cross_layer_pairs": 2,
+        "back_bbox_overlap_sum": 0.21366786283893544,
+        "back_top45_overlap_sum": 0,
+        "back_tops_obscured": 0,
+        "swim_lane_bbox_intrusion": 0.03243589743589734
+      },
+      "fish": [
+        {
+          "item": "pond_blue",
+          "flip": false,
+          "sprite": {
+            "left": 79.70219635670664,
+            "top": 24,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 84.50219635670663,
+            "top": 38.25,
+            "width": 67.20000000000002,
+            "height": 48.150000000000006
+          }
+        },
+        {
+          "item": "pond_peach",
+          "flip": true,
+          "sprite": {
+            "left": 194.36376551983554,
+            "top": 24,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 199.16376551983555,
+            "top": 41.1,
+            "width": 67.20000000000002,
+            "height": 42.45
+          }
+        },
+        {
+          "item": "pond_leaf",
+          "flip": false,
+          "sprite": {
+            "left": 353.73305116176266,
+            "top": 24.250997602228033,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 358.53305116176267,
+            "top": 51.700997602228036,
+            "width": 67.20000000000002,
+            "height": 21.900000000000002
+          }
+        },
+        {
+          "item": "pond_feather",
+          "flip": true,
+          "sprite": {
+            "left": 576.6922564777295,
+            "top": 83.99331792236771,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 581.4922564777295,
+            "top": 93.89331792236771,
+            "width": 67.20000000000002,
+            "height": 56.85000000000001
+          }
+        },
+        {
+          "item": "bay_silver",
+          "flip": false,
+          "sprite": {
+            "left": 96.72000121672613,
+            "top": 218.92580575466465,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 101.52000121672613,
+            "top": 242.92580575466465,
+            "width": 67.20000000000002,
+            "height": 28.650000000000006
+          }
+        },
+        {
+          "item": "bay_coral",
+          "flip": true,
+          "sprite": {
+            "left": 333.1406152834694,
+            "top": 220.12092081293414,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 337.9406152834694,
+            "top": 229.42092081293416,
+            "width": 67.20000000000002,
+            "height": 58.05000000000001
+          }
+        },
+        {
+          "item": "pond_blue",
+          "flip": false,
+          "sprite": {
+            "left": 509.24539265829355,
+            "top": 178.05372233971354,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 514.0453926582935,
+            "top": 192.30372233971354,
+            "width": 67.20000000000002,
+            "height": 48.150000000000006
+          }
+        },
+        {
+          "item": "pond_peach",
+          "flip": true,
+          "sprite": {
+            "left": 631.2514500408064,
+            "top": 118.2416084419809,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 636.0514500408063,
+            "top": 135.3416084419809,
+            "width": 67.20000000000002,
+            "height": 42.45
+          }
+        },
+        {
+          "item": "pond_leaf",
+          "flip": false,
+          "sprite": {
+            "left": 15.36,
+            "top": 168.165804809627,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 20.16,
+            "top": 195.61580480962698,
+            "width": 67.20000000000002,
+            "height": 21.900000000000002
+          }
+        },
+        {
+          "item": "pond_feather",
+          "flip": true,
+          "sprite": {
+            "left": 169.57183939524225,
+            "top": 170.4636600586457,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 174.37183939524226,
+            "top": 180.3636600586457,
+            "width": 67.20000000000002,
+            "height": 56.85000000000001
+          }
+        },
+        {
+          "item": "bay_silver",
+          "flip": false,
+          "sprite": {
+            "left": 393.5766938156854,
+            "top": 214.9413260291993,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 398.3766938156854,
+            "top": 238.9413260291993,
+            "width": 67.20000000000002,
+            "height": 28.650000000000006
+          }
+        },
+        {
+          "item": "bay_coral",
+          "flip": true,
+          "sprite": {
+            "left": 651.0185934941081,
+            "top": 274.6192473757543,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 655.8185934941081,
+            "top": 283.9192473757543,
+            "width": 67.20000000000002,
+            "height": 58.05000000000001
+          }
+        }
+      ],
+      "faded": []
+    },
+    {
+      "id": "mobile-town",
+      "name": "360px · 四建筑",
+      "width": 360,
+      "height": 225,
+      "background": "green",
+      "mode": "staggered",
+      "fade": "visible",
+      "entries": [
+        {
+          "item": "building_tide_mill",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 0.3327731092437034,
+              "top": 96.35899159663866,
+              "width": 92.9344537815126,
+              "height": 92.9344537815126
+            },
+            "visible": {
+              "left": 25.200000000000006,
+              "top": 101.98588235294118,
+              "width": 43.199999999999996,
+              "height": 78.05042016806722
+            },
+            "ground": {
+              "x": 46.800000000000004,
+              "y": 180
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.13
+        },
+        {
+          "item": "building_star_clock",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 266.6297872340425,
+              "top": 96.17361702127658,
+              "width": 93.1404255319149,
+              "height": 93.1404255319149
+            },
+            "visible": {
+              "left": 296.09999999999997,
+              "top": 101.81297872340424,
+              "width": 34.2,
+              "height": 78.22340425531915
+            },
+            "ground": {
+              "x": 313.2,
+              "y": 180
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.87
+        },
+        {
+          "item": "building_shell_house",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 61.84948453608247,
+              "top": 153.4444329896907,
+              "width": 114.01237113402061,
+              "height": 57.006185567010306
+            },
+            "visible": {
+              "left": 81,
+              "top": 156.89597938144328,
+              "width": 75.6,
+              "height": 47.876288659793815
+            },
+            "ground": {
+              "x": 118.85567010309278,
+              "y": 204.75
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.33
+        },
+        {
+          "item": "building_wreck_cafe",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 181.52805755395687,
+              "top": 151.04525179856114,
+              "width": 119.34388489208634,
+              "height": 59.67194244604317
+            },
+            "visible": {
+              "left": 192.60000000000002,
+              "top": 154.65820143884892,
+              "width": 97.2,
+              "height": 50.115107913669064
+            },
+            "ground": {
+              "x": 241.20000000000005,
+              "y": 204.75
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.67
+        }
+      ],
+      "metrics": {
+        "cross_layer_pairs": 0,
+        "back_bbox_overlap_sum": 0,
+        "back_top45_overlap_sum": 0,
+        "back_tops_obscured": 0,
+        "swim_lane_bbox_intrusion": 0
+      },
+      "fish": [
+        {
+          "item": "pond_blue",
+          "flip": false,
+          "sprite": {
+            "left": 104.4,
+            "top": 45.00000000000001,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 106.65,
+            "top": 51.67968750000001,
+            "width": 31.5,
+            "height": 22.5703125
+          }
+        },
+        {
+          "item": "pond_peach",
+          "flip": true,
+          "sprite": {
+            "left": 214.61974562124837,
+            "top": 100.07481927238281,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 216.86974562124837,
+            "top": 108.09044427238281,
+            "width": 31.5,
+            "height": 19.8984375
+          }
+        },
+        {
+          "item": "pond_leaf",
+          "flip": false,
+          "sprite": {
+            "left": 279.76436618277654,
+            "top": 69.73464970949418,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 282.01436618277654,
+            "top": 82.60183720949418,
+            "width": 31.5,
+            "height": 10.265625
+          }
+        }
+      ],
+      "faded": []
+    },
+    {
+      "id": "mobile-mixed",
+      "name": "360px · 六件 + 12 鱼",
+      "width": 360,
+      "height": 225,
+      "background": "green",
+      "mode": "staggered",
+      "fade": "visible",
+      "entries": [
+        {
+          "item": "building_tide_mill",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 36.332773109243696,
+              "top": 96.35899159663866,
+              "width": 92.9344537815126,
+              "height": 92.9344537815126
+            },
+            "visible": {
+              "left": 61.2,
+              "top": 101.98588235294118,
+              "width": 43.199999999999996,
+              "height": 78.05042016806722
+            },
+            "ground": {
+              "x": 82.8,
+              "y": 180
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.22999999999999998
+        },
+        {
+          "item": "scape_moss",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 149.6175824175824,
+              "top": 134.31164835164836,
+              "width": 60.76483516483516,
+              "height": 60.76483516483516
+            },
+            "visible": {
+              "left": 158.4,
+              "top": 137.99076923076925,
+              "width": 43.199999999999996,
+              "height": 51.03296703296703
+            },
+            "ground": {
+              "x": 180,
+              "y": 189
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.025
+          },
+          "center": 0.5
+        },
+        {
+          "item": "building_star_clock",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 259.4297872340426,
+              "top": 96.17361702127658,
+              "width": 93.1404255319149,
+              "height": 93.1404255319149
+            },
+            "visible": {
+              "left": 288.90000000000003,
+              "top": 101.81297872340424,
+              "width": 34.2,
+              "height": 78.22340425531915
+            },
+            "ground": {
+              "x": 306,
+              "y": 180
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.85
+        },
+        {
+          "item": "building_shell_house",
+          "layer": "front",
+          "scale": 0.94,
+          "rect": {
+            "sprite": {
+              "left": 0.4665154639175384,
+              "top": 156.52276701030928,
+              "width": 107.17162886597937,
+              "height": 53.585814432989686
+            },
+            "visible": {
+              "left": 18.46800000000001,
+              "top": 159.7672206185567,
+              "width": 71.064,
+              "height": 45.00371134020618
+            },
+            "ground": {
+              "x": 54.052329896907224,
+              "y": 204.75
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.15
+        },
+        {
+          "item": "trinket_crystal",
+          "layer": "front",
+          "scale": 0.94,
+          "rect": {
+            "sprite": {
+              "left": 98.60043956043955,
+              "top": 168.6607912087912,
+              "width": 47.59912087912088,
+              "height": 47.59912087912088
+            },
+            "visible": {
+              "left": 105.47999999999999,
+              "top": 171.54276923076924,
+              "width": 33.84,
+              "height": 39.97582417582418
+            },
+            "ground": {
+              "x": 122.39999999999999,
+              "y": 211.5
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0
+          },
+          "center": 0.33999999999999997
+        },
+        {
+          "item": "building_wreck_cafe",
+          "layer": "front",
+          "scale": 0.94,
+          "rect": {
+            "sprite": {
+              "left": 192.3083741007194,
+              "top": 154.2675366906475,
+              "width": 112.18325179856116,
+              "height": 56.09162589928058
+            },
+            "visible": {
+              "left": 202.71599999999998,
+              "top": 157.663709352518,
+              "width": 91.36800000000001,
+              "height": 47.10820143884892
+            },
+            "ground": {
+              "x": 248.39999999999998,
+              "y": 204.75
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.69
+        }
+      ],
+      "metrics": {
+        "cross_layer_pairs": 2,
+        "back_bbox_overlap_sum": 0.2136678628389352,
+        "back_top45_overlap_sum": 0,
+        "back_tops_obscured": 0,
+        "swim_lane_bbox_intrusion": 0.032435897435897386
+      },
+      "fish": [
+        {
+          "item": "pond_blue",
+          "flip": false,
+          "sprite": {
+            "left": 37.36040454220624,
+            "top": 11.25,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 39.61040454220624,
+            "top": 17.9296875,
+            "width": 31.5,
+            "height": 22.5703125
+          }
+        },
+        {
+          "item": "pond_peach",
+          "flip": true,
+          "sprite": {
+            "left": 91.10801508742291,
+            "top": 11.25,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 93.35801508742291,
+            "top": 19.265625,
+            "width": 31.5,
+            "height": 19.8984375
+          }
+        },
+        {
+          "item": "pond_leaf",
+          "flip": false,
+          "sprite": {
+            "left": 165.8123677320762,
+            "top": 11.367655126044394,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 168.0623677320762,
+            "top": 24.234842626044394,
+            "width": 31.5,
+            "height": 10.265625
+          }
+        },
+        {
+          "item": "pond_feather",
+          "flip": true,
+          "sprite": {
+            "left": 270.32449522393574,
+            "top": 39.371867776109866,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 272.57449522393574,
+            "top": 44.012492776109866,
+            "width": 31.5,
+            "height": 26.6484375
+          }
+        },
+        {
+          "item": "bay_silver",
+          "flip": false,
+          "sprite": {
+            "left": 45.337500570340374,
+            "top": 102.62147144749906,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 47.587500570340374,
+            "top": 113.87147144749906,
+            "width": 31.5,
+            "height": 13.4296875
+          }
+        },
+        {
+          "item": "bay_coral",
+          "flip": true,
+          "sprite": {
+            "left": 156.15966341412627,
+            "top": 103.18168163106289,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 158.40966341412627,
+            "top": 107.54105663106289,
+            "width": 31.5,
+            "height": 27.2109375
+          }
+        },
+        {
+          "item": "pond_blue",
+          "flip": false,
+          "sprite": {
+            "left": 238.70877780857506,
+            "top": 83.46268234674072,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 240.95877780857506,
+            "top": 90.14236984674072,
+            "width": 31.5,
+            "height": 22.5703125
+          }
+        },
+        {
+          "item": "pond_peach",
+          "flip": true,
+          "sprite": {
+            "left": 295.899117206628,
+            "top": 55.42575395717854,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 298.149117206628,
+            "top": 63.44137895717854,
+            "width": 31.5,
+            "height": 19.8984375
+          }
+        },
+        {
+          "item": "pond_leaf",
+          "flip": false,
+          "sprite": {
+            "left": 7.200000000000003,
+            "top": 78.82772100451265,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 9.450000000000003,
+            "top": 91.69490850451265,
+            "width": 31.5,
+            "height": 10.265625
+          }
+        },
+        {
+          "item": "pond_feather",
+          "flip": true,
+          "sprite": {
+            "left": 79.48679971651981,
+            "top": 79.90484065249017,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 81.73679971651981,
+            "top": 84.54546565249017,
+            "width": 31.5,
+            "height": 26.6484375
+          }
+        },
+        {
+          "item": "bay_silver",
+          "flip": false,
+          "sprite": {
+            "left": 184.48907522610256,
+            "top": 100.75374657618717,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 186.73907522610256,
+            "top": 112.00374657618717,
+            "width": 31.5,
+            "height": 13.4296875
+          }
+        },
+        {
+          "item": "bay_coral",
+          "flip": true,
+          "sprite": {
+            "left": 305.1649657003632,
+            "top": 128.72777220738485,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 307.4149657003632,
+            "top": 133.08714720738485,
+            "width": 31.5,
+            "height": 27.2109375
+          }
+        }
+      ],
+      "faded": []
+    },
+    {
+      "id": "mobile-garden",
+      "name": "360px · 轻布置",
+      "width": 360,
+      "height": 225,
+      "background": "green",
+      "mode": "staggered",
+      "fade": "visible",
+      "entries": [
+        {
+          "item": "plant_ribbon",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 18.254482758620696,
+              "top": 126.26751724137932,
+              "width": 57.20275862068965,
+              "height": 57.20275862068965
+            },
+            "visible": {
+              "left": 38.7,
+              "top": 129.7309655172414,
+              "width": 16.2,
+              "height": 48.04137931034482
+            },
+            "ground": {
+              "x": 46.85586206896552,
+              "y": 177.75
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.13
+        },
+        {
+          "item": "building_star_clock",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 266.6297872340425,
+              "top": 96.17361702127658,
+              "width": 93.1404255319149,
+              "height": 93.1404255319149
+            },
+            "visible": {
+              "left": 296.09999999999997,
+              "top": 101.81297872340424,
+              "width": 34.2,
+              "height": 78.22340425531915
+            },
+            "ground": {
+              "x": 313.2,
+              "y": 180
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.87
+        },
+        {
+          "item": "building_shell_house",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 61.84948453608247,
+              "top": 153.4444329896907,
+              "width": 114.01237113402061,
+              "height": 57.006185567010306
+            },
+            "visible": {
+              "left": 81,
+              "top": 156.89597938144328,
+              "width": 75.6,
+              "height": 47.876288659793815
+            },
+            "ground": {
+              "x": 118.85567010309278,
+              "y": 204.75
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.33
+        },
+        {
+          "item": "plant_lily",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 214.45714285714286,
+              "top": 163.36285714285714,
+              "width": 53.48571428571429,
+              "height": 53.48571428571429
+            },
+            "visible": {
+              "left": 217.8,
+              "top": 177.46553571428572,
+              "width": 46.800000000000004,
+              "height": 34.05535714285715
+            },
+            "ground": {
+              "x": 241.2,
+              "y": 211.5
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0
+          },
+          "center": 0.67
+        }
+      ],
+      "metrics": {
+        "cross_layer_pairs": 0,
+        "back_bbox_overlap_sum": 0,
+        "back_top45_overlap_sum": 0,
+        "back_tops_obscured": 0,
+        "swim_lane_bbox_intrusion": 0
+      },
+      "fish": [
+        {
+          "item": "pond_blue",
+          "flip": false,
+          "sprite": {
+            "left": 104.4,
+            "top": 45.00000000000001,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 106.65,
+            "top": 51.67968750000001,
+            "width": 31.5,
+            "height": 22.5703125
+          }
+        },
+        {
+          "item": "pond_peach",
+          "flip": true,
+          "sprite": {
+            "left": 214.61974562124837,
+            "top": 100.07481927238281,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 216.86974562124837,
+            "top": 108.09044427238281,
+            "width": 31.5,
+            "height": 19.8984375
+          }
+        },
+        {
+          "item": "pond_leaf",
+          "flip": false,
+          "sprite": {
+            "left": 279.76436618277654,
+            "top": 69.73464970949418,
+            "width": 36,
+            "height": 36
+          },
+          "visible": {
+            "left": 282.01436618277654,
+            "top": 82.60183720949418,
+            "width": 31.5,
+            "height": 10.265625
+          }
+        }
+      ],
+      "faded": []
+    },
+    {
+      "id": "margin-canvas",
+      "name": "整画布判定 · 鱼在透明留白内也变淡",
+      "width": 768,
+      "height": 480,
+      "background": "green",
+      "mode": "probe",
+      "fade": "canvas",
+      "entries": [
+        {
+          "item": "building_shell_house",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 70.50556701030929,
+              "top": 327.34812371134024,
+              "width": 243.2263917525773,
+              "height": 121.61319587628866
+            },
+            "visible": {
+              "left": 111.36000000000001,
+              "top": 334.7114226804124,
+              "width": 161.28,
+              "height": 102.1360824742268
+            },
+            "ground": {
+              "x": 192.11876288659795,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.25
+        }
+      ],
+      "metrics": {
+        "cross_layer_pairs": 0,
+        "back_bbox_overlap_sum": 0,
+        "back_top45_overlap_sum": 0,
+        "back_tops_obscured": 0,
+        "swim_lane_bbox_intrusion": 0
+      },
+      "fish": [
+        {
+          "item": "pond_blue",
+          "flip": false,
+          "sprite": {
+            "left": 76.6337319587629,
+            "top": 370.4590515463918,
+            "width": 28.598103092783504,
+            "height": 28.598103092783504
+          },
+          "visible": {
+            "left": 78.42111340206186,
+            "top": 375.7653402061856,
+            "width": 25.023340206185566,
+            "height": 17.929670103092782
+          }
+        }
+      ],
+      "faded": [
+        "building_shell_house"
+      ]
+    },
+    {
+      "id": "margin-visible",
+      "name": "主体框候选 · 透明留白不触发变淡",
+      "width": 768,
+      "height": 480,
+      "background": "green",
+      "mode": "probe",
+      "fade": "visible",
+      "entries": [
+        {
+          "item": "building_shell_house",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 70.50556701030929,
+              "top": 327.34812371134024,
+              "width": 243.2263917525773,
+              "height": 121.61319587628866
+            },
+            "visible": {
+              "left": 111.36000000000001,
+              "top": 334.7114226804124,
+              "width": 161.28,
+              "height": 102.1360824742268
+            },
+            "ground": {
+              "x": 192.11876288659795,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.25
+        }
+      ],
+      "metrics": {
+        "cross_layer_pairs": 0,
+        "back_bbox_overlap_sum": 0,
+        "back_top45_overlap_sum": 0,
+        "back_tops_obscured": 0,
+        "swim_lane_bbox_intrusion": 0
+      },
+      "fish": [
+        {
+          "item": "pond_blue",
+          "flip": false,
+          "sprite": {
+            "left": 76.6337319587629,
+            "top": 370.4590515463918,
+            "width": 28.598103092783504,
+            "height": 28.598103092783504
+          },
+          "visible": {
+            "left": 78.42111340206186,
+            "top": 375.7653402061856,
+            "width": 25.023340206185566,
+            "height": 17.929670103092782
+          }
+        }
+      ],
+      "faded": []
+    },
+    {
+      "id": "low-visible",
+      "name": "实际主体框重叠 · 前景变淡候选",
+      "width": 768,
+      "height": 480,
+      "background": "green",
+      "mode": "staggered",
+      "fade": "visible",
+      "entries": [
+        {
+          "item": "building_tide_mill",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 0.7099159663866175,
+              "top": 205.5658487394958,
+              "width": 198.26016806722689,
+              "height": 198.26016806722689
+            },
+            "visible": {
+              "left": 53.76000000000006,
+              "top": 217.5698823529412,
+              "width": 92.16,
+              "height": 166.5075630252101
+            },
+            "ground": {
+              "x": 99.84000000000006,
+              "y": 384
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.13
+        },
+        {
+          "item": "building_star_clock",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 568.8102127659573,
+              "top": 205.17038297872338,
+              "width": 198.69957446808513,
+              "height": 198.69957446808513
+            },
+            "visible": {
+              "left": 631.6799999999998,
+              "top": 217.20102127659572,
+              "width": 72.96000000000001,
+              "height": 166.87659574468088
+            },
+            "ground": {
+              "x": 668.1599999999999,
+              "y": 384
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.87
+        },
+        {
+          "item": "building_shell_house",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 131.94556701030933,
+              "top": 327.34812371134024,
+              "width": 243.2263917525773,
+              "height": 121.61319587628866
+            },
+            "visible": {
+              "left": 172.80000000000007,
+              "top": 334.7114226804124,
+              "width": 161.28,
+              "height": 102.1360824742268
+            },
+            "ground": {
+              "x": 253.55876288659798,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.33
+        },
+        {
+          "item": "building_wreck_cafe",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 387.25985611510805,
+              "top": 322.2298705035971,
+              "width": 254.6002877697842,
+              "height": 127.3001438848921
+            },
+            "visible": {
+              "left": 410.8800000000001,
+              "top": 329.9374964028777,
+              "width": 207.36,
+              "height": 106.91223021582735
+            },
+            "ground": {
+              "x": 514.5600000000002,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.67
+        }
+      ],
+      "metrics": {
+        "cross_layer_pairs": 0,
+        "back_bbox_overlap_sum": 0,
+        "back_top45_overlap_sum": 0,
+        "back_tops_obscured": 0,
+        "swim_lane_bbox_intrusion": 0
+      },
+      "fish": [
+        {
+          "item": "pond_blue",
+          "flip": false,
+          "sprite": {
+            "left": 222.72,
+            "top": 340.80000000000007,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 227.52,
+            "top": 355.05000000000007,
+            "width": 67.20000000000002,
+            "height": 48.150000000000006
+          }
+        },
+        {
+          "item": "pond_peach",
+          "flip": true,
+          "sprite": {
+            "left": 457.8554573253299,
+            "top": 354.9367125447727,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 462.6554573253299,
+            "top": 372.03671254477274,
+            "width": 67.20000000000002,
+            "height": 42.45
+          }
+        },
+        {
+          "item": "pond_leaf",
+          "flip": false,
+          "sprite": {
+            "left": 596.83064785659,
+            "top": 356.07619677067146,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 601.6306478565899,
+            "top": 383.52619677067145,
+            "width": 67.20000000000002,
+            "height": 21.900000000000002
+          }
+        }
+      ],
+      "faded": [
+        "building_shell_house",
+        "building_wreck_cafe"
+      ]
+    },
+    {
+      "id": "low-off",
+      "name": "相同鱼位 · 关闭前景变淡",
+      "width": 768,
+      "height": 480,
+      "background": "green",
+      "mode": "staggered",
+      "fade": "off",
+      "entries": [
+        {
+          "item": "building_tide_mill",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 0.7099159663866175,
+              "top": 205.5658487394958,
+              "width": 198.26016806722689,
+              "height": 198.26016806722689
+            },
+            "visible": {
+              "left": 53.76000000000006,
+              "top": 217.5698823529412,
+              "width": 92.16,
+              "height": 166.5075630252101
+            },
+            "ground": {
+              "x": 99.84000000000006,
+              "y": 384
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.13
+        },
+        {
+          "item": "building_star_clock",
+          "layer": "back",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 568.8102127659573,
+              "top": 205.17038297872338,
+              "width": 198.69957446808513,
+              "height": 198.69957446808513
+            },
+            "visible": {
+              "left": 631.6799999999998,
+              "top": 217.20102127659572,
+              "width": 72.96000000000001,
+              "height": 166.87659574468088
+            },
+            "ground": {
+              "x": 668.1599999999999,
+              "y": 384
+            },
+            "paintLayer": "back",
+            "fogAlpha": 0.08
+          },
+          "center": 0.87
+        },
+        {
+          "item": "building_shell_house",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 131.94556701030933,
+              "top": 327.34812371134024,
+              "width": 243.2263917525773,
+              "height": 121.61319587628866
+            },
+            "visible": {
+              "left": 172.80000000000007,
+              "top": 334.7114226804124,
+              "width": 161.28,
+              "height": 102.1360824742268
+            },
+            "ground": {
+              "x": 253.55876288659798,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.33
+        },
+        {
+          "item": "building_wreck_cafe",
+          "layer": "front",
+          "scale": 1,
+          "rect": {
+            "sprite": {
+              "left": 387.25985611510805,
+              "top": 322.2298705035971,
+              "width": 254.6002877697842,
+              "height": 127.3001438848921
+            },
+            "visible": {
+              "left": 410.8800000000001,
+              "top": 329.9374964028777,
+              "width": 207.36,
+              "height": 106.91223021582735
+            },
+            "ground": {
+              "x": 514.5600000000002,
+              "y": 436.8
+            },
+            "paintLayer": "front",
+            "fogAlpha": 0.08
+          },
+          "center": 0.67
+        }
+      ],
+      "metrics": {
+        "cross_layer_pairs": 0,
+        "back_bbox_overlap_sum": 0,
+        "back_top45_overlap_sum": 0,
+        "back_tops_obscured": 0,
+        "swim_lane_bbox_intrusion": 0
+      },
+      "fish": [
+        {
+          "item": "pond_blue",
+          "flip": false,
+          "sprite": {
+            "left": 222.72,
+            "top": 340.80000000000007,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 227.52,
+            "top": 355.05000000000007,
+            "width": 67.20000000000002,
+            "height": 48.150000000000006
+          }
+        },
+        {
+          "item": "pond_peach",
+          "flip": true,
+          "sprite": {
+            "left": 457.8554573253299,
+            "top": 354.9367125447727,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 462.6554573253299,
+            "top": 372.03671254477274,
+            "width": 67.20000000000002,
+            "height": 42.45
+          }
+        },
+        {
+          "item": "pond_leaf",
+          "flip": false,
+          "sprite": {
+            "left": 596.83064785659,
+            "top": 356.07619677067146,
+            "width": 76.80000000000001,
+            "height": 76.80000000000001
+          },
+          "visible": {
+            "left": 601.6306478565899,
+            "top": 383.52619677067145,
+            "width": 67.20000000000002,
+            "height": 21.900000000000002
+          }
+        }
+      ],
+      "faded": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "author": "GPT / Codex（小典）；原插件 (C) 2026 Carinoasd",
+  "date": "2026-11-06",
+  "tool": "built-in image_gen.imagegen",
+  "intent": "full four-building conceptual theme composite; no runtime implementation claim",
+  "prompt": "Use case: compositing.\nAsset type: finished landscape concept effect image of a premium Firefly Grove aquarium theme, approximately 16:10, full scene, no UI.\nInput image 1 is the owner-approved BACKGROUND and edit target. Preserve its framing: the existing emerald underwater forest spring, curved submerged tree-root banks at far left/right, soft central green depth, caustic upper light, lavender edge flowers and quiet mossy/riverstone floor. Maintain this exact setting, palette and composition as closely as possible. Do not replace it with a riverbank above water or redraw it as another scene.\nImages 2–5 are FOUR supporting independent building inserts and all must appear ONCE EACH, with their distinctive original designs preserved:\n2 Glowroot Cottage: the low-wide mossy root-roof cottage with two small amber windows and arched wooden door.\n3 Mosswheel Workshop: complete large wooden waterwheel on the LEFT of a small root-roof workshop, all connected.\n4 Fernlight Lookout: slender upright stone/root tower with an open amber lantern room and a sweeping leaf-shaped moss roof.\n5 Vineleaf Pavilion: airy low-wide shelter with a curved moss roof, two root posts, a built-in bench and visible WATER THROUGH THE OPEN CENTRAL ARCH.\nPrimary request: place these four as a coherent, elegant underwater woodland hamlet around the lower perimeter, with convincing common scale, perspective, green reflected light and subtle local ground contact shadows. They are four separately placeable game decorations; do NOT merge them into one giant building, duplicate the cottage, omit the wheel, add a fifth building or fill the pavilion opening.\nComposition guide in ratios of the whole scene: waterwheel workshop in the LEFT BACKGROUND edge area, center x about .12, feet y about .79, visible width about .18 of scene; the slender lookout in the RIGHT BACKGROUND edge area, center x about .89, feet y about .79, visible width about .105 of scene; cottage in the LEFT FRONT, center x about .36, feet y about .91, visible width about .25 of scene; open pavilion in the RIGHT FRONT, center x about .68, feet y about .91, visible width about .25 of scene. Keep each recognizable silhouette legible without one building hiding another. Small contact with natural root banks is okay; no massive new hills or man-made base platforms.\nKeep the central x=.25–.78, y=.13–.65 area open for future swimming fish. Maintain the broad expanse of green water above the architecture. This must feel like a fish tank environment with separately owned decorations, not an all-over crowded village painting.\nMatch the hand-painted moss/old-root-wood/gray-green-stone material language of all four input buildings. Their restrained amber windows/lanterns are the only warm highlights. Preserve the approved visual style; no bright gold/pink-shell fantasy palaces.\nStrip any dark transparent RGB matte, yellow/red edge residue or olive vignette from the inserts; retain only actual architectural silhouettes and their delicate foliage. No giant glowing halos, floating debris, scenic rectangle around an insert, separate ground islands or extra trees attached to buildings.\nConstraints: NO fish, people, animals, inventory cards, captions, words, prices, logos, UI, glass tank frame, ornamental border, watermark, split panels or collage. One cohesive full opaque scene. It is a concept composite rather than a screenshot of implemented gameplay; do not draw any interface.",
+  "transparent_background": false,
+  "inputs": [
+    {
+      "file": "../firefly-v1/mothers/tank_firefly_grove-v01.png",
+      "role": "approved background edit target; original retained"
+    },
+    {
+      "file": "mothers/building_glowroot_cottage-v01.png",
+      "role": "approved style cottage insert"
+    },
+    {
+      "file": "mothers/building_mosswheel_mill-v01.png",
+      "role": "waterwheel workshop insert"
+    },
+    {
+      "file": "mothers/building_fernlight_watchtower-v01.png",
+      "role": "slender lookout insert"
+    },
+    {
+      "file": "mothers/building_vineleaf_pavilion-v01.png",
+      "role": "open pavilion insert"
+    }
+  ],
+  "source_tool_file": "exec-87743a66-5e51-48e9-8729-457f5b92167c.png",
+  "saved_file": "previews/firefly-native-set-context-v01.png"
+}
