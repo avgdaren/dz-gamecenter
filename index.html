@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>天使幸存者 · Angel Survivors</title>
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/lobby.css" />
+  <link rel="stylesheet" href="./css/hud.css" />
+  <link rel="stylesheet" href="./css/modal.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 战斗 Canvas 层 -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- 大厅主界面 -->
+    <section id="lobby-screen" class="screen active">
+      <div class="lobby-bg-glow"></div>
+      <div class="lobby-particles" aria-hidden="true"></div>
+
+      <header class="lobby-header">
+        <div class="brand">
+          <div class="brand-emblem">✦</div>
+          <div>
+            <h1 class="brand-title">天使幸存者</h1>
+            <p class="brand-sub">ANGEL SURVIVORS · DISCUZ 游戏中心</p>
+          </div>
+        </div>
+        <div class="header-stats">
+          <div class="currency-pill" title="圣羽：用于圣殿天赋强化与角色解锁">
+            <span class="currency-icon">🪶</span>
+            <span id="lobby-feathers">0</span>
+            <span class="currency-label">圣羽</span>
+          </div>
+          <div class="user-pill" id="lobby-user-pill">
+            <span class="user-avatar">👼</span>
+            <span id="lobby-username">圣域旅人</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="lobby-main">
+        <!-- 左侧：角色立绘展示台 -->
+        <div class="hero-stage">
+          <div class="hero-halo"></div>
+          <div class="hero-portrait-wrap" id="hero-portrait-wrap">
+            <!-- 动态注入立绘或圣洁矢量立绘 -->
+          </div>
+          <div class="hero-info-card">
+            <div class="hero-title-row">
+              <span class="hero-tag" id="hero-role-tag">炽天使</span>
+              <h2 id="hero-name">塞拉菲娜</h2>
+              <span class="hero-stars" id="hero-stars">★☆☆☆☆</span>
+            </div>
+            <p class="hero-desc" id="hero-desc"></p>
+            <div class="hero-kit">
+              <div class="kit-item">
+                <span class="kit-label">初始武器</span>
+                <span class="kit-val" id="hero-weapon">圣光羽刃</span>
+              </div>
+              <div class="kit-item">
+                <span class="kit-label">羽翼解放</span>
+                <span class="kit-val" id="hero-ultimate">六翼炽天裁决</span>
+              </div>
+            </div>
+            <div class="hero-stat-bars" id="hero-stats"></div>
+            <div class="hero-star-box" id="hero-star-box">
+              <div class="star-perk-text" id="hero-star-perk"></div>
+              <button id="btn-star-upgrade" class="btn-secondary btn-star-up">✦ 圣翼突破</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：角色选择、地图选择与出战控制 -->
+        <div class="lobby-panel">
+          <div class="panel-section">
+            <div class="section-head">
+              <h3>选择出战天使</h3>
+              <span class="section-hint">点击切换角色</span>
+            </div>
+            <div class="char-grid" id="char-grid"></div>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-head">
+              <h3>选择降临战场</h3>
+              <div class="mode-switch" id="mode-switch">
+                <button type="button" class="mode-btn active" data-mode="standard">标准 6 分钟</button>
+                <button type="button" class="mode-btn" data-mode="endurance">持久 15 分钟</button>
+              </div>
+            </div>
+            <div class="stage-list" id="stage-list"></div>
+          </div>
+
+          <div class="lobby-actions">
+            <button id="btn-start-game" class="btn-primary btn-start">
+              <span class="btn-glow"></span>
+              <span>✦ 展开圣翼 · 开始战斗</span>
+            </button>
+            <div class="secondary-actions">
+              <button id="btn-open-stigmata" class="btn-secondary">🔮 圣痕装配 <span id="lobby-stigma-count">(2/3)</span></button>
+              <button id="btn-open-talents" class="btn-secondary">🏛️ 圣殿天赋</button>
+              <button id="btn-open-codex" class="btn-secondary">📖 超武配方</button>
+              <button id="btn-open-rank" class="btn-secondary">🏆 圣域榜单</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- 局内战斗 HUD -->
+    <section id="hud-layer" class="hud hidden">
+      <!-- 顶部经验条 -->
+      <div class="exp-bar-wrap">
+        <div class="exp-bar-fill" id="hud-exp-fill"></div>
+        <div class="exp-bar-text">
+          <span id="hud-level">LV. 1</span>
+          <span id="hud-stage-name">失落圣堂外苑</span>
+        </div>
+      </div>
+
+      <!-- 顶部状态栏 -->
+      <div class="hud-top">
+        <div class="hud-slots">
+          <div class="slot-row" id="hud-weapons"></div>
+          <div class="slot-row" id="hud-passives"></div>
+        </div>
+
+        <div class="hud-center-timer">
+          <div class="timer-value" id="hud-timer">00:00</div>
+          <div class="timer-wave" id="hud-wave">第 1 波 · 圣域初临</div>
+        </div>
+
+        <div class="hud-right-stats">
+          <div class="stat-chip">💀 <span id="hud-kills">0</span></div>
+          <div class="stat-chip">🪶 <span id="hud-gold">0</span></div>
+          <button id="btn-audio-toggle" class="icon-btn" title="音效开关">🔊</button>
+          <button id="btn-pause" class="icon-btn" title="暂停 (ESC)">⏸</button>
+        </div>
+      </div>
+
+      <!-- Boss 血条 -->
+      <div class="boss-bar-wrap hidden" id="hud-boss-wrap">
+        <div class="boss-name" id="hud-boss-name">深渊堕落领主</div>
+        <div class="boss-bar-track">
+          <div class="boss-bar-fill" id="hud-boss-fill"></div>
+        </div>
+      </div>
+
+      <!-- 屏幕提示横幅 -->
+      <div class="hud-banner hidden" id="hud-banner"></div>
+
+      <!-- 底部角色血条与羽翼解放按钮 -->
+      <div class="hud-bottom">
+        <div class="hp-panel">
+          <div class="hp-label">
+            <span>圣体生命</span>
+            <span id="hud-hp-text">100 / 100</span>
+          </div>
+          <div class="hp-track">
+            <div class="hp-fill" id="hud-hp-fill"></div>
+          </div>
+        </div>
+
+        <button id="btn-ultimate" class="ult-btn" disabled title="按 空格键(Space) 释放羽翼解放">
+          <div class="ult-ring">
+            <div class="ult-fill" id="hud-ult-fill"></div>
+          </div>
+          <div class="ult-inner">
+            <span class="ult-icon">🪽</span>
+            <span class="ult-text" id="hud-ult-text">0%</span>
+          </div>
+          <span class="ult-key">SPACE</span>
+        </button>
+      </div>
+
+      <!-- 觉醒立绘 Cut-in 特写 -->
+      <div class="cutin-overlay hidden" id="cutin-overlay">
+        <div class="cutin-band">
+          <div class="cutin-portrait" id="cutin-portrait"></div>
+          <div class="cutin-text">
+            <div class="cutin-tag">WING LIBERATION · 羽翼解放</div>
+            <div class="cutin-title" id="cutin-title">六翼炽天裁决</div>
+            <div class="cutin-quote" id="cutin-quote">「以圣光之名，净化一切深渊！」</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 升级三选一弹窗 -->
+    <div id="levelup-modal" class="modal-backdrop hidden">
+      <div class="modal-panel levelup-panel">
+        <div class="modal-header">
+          <div class="modal-badge">✦ 圣光启示 · LEVEL UP ✦</div>
+          <h2>选择一项祝福强化</h2>
+          <p class="modal-sub">满级武器 + 对应圣物，开启精英宝箱即可进化为【超武】</p>
+        </div>
+        <div class="upgrade-cards" id="upgrade-cards"></div>
+        <div class="modal-footer levelup-footer">
+          <button id="btn-reroll-upgrades" class="btn-secondary">🔄 刷新祝福（剩余 1 次）</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 圣辉宝箱弹窗 -->
+    <div id="chest-modal" class="modal-backdrop hidden">
+      <div class="modal-panel chest-panel">
+        <div class="modal-header">
+          <div class="modal-badge gold">✦ 圣辉宝箱 · RELIC CHEST ✦</div>
+          <h2 id="chest-title">获得了圣域秘宝！</h2>
+        </div>
+        <div class="chest-rewards" id="chest-rewards"></div>
+        <div class="modal-footer">
+          <button id="btn-chest-confirm" class="btn-primary">收下祝福并继续</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 暂停弹窗 -->
+    <div id="pause-modal" class="modal-backdrop hidden">
+      <div class="modal-panel compact-panel">
+        <div class="modal-header">
+          <div class="modal-badge">战斗暂停</div>
+          <h2>圣域时间静止</h2>
+        </div>
+        <div class="pause-stats" id="pause-stats"></div>
+        <div class="modal-footer vertical">
+          <button id="btn-resume" class="btn-primary">继续战斗</button>
+          <button id="btn-quit-run" class="btn-danger">提前结算并返回圣殿</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结算与战报弹窗 -->
+    <div id="result-modal" class="modal-backdrop hidden">
+      <div class="modal-panel result-panel">
+        <div class="result-head">
+          <div class="result-rank" id="result-rank">S</div>
+          <div>
+            <div class="modal-badge" id="result-badge">圣域凯旋</div>
+            <h2 id="result-title">成功净化战场！</h2>
+            <p class="modal-sub" id="result-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="result-summary-grid" id="result-summary"></div>
+
+        <div class="result-dps-section">
+          <h4>武器伤害统计（DPS）</h4>
+          <div class="dps-list" id="result-dps-list"></div>
+        </div>
+
+        <div class="modal-footer result-actions">
+          <button id="btn-download-poster" class="btn-secondary">🖼️ 生成/保存战报图</button>
+          <button id="btn-share-discuz" class="btn-secondary">📮 分享战报至论坛</button>
+          <button id="btn-result-retry" class="btn-primary">⚔️ 再次出战</button>
+          <button id="btn-result-lobby" class="btn-ghost">返回圣殿</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 圣痕装配弹窗 -->
+    <div id="stigma-modal" class="modal-backdrop hidden">
+      <div class="modal-panel wide-panel">
+        <div class="modal-header row">
+          <div>
+            <div class="modal-badge">🔮 圣痕共鸣</div>
+            <h2>战前圣痕装配（最多 3 枚）</h2>
+            <p class="modal-sub">自由搭配圣痕衍生不同流派手感，已装备圣痕将同步显示在战报卡片中</p>
+          </div>
+          <div class="currency-pill">
+            <span>🪶</span>
+            <span id="stigma-feathers">0</span>
+          </div>
+        </div>
+        <div class="stigma-equipped-bar" id="stigma-equipped-bar"></div>
+        <div class="stigma-grid" id="stigma-grid"></div>
+        <div class="modal-footer">
+          <button id="btn-stigma-close" class="btn-primary">完成装配</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 圣殿天赋弹窗 -->
+    <div id="talent-modal" class="modal-backdrop hidden">
+      <div class="modal-panel wide-panel">
+        <div class="modal-header row">
+          <div>
+            <div class="modal-badge">🏛️ 圣殿赐福</div>
+            <h2>永久天赋强化</h2>
+          </div>
+          <div class="currency-pill">
+            <span>🪶</span>
+            <span id="talent-feathers">0</span>
+          </div>
+        </div>
+        <div class="talent-grid" id="talent-grid"></div>
+        <div class="modal-footer">
+          <button id="btn-talent-reset" class="btn-ghost">免费重置天赋</button>
+          <button id="btn-talent-close" class="btn-primary">完成</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 超武配方图鉴弹窗 -->
+    <div id="codex-modal" class="modal-backdrop hidden">
+      <div class="modal-panel wide-panel">
+        <div class="modal-header">
+          <div class="modal-badge">📖 圣典图鉴</div>
+          <h2>超武进化配方一览</h2>
+          <p class="modal-sub">将基础武器升至 Lv.5 且持有对应圣物后，开启精英掉落的圣辉宝箱即可进化</p>
+        </div>
+        <div class="codex-list" id="codex-list"></div>
+        <div class="modal-footer">
+          <button id="btn-codex-close" class="btn-primary">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 排行榜弹窗（本地 + Discuz 接口预留） -->
+    <div id="rank-modal" class="modal-backdrop hidden">
+      <div class="modal-panel wide-panel">
+        <div class="modal-header">
+          <div class="modal-badge">🏆 圣域排行榜</div>
+          <h2>全服幸存者荣耀榜</h2>
+          <p class="modal-sub" id="rank-source-tip">当前展示本地战绩与模拟榜单，接入 Discuz 插件后自动同步全服数据</p>
+        </div>
+        <div class="rank-list" id="rank-list"></div>
+        <div class="modal-footer">
+          <button id="btn-rank-close" class="btn-primary">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 战报海报预览弹窗 -->
+    <div id="poster-modal" class="modal-backdrop hidden">
+      <div class="modal-panel poster-panel">
+        <div class="modal-header">
+          <div class="modal-badge gold">🖼️ 专属二次元战报卡</div>
+          <h2>战报图已生成</h2>
+        </div>
+        <div class="poster-preview-wrap">
+          <img id="poster-preview-img" alt="战报图预览" />
+        </div>
+        <div class="modal-footer">
+          <button id="btn-poster-save" class="btn-primary">下载 PNG 战报图</button>
+          <button id="btn-poster-close" class="btn-ghost">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

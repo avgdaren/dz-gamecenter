@@ -1,0 +1,186 @@
+/**
+ * 武器与超武进化数据表
+ * 平衡设计：普通 Lv.1~Lv.5 平滑过渡但无法无脑碾压中后期高压潮汐，
+ * 进化为【超武】后迎来真正的伤害与形态质变！
+ */
+export const WEAPON_MAX_LEVEL = 5;
+
+export const WEAPONS = {
+  feather_blade: {
+    id: 'feather_blade',
+    name: '圣光羽刃',
+    icon: '🪶',
+    type: 'projectile_nearest',
+    color: '#ffe89e',
+    passiveId: 'wind_feather',
+    evolvedId: 'seraph_storm',
+    desc: '向最近的魔物高速射出穿透型圣光羽刃。',
+    levels: [
+      { damage: 17, cooldown: 0.96, count: 1, pierce: 2, speed: 550, size: 11, note: '射出 1 道穿透羽刃' },
+      { damage: 21, cooldown: 0.9, count: 2, pierce: 2, speed: 570, size: 11, note: '羽刃数量 +1，伤害微幅提升' },
+      { damage: 26, cooldown: 0.84, count: 2, pierce: 3, speed: 590, size: 12, note: '穿透 +1，攻速提升' },
+      { damage: 31, cooldown: 0.78, count: 3, pierce: 3, speed: 610, size: 13, note: '羽刃数量 +1' },
+      { damage: 37, cooldown: 0.72, count: 3, pierce: 4, speed: 640, size: 14, note: '满级：三连高穿透羽刃（可进化超武）' },
+    ],
+  },
+  seraph_storm: {
+    id: 'seraph_storm',
+    name: '炽天万羽斩',
+    icon: '🌟',
+    type: 'projectile_nearest',
+    isEvolved: true,
+    baseId: 'feather_blade',
+    color: '#fff4b8',
+    desc: '【超武】极速齐射 6 道炽天光羽，超高穿透并撕裂整片魔潮。',
+    stats: { damage: 76, cooldown: 0.34, count: 6, pierce: 8, speed: 800, size: 17, spread: 0.14 },
+  },
+
+  thunder_lance: {
+    id: 'thunder_lance',
+    name: '裁决雷枪',
+    icon: '⚡',
+    type: 'strike_random',
+    color: '#7ce8ff',
+    passiveId: 'thunder_seal',
+    evolvedId: 'divine_judgement',
+    desc: '召唤天界圣雷劈落随机魔物，造成范围雷霆爆发。',
+    levels: [
+      { damage: 28, cooldown: 1.95, count: 1, radius: 60, note: '降下 1 道圣雷' },
+      { damage: 34, cooldown: 1.82, count: 2, radius: 66, note: '落雷数量 +1，范围微增' },
+      { damage: 42, cooldown: 1.7, count: 2, radius: 74, note: '伤害与雷击范围提升' },
+      { damage: 50, cooldown: 1.56, count: 3, radius: 80, note: '落雷数量 +1' },
+      { damage: 60, cooldown: 1.44, count: 3, radius: 88, note: '满级：三重裁决雷枪（可进化超武）' },
+    ],
+  },
+  divine_judgement: {
+    id: 'divine_judgement',
+    name: '终焉天罚',
+    icon: '🌩️',
+    type: 'strike_random',
+    isEvolved: true,
+    baseId: 'thunder_lance',
+    color: '#b694ff',
+    desc: '【超武】高频降下 6 道巨型紫金天罚圣雷，大范围清屏裁决。',
+    stats: { damage: 128, cooldown: 0.72, count: 6, radius: 132 },
+  },
+
+  holy_aura: {
+    id: 'holy_aura',
+    name: '圣咏光环',
+    icon: '🔆',
+    type: 'aura',
+    color: '#88ffd1',
+    passiveId: 'life_chalice',
+    evolvedId: 'eternal_sanctuary',
+    desc: '在脚下展开圣咏法阵，持续净化并轻微击退靠近的魔物。',
+    levels: [
+      { damage: 9, cooldown: 0.48, radius: 82, knockback: 28, note: '展开基础圣咏法阵' },
+      { damage: 12, cooldown: 0.45, radius: 94, knockback: 32, note: '法阵范围与伤害提升' },
+      { damage: 16, cooldown: 0.42, radius: 106, knockback: 36, note: '净化频率加快，范围扩大' },
+      { damage: 21, cooldown: 0.39, radius: 118, knockback: 42, note: '法阵范围与击退增强' },
+      { damage: 26, cooldown: 0.36, radius: 130, knockback: 48, note: '满级：圣咏净化法阵（可进化超武）' },
+    ],
+  },
+  eternal_sanctuary: {
+    id: 'eternal_sanctuary',
+    name: '永恒圣域',
+    icon: '☀️',
+    type: 'aura',
+    isEvolved: true,
+    baseId: 'holy_aura',
+    color: '#ffe38e',
+    desc: '【超武】展开璀璨金色圣域，高频灼烧击退敌人并持续恢复生命。',
+    stats: { damage: 58, cooldown: 0.22, radius: 198, knockback: 92, healPerTick: 0.8 },
+  },
+
+  star_orbit: {
+    id: 'star_orbit',
+    name: '星辉圣环',
+    icon: '💫',
+    type: 'orbit',
+    color: '#a8d8ff',
+    passiveId: 'holy_hourglass',
+    evolvedId: 'celestial_orbit',
+    desc: '召唤高速旋转的星辉圣环围绕自身，切割并击退触碰的魔物。',
+    levels: [
+      { damage: 14, count: 2, radius: 86, orbSize: 12, rotSpeed: 2.6, note: '2 枚星辉圣环环绕护身' },
+      { damage: 18, count: 2, radius: 94, orbSize: 13, rotSpeed: 2.9, note: '伤害与转速提升' },
+      { damage: 23, count: 3, radius: 102, orbSize: 14, rotSpeed: 3.1, note: '圣环数量 +1' },
+      { damage: 28, count: 3, radius: 110, orbSize: 15, rotSpeed: 3.4, note: '伤害与环绕半径提升' },
+      { damage: 34, count: 4, radius: 118, orbSize: 16, rotSpeed: 3.7, note: '满级：四枚星辉圣环（可进化超武）' },
+    ],
+  },
+  celestial_orbit: {
+    id: 'celestial_orbit',
+    name: '天穹星轨',
+    icon: '🪐',
+    type: 'orbit',
+    isEvolved: true,
+    baseId: 'star_orbit',
+    color: '#ffd875',
+    desc: '【超武】7 枚巨型圣金星轨极速旋转，形成铜墙铁壁般的防御圈。',
+    stats: { damage: 76, count: 7, radius: 148, orbSize: 21, rotSpeed: 5.4 },
+  },
+
+  prayer_orb: {
+    id: 'prayer_orb',
+    name: '祷告光球',
+    icon: '🔮',
+    type: 'homing',
+    color: '#d4a6ff',
+    passiveId: 'cherub_eye',
+    evolvedId: 'astral_barrage',
+    desc: '释放自动追踪魔物的圣洁光球，稳定打击高威胁目标。',
+    levels: [
+      { damage: 19, cooldown: 1.22, count: 1, speed: 350, size: 11, note: '发射 1 枚追踪光球' },
+      { damage: 24, cooldown: 1.14, count: 2, speed: 370, size: 11, note: '光球数量 +1' },
+      { damage: 30, cooldown: 1.06, count: 2, speed: 395, size: 12, note: '伤害与追踪速度提升' },
+      { damage: 36, cooldown: 0.98, count: 3, speed: 420, size: 13, note: '光球数量 +1' },
+      { damage: 44, cooldown: 0.9, count: 3, speed: 450, size: 13, note: '满级：三重圣光追踪弹（可进化超武）' },
+    ],
+  },
+  astral_barrage: {
+    id: 'astral_barrage',
+    name: '圣灵星雨',
+    icon: '🌠',
+    type: 'homing',
+    isEvolved: true,
+    baseId: 'prayer_orb',
+    color: '#ff9fe5',
+    desc: '【超武】倾泻密集圣灵追踪星雨，命中后引发大范围圣光爆破。',
+    stats: { damage: 88, cooldown: 0.42, count: 6, speed: 560, size: 15, splashRadius: 68 },
+  },
+
+  sacred_cross: {
+    id: 'sacred_cross',
+    name: '圣洁十字',
+    icon: '✝️',
+    type: 'boomerang',
+    color: '#fff1b8',
+    passiveId: 'lucky_clover',
+    evolvedId: 'judgement_boomerang',
+    desc: '向索敌方向掷出回旋圣十字，往返穿透沿途所有魔物。',
+    levels: [
+      { damage: 22, cooldown: 1.52, count: 1, speed: 450, size: 14, note: '掷出 1 枚回旋圣十字' },
+      { damage: 27, cooldown: 1.42, count: 1, speed: 480, size: 16, note: '体积与伤害提升' },
+      { damage: 33, cooldown: 1.32, count: 2, speed: 505, size: 17, note: '十字数量 +1' },
+      { damage: 40, cooldown: 1.22, count: 2, speed: 530, size: 18, note: '伤害与穿透速度提升' },
+      { damage: 48, cooldown: 1.12, count: 3, speed: 555, size: 19, note: '满级：三重回旋圣十字（可进化超武）' },
+    ],
+  },
+  judgement_boomerang: {
+    id: 'judgement_boomerang',
+    name: '审判回旋镖',
+    icon: '⚔️',
+    type: 'boomerang',
+    isEvolved: true,
+    baseId: 'sacred_cross',
+    color: '#ffdf73',
+    desc: '【超武】连续掷出 5 枚巨型圣金审判十字，超高暴击清扫全场。',
+    stats: { damage: 108, cooldown: 0.62, count: 5, speed: 650, size: 26, bonusCrit: 0.35 },
+  },
+};
+
+export const BASE_WEAPON_IDS = Object.values(WEAPONS)
+  .filter((w) => !w.isEvolved)
+  .map((w) => w.id);
