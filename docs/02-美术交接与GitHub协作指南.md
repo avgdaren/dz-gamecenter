@@ -126,35 +126,25 @@ assets/
 
 ## 六、GitHub 交接与协作流程
 
-### 1. 首次初始化并推送至 GitHub（项目发起人操作）
-当前项目目录尚未初始化 Git，在 `e:\google\天使幸存者` 下执行：
+本项目已托管至仓库 `https://github.com/avgdaren/dz-gamecenter` 的 **`feat/angel-survivors`** 独立分支（不干扰 `main` 分支上的其他游戏中心项目）。
 
+### 小典拉取与提交美术资源流程
 ```powershell
-git init
-git add .
-git commit -m "chore: 初始化《天使幸存者》核心玩法与基础视觉版本"
-git branch -M main
-git remote add origin <你的GitHub仓库地址，例如 https://github.com/你的用户名/angel-survivors.git>
-git push -u origin main
-```
-
-### 2. 小典拉取与提交美术资源（推荐走分支）
-```powershell
-# 1. 克隆仓库
-git clone <你的GitHub仓库地址>
+# 1. 直接克隆 feat/angel-survivors 分支
+git clone -b feat/angel-survivors https://github.com/avgdaren/dz-gamecenter.git angel-survivors
 cd angel-survivors
 
-# 2. 拉取最新代码并切出美术分支
-git checkout -b art/assets-update
+# 2. 基于该分支切出你的美术分支
+git checkout -b art/angel-survivors-assets
 
 # 3. 放入或替换 assets/ 下的图片资源后，本地起服务预览确认无误
 
 # 4. 提交并推送到 GitHub
 git add assets/
 git commit -m "art: 补充武器图标与魔物精灵资源"
-git push -u origin art/assets-update
+git push -u origin art/angel-survivors-assets
 ```
-然后在 GitHub 仓库页面发起 Pull Request（PR）合入 `main` 分支即可。
+然后在 GitHub 仓库页面发起 Pull Request（PR）合入 **`feat/angel-survivors`** 分支即可。
 
 ---
 
