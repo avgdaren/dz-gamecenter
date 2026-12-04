@@ -187,11 +187,16 @@ export async function generateReportPoster(report, username = '圣域旅人') {
   ctx.font = 'bold 20px sans-serif';
   ctx.fillText('⚔️ 最终武器构筑 & 伤害统计', 56, 474);
 
-  const sortedWeapons = [...report.weapons].sort((a, b) => b.damage - a.damage);
+  // 预加载武器图标
+  const sortedWeapons = [...report.weapons].sort((a, b) => b.damage - a.damage).slice(0, 6);
+  const weaponIcons = await Promise.all(
+    sortedWeapons.map((w) => loadImage(WEAPONS[w.id]?.iconUrl))
+  );
   const maxDmg = Math.max(1, sortedWeapons[0]?.damage || 1);
 
-  sortedWeapons.slice(0, 6).forEach((w, idx) => {
+  sortedWeapons.forEach((w, idx) => {
     const def = WEAPONS[w.id] || { name: w.id, icon: '✦', isEvolved: false };
+    const wIconImg = weaponIcons[idx];
     const rowY = 502 + idx * 64;
 
     ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
@@ -199,8 +204,12 @@ export async function generateReportPoster(report, username = '圣域旅人') {
     ctx.roundRect(56, rowY, W - 112, 52, 12);
     ctx.fill();
 
-    ctx.font = '24px sans-serif';
-    ctx.fillText(def.icon, 72, rowY + 34);
+    if (wIconImg) {
+      ctx.drawImage(wIconImg, 68, rowY + 10, 32, 32);
+    } else {
+      ctx.font = '24px sans-serif';
+      ctx.fillText(def.icon, 72, rowY + 34);
+    }
 
     ctx.fillStyle = def.isEvolved ? '#ffe48a' : '#f6f7ff';
     ctx.font = 'bold 17px sans-serif';

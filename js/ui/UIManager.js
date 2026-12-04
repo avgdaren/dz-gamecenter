@@ -12,6 +12,13 @@ function formatTime(sec) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
+function renderIconHtml(item, className = 'ui-icon-img') {
+  if (item?.iconUrl) {
+    return `<img class="${className}" src="${item.iconUrl}" alt="${item.name || ''}" />`;
+  }
+  return item?.icon || '✦';
+}
+
 export class UIManager {
   constructor({ storage, discuz, callbacks }) {
     this.storage = storage;
@@ -378,7 +385,7 @@ export class UIManager {
       const def = WEAPONS[slot.id];
       return `
         <div class="item-slot ${def.isEvolved ? 'evolved' : ''}" title="${def.name}">
-          <span>${def.icon}</span>
+          ${renderIconHtml(def, 'slot-icon-img')}
           <span class="slot-lv">${def.isEvolved ? '★' : slot.level}</span>
         </div>
       `;
@@ -392,7 +399,7 @@ export class UIManager {
       const def = PASSIVES[pid];
       return `
         <div class="item-slot" title="${def.name}">
-          <span>${def.icon}</span>
+          ${renderIconHtml(def, 'slot-icon-img')}
           <span class="slot-lv">${lv}</span>
         </div>
       `;
@@ -425,7 +432,7 @@ export class UIManager {
     this.el.upgradeCards.innerHTML = choices.map((c, idx) => `
       <div class="upgrade-card" data-idx="${idx}">
         <span class="card-type-tag">${c.tag}</span>
-        <div class="card-icon">${c.icon}</div>
+        <div class="card-icon">${renderIconHtml(c)}</div>
         <div class="card-title">${c.name}</div>
         <div class="card-level">${c.levelText}</div>
         <div class="card-desc">${c.desc}</div>
@@ -455,7 +462,7 @@ export class UIManager {
     this.el.chestTitle.textContent = hasEvo ? '✦ 超武进化降临！✦' : '开启了圣辉宝箱！';
     this.el.chestRewards.innerHTML = rewards.map((r) => `
       <div class="chest-item">
-        <div class="chest-item-icon">${r.icon}</div>
+        <div class="chest-item-icon">${renderIconHtml(r)}</div>
         <div>
           <div class="card-title">${r.title}</div>
           <div class="card-desc">${r.desc}</div>
@@ -505,7 +512,7 @@ export class UIManager {
       const pct = Math.max(4, Math.round((w.damage / maxDmg) * 100));
       return `
         <div class="dps-row">
-          <div>${def.icon} ${def.name}${def.isEvolved ? ' ★' : ''}</div>
+          <div>${renderIconHtml(def, 'ui-icon-sm')} ${def.name}${def.isEvolved ? ' ★' : ''}</div>
           <div class="dps-bar-track"><div class="dps-bar-fill" style="width:${pct}%"></div></div>
           <div class="dps-num">${w.damage.toLocaleString()}</div>
         </div>
@@ -537,7 +544,7 @@ export class UIManager {
       if (!st) {
         return `<div class="stigma-slot-pill empty">槽位 ${idx + 1} · 点击下方圣痕装配</div>`;
       }
-      return `<div class="stigma-slot-pill"><span>${st.icon}</span><span>${st.name}</span></div>`;
+      return `<div class="stigma-slot-pill">${renderIconHtml(st, 'ui-icon-sm')}<span>${st.name}</span></div>`;
     }).join('');
 
     this.el.stigmaGrid.innerHTML = STIGMATA.map((s) => {
@@ -559,7 +566,7 @@ export class UIManager {
       return `
         <div class="stigma-card ${isEquipped ? 'equipped' : ''}">
           <div class="talent-head">
-            <span class="talent-title">${s.icon} ${s.name}</span>
+            <span class="talent-title">${renderIconHtml(s, 'ui-icon-sm')} ${s.name}</span>
             <span class="stigma-tag">${s.tag}</span>
           </div>
           <div class="talent-desc">${s.desc}</div>
@@ -601,7 +608,7 @@ export class UIManager {
       return `
         <div class="talent-card">
           <div class="talent-head">
-            <span class="talent-title">${t.icon} ${t.name}</span>
+            <span class="talent-title">${renderIconHtml(t, 'ui-icon-sm')} ${t.name}</span>
             <span class="talent-lv">LV.${lv} / ${t.maxLevel}</span>
           </div>
           <div class="talent-desc">${t.desc}</div>
@@ -647,11 +654,11 @@ export class UIManager {
       return `
         <div class="codex-row">
           <div class="codex-formula">
-            <span>${base.icon} ${base.name} (LV.5)</span>
+            <span>${renderIconHtml(base, 'ui-icon-sm')} ${base.name} (LV.5)</span>
             <span>+</span>
-            <span>${passive.icon} ${passive.name}</span>
+            <span>${renderIconHtml(passive, 'ui-icon-sm')} ${passive.name}</span>
             <span>＝</span>
-            <span class="codex-evo">${evo.icon} ${evo.name}</span>
+            <span class="codex-evo">${renderIconHtml(evo, 'ui-icon-sm')} ${evo.name}</span>
           </div>
           <div class="section-hint">${evo.desc}</div>
         </div>

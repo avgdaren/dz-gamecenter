@@ -305,6 +305,7 @@ export class Renderer {
   }
 
   _drawCandles(ctx, world) {
+    const candleImg = this._getImage('./assets/pickups/holy_candle.png');
     for (const c of world.candles) {
       ctx.save();
       ctx.translate(c.x, c.y);
@@ -314,28 +315,37 @@ export class Renderer {
       ctx.arc(0, -4, 28 + flick, 0, Math.PI * 2);
       ctx.fill();
 
-      // 圣殿烛台底座
-      ctx.fillStyle = '#c89e4b';
-      ctx.fillRect(-10, 8, 20, 4);
-      ctx.fillStyle = '#e8c97e';
-      ctx.fillRect(-4, -8, 8, 17);
-      // 火焰
-      ctx.fillStyle = '#ffae42';
-      ctx.beginPath();
-      ctx.ellipse(0, -13, 5, 8 + flick * 0.4, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#fff8cf';
-      ctx.beginPath();
-      ctx.ellipse(0, -12, 2.5, 4.5, 0, 0, Math.PI * 2);
-      ctx.fill();
+      if (candleImg) {
+        ctx.drawImage(candleImg, -22, -26, 44, 44);
+      } else {
+        ctx.fillStyle = '#c89e4b';
+        ctx.fillRect(-10, 8, 20, 4);
+        ctx.fillStyle = '#e8c97e';
+        ctx.fillRect(-4, -8, 8, 17);
+        ctx.fillStyle = '#ffae42';
+        ctx.beginPath();
+        ctx.ellipse(0, -13, 5, 8 + flick * 0.4, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     }
   }
 
   _drawGems(ctx, world) {
+    const gemUrls = [
+      './assets/pickups/exp_crystal_blue.png',
+      './assets/pickups/exp_crystal_purple.png',
+      './assets/pickups/exp_crystal_gold.png',
+    ];
     const colors = ['#7ce8ff', '#b294ff', '#ffe07a'];
     for (let i = 0; i < world.gems.length; i++) {
       const g = world.gems[i];
+      const img = this._getImage(gemUrls[g.tier] || gemUrls[0]);
+      if (img) {
+        const sz = g.tier === 2 ? 22 : g.tier === 1 ? 19 : 16;
+        ctx.drawImage(img, g.x - sz / 2, g.y - sz / 2, sz, sz);
+        continue;
+      }
       const sz = g.tier === 2 ? 8.5 : g.tier === 1 ? 7 : 5.5;
       ctx.fillStyle = colors[g.tier] || colors[0];
       ctx.beginPath();
@@ -345,18 +355,12 @@ export class Renderer {
       ctx.lineTo(g.x - sz * 0.72, g.y);
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.65)';
-      ctx.beginPath();
-      ctx.moveTo(g.x, g.y - sz * 0.55);
-      ctx.lineTo(g.x + sz * 0.3, g.y);
-      ctx.lineTo(g.x, g.y + sz * 0.1);
-      ctx.lineTo(g.x - sz * 0.3, g.y);
-      ctx.closePath();
-      ctx.fill();
     }
   }
 
   _drawPickups(ctx, world) {
+    const chestImg = this._getImage('./assets/pickups/radiant_chest.png');
+    const featherImg = this._getImage('./assets/pickups/holy_feather.png');
     for (const p of world.pickups) {
       ctx.save();
       ctx.translate(p.x, p.y + Math.sin(p.pulse) * 4);
@@ -367,16 +371,23 @@ export class Renderer {
         ctx.fillStyle = beam;
         ctx.fillRect(-18, -140, 36, 156);
 
-        ctx.fillStyle = '#e5a93c';
-        ctx.strokeStyle = '#fff8dc';
-        ctx.lineWidth = 2.2;
+        if (chestImg) {
+          ctx.drawImage(chestImg, -22, -22, 44, 44);
+        } else {
+          ctx.fillStyle = '#e5a93c';
+          ctx.strokeStyle = '#fff8dc';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.roundRect(-15, -11, 30, 22, 5);
+          ctx.fill();
+          ctx.stroke();
+        }
+      } else if (p.kind === 'feather' && featherImg) {
+        ctx.fillStyle = 'rgba(255, 240, 180, 0.22)';
         ctx.beginPath();
-        ctx.roundRect(-15, -11, 30, 22, 5);
+        ctx.arc(0, 0, 16, 0, Math.PI * 2);
         ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#fff5c4';
-        ctx.fillRect(-15, -2, 30, 4);
-        ctx.fillRect(-3.5, -5, 7, 10);
+        ctx.drawImage(featherImg, -14, -14, 28, 28);
       } else {
         ctx.fillStyle = 'rgba(255, 240, 180, 0.22)';
         ctx.beginPath();
@@ -415,6 +426,38 @@ export class Renderer {
         ctx.arc(0, 0, e.radius + 11, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
+      }
+
+      const spriteImg = this._getImage(`./assets/enemies/${e.typeId}.png`);
+      if (spriteImg) {
+        const facingLeft = world.player.x < e.x;
+        const bob = Math.sin(world.elapsed * 9 + e.uid) * (e.isBoss ? 3 : 1.8);
+        const pulse = e.shape === 'bomber' && e.aiState === 'priming'
+          ? 1 + Math.sin(world.elapsed * 28) * 0.16
+          : 1;
+        const drawSize = e.radius * (e.isBoss ? 3.1 : e.isElite ? 2.9 : 2.75) * pulse;
+        ctx.save();
+        ctx.translate(0, bob);
+        if (facingLeft) ctx.scale(-1, 1);
+        ctx.drawImage(spriteImg, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+        if (e.flashTimer > 0) {
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+          ctx.beginPath();
+          ctx.arc(0, 0, e.radius * 0.95, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        if (e.isElite && !e.isBoss) {
+          const w = 48;
+          ctx.fillStyle = 'rgba(0,0,0,0.65)';
+          ctx.fillRect(-w / 2, -e.radius - 18, w, 5);
+          ctx.fillStyle = '#ff6b8b';
+          ctx.fillRect(-w / 2, -e.radius - 18, w * Math.max(0, e.hp / e.maxHp), 5);
+        }
+        ctx.restore();
+        continue;
       }
 
       const bodyColor = e.flashTimer > 0 ? '#ffffff' : e.color;
@@ -578,6 +621,7 @@ export class Renderer {
     const ch = p.character;
     const flap = Math.sin(p.animTime * (p.ultActiveTimer > 0 ? 18 : 8.5)) * 7;
     const wingScale = p.ultActiveTimer > 0 ? 1.48 : 1.05;
+    const spriteImg = this._getImage(ch.spriteUrl);
     const portraitImg = this._getImage(ch.portraitUrl);
 
     ctx.save();
@@ -627,75 +671,87 @@ export class Renderer {
     ctx.ellipse(0, 21, 17, 6.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // 多层圣洁羽翼（每侧 2 层羽翼，饱满华丽）
-    ctx.save();
-    ctx.scale(wingScale, wingScale);
-    for (const side of [-1, 1]) {
-      ctx.save();
-      ctx.scale(side, 1);
-      // 上层主翼
-      ctx.fillStyle = ch.wingColor || '#fff2bf';
-      ctx.globalAlpha = 0.94;
-      ctx.beginPath();
-      ctx.moveTo(8, -2);
-      ctx.quadraticCurveTo(32, -24 + flap, 42, -2 + flap * 0.6);
-      ctx.quadraticCurveTo(26, 8 + flap * 0.3, 8, 6);
-      ctx.closePath();
-      ctx.fill();
-      // 下层副翼
-      ctx.fillStyle = ch.themeColor || '#f6d57a';
-      ctx.globalAlpha = 0.72;
-      ctx.beginPath();
-      ctx.moveTo(8, 3);
-      ctx.quadraticCurveTo(28, 2 + flap * 0.5, 34, 17 + flap * 0.4);
-      ctx.quadraticCurveTo(18, 18, 7, 10);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-    ctx.restore();
-
-    // 角色主体：内嵌高清二次元角色圆形徽章头像（辨识度拉满！）
     const r = p.radius + 3;
-    if (portraitImg) {
+    if (spriteImg) {
+      // Q 版战斗小人：带左右朝向翻转与轻快跑动弹跳
+      const isMoving = Math.hypot(p.vx, p.vy) > 15;
+      const bounce = isMoving ? Math.abs(Math.sin(p.animTime * 14)) * -4.5 : Math.sin(p.animTime * 3.5) * 1.5;
+      const tilt = isMoving ? Math.sin(p.animTime * 14) * 0.06 : 0;
+      const facingLeft = p.facingX < -0.1;
+      const drawSize = 58 * (p.ultActiveTimer > 0 ? 1.12 : 1.0);
+
       ctx.save();
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.clip();
-      const s = r * 2.5;
-      ctx.drawImage(portraitImg, -s / 2, -s * 0.34, s, s * (portraitImg.height / portraitImg.width));
+      ctx.translate(0, bounce - 4);
+      ctx.rotate(tilt);
+      if (facingLeft) ctx.scale(-1, 1);
+      ctx.drawImage(spriteImg, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
       if (p.hurtFlashTimer > 0) {
-        ctx.fillStyle = 'rgba(255, 75, 110, 0.55)';
-        ctx.fillRect(-r, -r, r * 2, r * 2);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = 'rgba(255, 70, 100, 0.5)';
+        ctx.beginPath();
+        ctx.arc(0, 0, 22, 0, Math.PI * 2);
+        ctx.fill();
       }
       ctx.restore();
     } else {
-      ctx.fillStyle = p.hurtFlashTimer > 0 ? '#ff6b8b' : '#f9fbff';
+      // 多层圣洁羽翼 + 透明立绘徽章回退（加百列 / 路西菲尔）
+      ctx.save();
+      ctx.scale(wingScale, wingScale);
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.scale(side, 1);
+        ctx.fillStyle = ch.wingColor || '#fff2bf';
+        ctx.globalAlpha = 0.94;
+        ctx.beginPath();
+        ctx.moveTo(8, -2);
+        ctx.quadraticCurveTo(32, -24 + flap, 42, -2 + flap * 0.6);
+        ctx.quadraticCurveTo(26, 8 + flap * 0.3, 8, 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = ch.themeColor || '#f6d57a';
+        ctx.globalAlpha = 0.72;
+        ctx.beginPath();
+        ctx.moveTo(8, 3);
+        ctx.quadraticCurveTo(28, 2 + flap * 0.5, 34, 17 + flap * 0.4);
+        ctx.quadraticCurveTo(18, 18, 7, 10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+
+      if (portraitImg) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.clip();
+        const s = r * 2.5;
+        ctx.drawImage(portraitImg, -s / 2, -s * 0.34, s, s * (portraitImg.height / portraitImg.width));
+        if (p.hurtFlashTimer > 0) {
+          ctx.fillStyle = 'rgba(255, 75, 110, 0.55)';
+          ctx.fillRect(-r, -r, r * 2, r * 2);
+        }
+        ctx.restore();
+      } else {
+        ctx.fillStyle = p.hurtFlashTimer > 0 ? '#ff6b8b' : '#f9fbff';
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = p.ultActiveTimer > 0 ? '#fff6c7' : ch.themeColor;
+      ctx.lineWidth = p.ultActiveTimer > 0 ? 3.2 : 2.5;
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.stroke();
     }
-
-    // 角色圣金发光外框
-    ctx.strokeStyle = p.ultActiveTimer > 0 ? '#fff6c7' : ch.themeColor;
-    ctx.lineWidth = p.ultActiveTimer > 0 ? 3.2 : 2.5;
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // 头顶金色圣环
-    ctx.strokeStyle = ch.themeColor;
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.ellipse(0, -r - 7, 13, 4.2, 0, 0, Math.PI * 2);
-    ctx.stroke();
 
     // 脚下精简血条
     const hpPct = Math.max(0, p.hp / p.stats.maxHp);
     ctx.fillStyle = 'rgba(0,0,0,0.65)';
-    ctx.fillRect(-20, r + 8, 40, 4.5);
+    ctx.fillRect(-20, r + 10, 40, 4.5);
     ctx.fillStyle = hpPct > 0.35 ? '#5ef2a8' : '#ff5b77';
-    ctx.fillRect(-20, r + 8, 40 * hpPct, 4.5);
+    ctx.fillRect(-20, r + 10, 40 * hpPct, 4.5);
 
     ctx.restore();
   }

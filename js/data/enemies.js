@@ -13,6 +13,7 @@ export const ENEMIES = {
     color: '#7c5cff',
     eyeColor: '#ff70a6',
     shape: 'imp',
+    spriteUrl: './assets/enemies/imp.png',
     behavior: 'chase',
   },
   bat: {
@@ -26,6 +27,7 @@ export const ENEMIES = {
     color: '#4e3f78',
     eyeColor: '#ff5277',
     shape: 'bat',
+    spriteUrl: './assets/enemies/bat.png',
     behavior: 'chase',
   },
   hound: {
@@ -39,6 +41,7 @@ export const ENEMIES = {
     color: '#c94b7d',
     eyeColor: '#ffe77a',
     shape: 'hound',
+    spriteUrl: './assets/enemies/hound.png',
     behavior: 'charger', // 靠近后红线蓄力突进
     chargeRange: 300,
     chargeSpeed: 430,
@@ -54,6 +57,7 @@ export const ENEMIES = {
     color: '#a8385d',
     eyeColor: '#7ce8ff',
     shape: 'cultist',
+    spriteUrl: './assets/enemies/cultist.png',
     behavior: 'ranged', // 中距离发射深渊弹幕
     shootRange: 360,
     shootCooldown: 2.6,
@@ -70,6 +74,7 @@ export const ENEMIES = {
     color: '#ff6f3c',
     eyeColor: '#fff5b8',
     shape: 'bomber',
+    spriteUrl: './assets/enemies/bomber.png',
     behavior: 'exploder', // 靠近展开红圈倒计时自爆
     explodeTriggerDist: 92,
     explodeRadius: 108,
@@ -85,6 +90,7 @@ export const ENEMIES = {
     color: '#6b6f85',
     eyeColor: '#ff965a',
     shape: 'knight',
+    spriteUrl: './assets/enemies/gargoyle.png',
     behavior: 'chase',
     knockbackResist: 0.78, // 高抗击退
   },
@@ -99,6 +105,7 @@ export const ENEMIES = {
     color: '#e03c75',
     eyeColor: '#fff0a8',
     shape: 'elite',
+    spriteUrl: './assets/enemies/elite_fallen.png',
     behavior: 'elite_caster', // 周期释放扇形弹幕
     knockbackResist: 0.7,
     isElite: true,
@@ -115,6 +122,7 @@ export const ENEMIES = {
     color: '#ff2454',
     eyeColor: '#fff4c2',
     shape: 'boss',
+    spriteUrl: './assets/enemies/boss_abyss_lord.png',
     behavior: 'boss', // 三技能循环 + 50% 血量二阶段狂暴
     knockbackResist: 1.0,
     isBoss: true,

@@ -56,7 +56,15 @@ export class Player {
     let area = base.area;
     let pickupRange = base.pickupRange * (1 + (t.pickup || 0) * 0.16);
     let critChance = base.critChance;
-    const critMult = this.character.id === 'michael' && this.charStar >= 3 ? 2.05 : 1.75;
+    let critMult = this.character.id === 'michael' && this.charStar >= 3 ? 2.05 : 1.75;
+    if (this.character.id === 'gabriel' && this.charStar >= 3) {
+      moveSpeed *= 1.12;
+      pickupRange *= 1.3;
+    }
+    if (this.character.id === 'lucifer' && this.charStar >= 3) {
+      critChance += 0.1;
+      critMult = 1.95;
+    }
     let hpRegen = this.character.id === 'raphael' && this.charStar >= 3 ? 0.65 : 0.25;
     let expMult = 1.0;
     let featherMult = 1 + (t.greed || 0) * 0.12;
@@ -111,6 +119,12 @@ export class Player {
           might *= 1.3;
           cooldown *= 0.8;
         }
+      } else if (this.character.id === 'gabriel') {
+        moveSpeed *= 1.35;
+        cooldown *= this.charStar >= 5 ? 0.55 : 0.72;
+      } else if (this.character.id === 'lucifer') {
+        might *= 1.45;
+        critChance += 0.25;
       }
     }
 

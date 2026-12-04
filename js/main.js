@@ -78,6 +78,7 @@ class AngelSurvivorsApp {
           rewards.push({
             isEvolution: true,
             icon: evolvedDef.icon,
+            iconUrl: evolvedDef.iconUrl,
             title: `超武进化：${evolvedDef.name}`,
             desc: evolvedDef.desc,
           });
@@ -89,6 +90,7 @@ class AngelSurvivorsApp {
           this.audio.playLevelUp();
           rewards.push({
             icon: choices[0].icon,
+            iconUrl: choices[0].iconUrl,
             title: `${choices[0].name} (${choices[0].levelText})`,
             desc: choices[0].desc,
           });
@@ -101,6 +103,7 @@ class AngelSurvivorsApp {
       this.world.player.heal(this.world.player.stats.maxHp * 0.25);
       rewards.push({
         icon: '🪶',
+        iconUrl: './assets/pickups/holy_feather.png',
         title: `圣辉赐福 +${bonusFeathers} 圣羽`,
         desc: '同时恢复 25% 最大生命值。',
       });

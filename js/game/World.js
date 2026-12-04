@@ -163,6 +163,23 @@ export class World {
           }
         }
       }
+    } else if (this.character.id === 'lucifer') {
+      // 路西菲尔觉醒：全屏暗影风暴 + 吸取全图圣晶
+      for (const g of this.gems) g.magnetized = true;
+      const blastMult = this.charStar >= 5 ? 2.0 : 1.0;
+      this.addVisualEffect({
+        kind: 'shockwave',
+        x: this.player.x,
+        y: this.player.y,
+        radius: 420,
+        color: '#d47cff',
+        life: 0.55,
+        maxLife: 0.55,
+      });
+      const near = this.getEnemiesInRadius(this.player.x, this.player.y, 420);
+      for (const e of near) {
+        this.damageEnemy(e, Math.round(210 * blastMult * this.player.stats.might), true, 'ultimate', 140);
+      }
     }
     return true;
   }
@@ -213,6 +230,21 @@ export class World {
           const near = this.getEnemiesInRadius(this.player.x, this.player.y, 210);
           for (const e of near) {
             this.damageEnemy(e, Math.round(40 * this.player.stats.might), false, 'ultimate', 180);
+          }
+        } else if (this.character.id === 'gabriel') {
+          this.player.ultPulseTimer = 0.32;
+          this.addVisualEffect({
+            kind: 'shockwave',
+            x: this.player.x,
+            y: this.player.y,
+            radius: 190,
+            color: '#90f2ff',
+            life: 0.28,
+            maxLife: 0.28,
+          });
+          const near = this.getEnemiesInRadius(this.player.x, this.player.y, 190);
+          for (const e of near) {
+            this.damageEnemy(e, Math.round(48 * this.player.stats.might), false, 'ultimate', 190);
           }
         } else {
           this.player.ultPulseTimer = 0.5;

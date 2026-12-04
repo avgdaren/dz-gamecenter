@@ -89,11 +89,12 @@ export class WeaponSystem {
           kind: 'weapon',
           id: slot.id,
           icon: def.icon,
+          iconUrl: def.iconUrl,
           name: def.name,
           tag: '武器强化',
           levelText: `LV.${slot.level} → LV.${nextLv}`,
           desc: lvInfo.note || def.desc,
-          synergy: passiveDef ? `超武搭配：${passiveDef.icon} ${passiveDef.name}` : '',
+          synergy: passiveDef ? `超武搭配：${passiveDef.name}` : '',
           weight: 1.4,
         });
       }
@@ -110,11 +111,12 @@ export class WeaponSystem {
           kind: 'weapon',
           id: wid,
           icon: def.icon,
+          iconUrl: def.iconUrl,
           name: def.name,
           tag: '新武器',
           levelText: 'NEW · LV.1',
           desc: def.desc,
-          synergy: passiveDef ? `超武搭配：${passiveDef.icon} ${passiveDef.name}` : '',
+          synergy: passiveDef ? `超武搭配：${passiveDef.name}` : '',
           weight: 1.1,
         });
       }
@@ -129,11 +131,12 @@ export class WeaponSystem {
           kind: 'passive',
           id: pid,
           icon: def.icon,
+          iconUrl: def.iconUrl,
           name: def.name,
           tag: '圣物强化',
           levelText: `LV.${lv} → LV.${lv + 1}`,
           desc: def.desc,
-          synergy: wDef ? `进化关联：${wDef.icon} ${wDef.name}` : '',
+          synergy: wDef ? `进化关联：${wDef.name}` : '',
           weight: 1.2,
         });
       }
@@ -150,11 +153,12 @@ export class WeaponSystem {
           kind: 'passive',
           id: pid,
           icon: def.icon,
+          iconUrl: def.iconUrl,
           name: def.name,
           tag: hasMatchingWeapon ? '推荐圣物' : '新圣物',
           levelText: 'NEW · LV.1',
           desc: def.desc,
-          synergy: wDef ? `可进化：${wDef.icon} ${wDef.name}` : '',
+          synergy: wDef ? `可进化：${wDef.name}` : '',
           weight: hasMatchingWeapon ? 1.8 : 0.9,
         });
       }

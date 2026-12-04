@@ -7,7 +7,7 @@ export const STAR_UPGRADE_COSTS = {
 };
 
 /**
- * 角色数据表（支持后续直接通过 portraitUrl 替换高清二次元 PNG 立绘）
+ * 角色数据表（已接入透明底 PNG 立绘与战斗 Q 版精灵）
  */
 export const CHARACTERS = [
   {
@@ -21,7 +21,8 @@ export const CHARACTERS = [
     desc: '圣殿最耀眼的六翼炽天使，擅长高速连射圣光羽刃，灵活优雅地撕裂深渊潮汐。',
     startWeapon: 'feather_blade',
     unlockCost: 0,
-    portraitUrl: './assets/characters/seraphina.jpg',
+    portraitUrl: './assets/characters/seraphina.png',
+    spriteUrl: './assets/characters/seraphina_sprite.png',
     starPerks: {
       3: '3★ 质变：开局初始武器「圣光羽刃」直接 LV.2',
       5: '5★ 质变：「六翼炽天裁决」持续 +2 秒，光羽齐射增至 12 方向',
@@ -54,7 +55,8 @@ export const CHARACTERS = [
     desc: '执掌天界雷霆与裁决之剑的战天使，拥有惊人的范围打击力与暴击爆发。',
     startWeapon: 'thunder_lance',
     unlockCost: 350,
-    portraitUrl: './assets/characters/michael.jpg?v=2',
+    portraitUrl: './assets/characters/michael.png',
+    spriteUrl: './assets/characters/michael_sprite.png',
     starPerks: {
       3: '3★ 质变：暴击伤害倍率提升至 205%（原 175%）',
       5: '5★ 质变：「终焉圣剑降临」冲击波范围 +30% 并额外降下 4 道圣雷',
@@ -87,7 +89,8 @@ export const CHARACTERS = [
     desc: '温柔却不可动摇的治愈与守护天使，以圣咏光环持续净化近身魔物。',
     startWeapon: 'holy_aura',
     unlockCost: 550,
-    portraitUrl: './assets/characters/raphael.jpg?v=2',
+    portraitUrl: './assets/characters/raphael.png',
+    spriteUrl: './assets/characters/raphael_sprite.png',
     starPerks: {
       3: '3★ 质变：每局获得 1 次濒死圣光护佑（保留 35% 生命并清场）',
       5: '5★ 质变：「永恒治愈圣域」期间全武器伤害 +30%、冷却加速 20%',
@@ -109,66 +112,81 @@ export const CHARACTERS = [
       desc: '立刻恢复 50% 最大生命，6秒内进入圣域无敌并持续击退魔物',
     },
   },
+  {
+    id: 'gabriel',
+    name: '加百列',
+    title: '迅捷天使',
+    icon: '🌪️',
+    themeColor: '#90f2ff',
+    accentColor: '#ffe38e',
+    wingColor: '#dcfbff',
+    desc: '司掌天界神谕与疾风的传令天使，机动性与冷却缩减冠绝群翼。',
+    startWeapon: 'sacred_cross',
+    unlockCost: 700,
+    portraitUrl: './assets/characters/gabriel.png',
+    spriteUrl: '',
+    starPerks: {
+      3: '3★ 质变：移动速度额外 +12%，拾取范围 +30%',
+      5: '5★ 质变：「疾风神谕时刻」期间全武器冷却再缩减 35%',
+    },
+    stats: {
+      maxHp: 105,
+      moveSpeed: 238,
+      might: 1.04,
+      cooldown: 0.88,
+      area: 1.05,
+      pickupRange: 125,
+      critChance: 0.14,
+    },
+    ultimate: {
+      id: 'gabriel_gale',
+      name: '疾风神谕时刻',
+      quote: '「神谕已至，无人能追上圣风的轨迹！」',
+      duration: 6,
+      desc: '6秒内移速与攻速爆发提升，周身席卷神圣飓风击退并重创魔物',
+    },
+  },
+  {
+    id: 'lucifer',
+    name: '路西菲尔',
+    title: '堕落天使',
+    icon: '🖤',
+    themeColor: '#d47cff',
+    accentColor: '#ff4d79',
+    wingColor: '#9c52d9',
+    desc: '曾居晨星之位的堕落使徒，以极致暴击与暗影星雨收割深渊。',
+    startWeapon: 'prayer_orb',
+    unlockCost: 900,
+    portraitUrl: './assets/characters/lucifer.png',
+    spriteUrl: '',
+    starPerks: {
+      3: '3★ 质变：基础暴击率 +10%，暴击伤害提升至 195%',
+      5: '5★ 质变：「黑翼深渊风暴」瞬间吸取全图圣晶并触发双倍暗影爆破',
+    },
+    stats: {
+      maxHp: 115,
+      moveSpeed: 210,
+      might: 1.24,
+      cooldown: 0.94,
+      area: 1.08,
+      pickupRange: 95,
+      critChance: 0.22,
+    },
+    ultimate: {
+      id: 'lucifer_abyss',
+      name: '黑翼深渊风暴',
+      quote: '「连圣光都畏惧的深渊，就由我亲手吞噬。」',
+      duration: 5,
+      desc: '瞬间释放全屏暗影冲击波并吸取全图圣晶，5秒内攻击倍率大幅飙升',
+    },
+  },
 ];
 
 export function getCharacterById(id) {
   return CHARACTERS.find((c) => c.id === id) || CHARACTERS[0];
 }
 
-/**
- * 为尚未配置外部 PNG 立绘的角色生成高颜值圣洁奇幻 SVG 立绘
- */
 export function buildCharacterSvg(char) {
   const main = char.themeColor || '#f6d57a';
-  const accent = char.accentColor || '#7ce8ff';
-  const wing = char.wingColor || '#fff2bf';
-  return `
-    <svg viewBox="0 0 260 280" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="bgGlow_${char.id}" cx="50%" cy="42%" r="50%">
-          <stop offset="0%" stop-color="${main}" stop-opacity="0.45"/>
-          <stop offset="65%" stop-color="${accent}" stop-opacity="0.12"/>
-          <stop offset="100%" stop-color="${main}" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="wingGrad_${char.id}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-          <stop offset="55%" stop-color="${wing}" stop-opacity="0.88"/>
-          <stop offset="100%" stop-color="${accent}" stop-opacity="0.58"/>
-        </linearGradient>
-        <linearGradient id="robeGrad_${char.id}" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#f9fbff"/>
-          <stop offset="55%" stop-color="#dbe6ff"/>
-          <stop offset="100%" stop-color="${main}" stop-opacity="0.9"/>
-        </linearGradient>
-      </defs>
-      <circle cx="130" cy="126" r="112" fill="url(#bgGlow_${char.id})"/>
-      <!-- 圣洁光环 -->
-      <ellipse cx="130" cy="52" rx="46" ry="12" fill="none" stroke="${main}" stroke-width="3.5" opacity="0.95"/>
-      <ellipse cx="130" cy="52" rx="34" ry="8" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.8"/>
-      <!-- 左翼 -->
-      <path d="M112 126 C72 86, 22 72, 16 112 C34 114, 52 120, 68 134 C40 132, 22 146, 30 172 C56 164, 80 156, 108 152 Z"
-            fill="url(#wingGrad_${char.id})" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.5"/>
-      <!-- 右翼 -->
-      <path d="M148 126 C188 86, 238 72, 244 112 C226 114, 208 120, 192 134 C220 132, 238 146, 230 172 C204 164, 180 156, 152 152 Z"
-            fill="url(#wingGrad_${char.id})" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.5"/>
-      <!-- 秀发后层 -->
-      <path d="M98 92 C90 132, 92 170, 106 192 L154 192 C168 170, 170 132, 162 92 Z" fill="${main}" opacity="0.72"/>
-      <!-- 圣洁长裙 -->
-      <path d="M108 136 L152 136 L176 244 C150 256, 110 256, 84 244 Z" fill="url(#robeGrad_${char.id})" stroke="${main}" stroke-width="2"/>
-      <!-- 胸口圣徽 -->
-      <polygon points="130,144 140,158 130,172 120,158" fill="${main}" stroke="#fff" stroke-width="1.5"/>
-      <!-- 头部与二次元轮廓 -->
-      <circle cx="130" cy="96" r="27" fill="#fff2e8" stroke="${main}" stroke-width="1.8"/>
-      <!-- 刘海 -->
-      <path d="M102 92 C106 64, 154 64, 158 92 C146 80, 138 92, 130 82 C122 92, 114 80, 102 92 Z" fill="${main}"/>
-      <!-- 双眼 -->
-      <ellipse cx="120" cy="99" rx="3.4" ry="4.6" fill="#27325c"/>
-      <ellipse cx="140" cy="99" rx="3.4" ry="4.6" fill="#27325c"/>
-      <circle cx="121.2" cy="97.5" r="1.4" fill="#ffffff"/>
-      <circle cx="141.2" cy="97.5" r="1.4" fill="#ffffff"/>
-      <!-- 星芒装饰 -->
-      <path d="M52 58 L55 66 L63 69 L55 72 L52 80 L49 72 L41 69 L49 66 Z" fill="${main}" opacity="0.9"/>
-      <path d="M210 66 L212 72 L218 74 L212 76 L210 82 L208 76 L202 74 L208 72 Z" fill="${accent}" opacity="0.9"/>
-    </svg>
-  `;
+  return `<div style="font-size:72px;line-height:1;color:${main}">${char.icon}</div>`;
 }
