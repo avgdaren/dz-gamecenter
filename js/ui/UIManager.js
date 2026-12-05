@@ -235,17 +235,9 @@ export class UIManager {
 
     document.getElementById('btn-share-discuz').addEventListener('click', async () => {
       if (!this.lastReport) return;
-      const posterDataUrl = this.lastPosterUrl || await generateReportPoster(this.lastReport, this.discuz.username);
-      this.lastPosterUrl = posterDataUrl;
-      const res = await this.discuz.shareReportPost({
-        posterDataUrl,
-        summaryText: `我在《天使幸存者》${this.lastReport.stage.name}存活了 ${formatTime(this.lastReport.elapsed)}，击杀 ${this.lastReport.kills} 只魔物！`,
-        runData: this.lastReport,
-      });
-      if (res.ok) {
-        alert('战报已成功发布至 Discuz 论坛！');
-      } else {
-        alert(res.message || '分享失败');
+      const res = await this.discuz.copyForumReportBBCode(this.lastReport);
+      if (res.message) {
+        alert(res.message);
       }
     });
   }
@@ -718,7 +710,7 @@ export class UIManager {
             <div class="section-hint">${r.characterName} · ${r.stageName}</div>
           </div>
         </div>
-        <div class="section-hint">⏱ ${formatTime(r.elapsed)} · 💀 ${r.kills} · 评级 ${r.rank}</div>
+        <div class="section-hint">${r.isPlatformRow ? `🏆 ${r.score.toLocaleString()} 分` : `⏱ ${formatTime(r.elapsed)} · 💀 ${r.kills} · 评级 ${r.rank}`}</div>
       </div>
     `).join('');
   }

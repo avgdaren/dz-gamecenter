@@ -4,6 +4,7 @@ import { InputManager } from './core/InputManager.js';
 import { AudioManager } from './core/AudioManager.js';
 import { getCharacterById } from './data/characters.js';
 import { getStageById } from './data/enemies.js';
+import { WEAPONS } from './data/weapons.js';
 import { World } from './game/World.js';
 import { Renderer } from './game/Renderer.js';
 import { StorageAdapter } from './platform/StorageAdapter.js';
@@ -16,7 +17,12 @@ class AngelSurvivorsApp {
     this.bus = new EventBus();
     this.audio = new AudioManager();
     this.storage = new StorageAdapter();
-    this.discuz = new DiscuzBridge();
+    this.discuz = new DiscuzBridge({
+      onHostInit: () => this.ui?.renderLobby(),
+      onForcePause: () => {
+        if (this.state === 'playing') this._togglePause();
+      },
+    });
     this.renderer = new Renderer(this.canvas);
 
     this.world = null;
@@ -117,25 +123,49 @@ class AngelSurvivorsApp {
       this.audio.playBgm('lobby');
       this.storage.addFeathers(report.feathersEarned);
 
-      const score = Math.round(report.elapsed * 15 + report.kills * 12 + (report.victory ? 5000 : 0));
-      const rank = report.victory ? 'S' : report.elapsed >= 480 ? 'A' : report.elapsed >= 210 ? 'B' : 'C';
+      const evolvedCount = (report.weapons || []).filter((w) => WEAPONS[w.id]?.isEvolved).length;
+      const modeMult = report.mode?.id === 'hard' ? 1.45 : 1.0;
+      const stageMult = report.stage?.id === 'blood_belfry' ? 1.15 : 1.0;
+      const baseScore =
+        Math.round(report.elapsed) * 15 +
+        report.kills * 12 +
+        evolvedCount * 800 +
+        (report.victory ? 5000 : 0);
+      const score = Math.round(baseScore * modeMult * stageMult);
+      const rank = report.victory ? 'S' : report.elapsed >= 180 ? 'A' : report.elapsed >= 90 ? 'B' : 'C';
+
       const entry = {
         username: this.discuz.username,
         characterName: report.character.name,
-        stageName: report.stage.name,
+        stageName: `${report.stage.name} (${report.mode?.name || '标准'})`,
         elapsed: Math.round(report.elapsed),
         kills: report.kills,
         rank,
         score,
       };
       this.storage.recordRun(entry);
-      this.discuz.submitScore(entry);
+
+      // 提交给 Discuz 游戏中心 verify.php 校验并计入日/周/总榜
+      this.discuz.submitScore({
+        score,
+        mode: report.mode?.id || 'standard',
+        stage: report.stage.id,
+        char: report.character.id,
+        elapsed: Math.round(report.elapsed),
+        kills: report.kills,
+        level: report.level,
+        damage: Math.round(report.totalDamage || 0),
+        evolved: evolvedCount,
+        victory: report.victory ? 1 : 0,
+      });
+
       this.ui.showResultModal(report);
     });
   }
 
   startRun(charId, stageId, modeId = 'standard') {
     this.audio.unlock();
+    this.discuz.startRun();
     const character = getCharacterById(charId);
     const stage = getStageById(stageId);
 
