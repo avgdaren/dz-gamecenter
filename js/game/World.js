@@ -51,6 +51,7 @@ export class World {
     this.candleTimer = 15;
     this.triggeredElites = new Set();
     this.triggeredRings = new Set();
+    this.bossWarningTriggered = false;
     this.bossSpawned = false;
     this.activeBoss = null;
     this.currentWaveLabel = stage.waves[0]?.label || '第 1 波';
@@ -321,6 +322,13 @@ export class World {
         this._spawnSwarmRing(22, hpScale * 0.85);
         this.bus.emit('banner', '🚨 深渊包围阵型！注意走位突破重围');
       }
+    }
+
+    // 倒计时最后 25 秒提前平滑切入 Boss 曲热场，让 Boss 降临瞬间正好撞上高潮段落
+    if (!this.bossWarningTriggered && this.elapsed >= this.durationSec - 25) {
+      this.bossWarningTriggered = true;
+      this.audio.playBgm('boss', 1200);
+      this.bus.emit('banner', '⚠️ 深渊领主即将降临！最后 25 秒终末冲刺！');
     }
 
     // 终局 Boss 降临（按玩家当前超武数量与星级动态适配血量，保证 30~45 秒史诗战）

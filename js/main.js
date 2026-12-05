@@ -152,7 +152,8 @@ class AngelSurvivorsApp {
     });
 
     this.state = 'playing';
-    this.audio.playBgm('battle');
+    this.audio.setBgmDucking(false);
+    this.audio.playBgm('battle', 700);
     this.ui.showBattleHUD(stage);
     this.ui.updateHUD(this.world);
     this.ui.showBanner(`✦ ${stage.name} · ${this.world.mode.name}开始！`);
@@ -164,6 +165,7 @@ class AngelSurvivorsApp {
     this.pendingLevelUps -= 1;
     this.state = 'modal';
     this.loop.setPaused(true);
+    this.audio.setBgmDucking(true);
 
     const renderChoices = () => {
       const choices = this.world.weapons.generateUpgradeChoices(3);
@@ -193,6 +195,7 @@ class AngelSurvivorsApp {
   _resumeFromModal() {
     if (!this.world || this.world.isFinished) return;
     this.state = 'playing';
+    this.audio.setBgmDucking(false);
     this.loop.setPaused(false);
   }
 
@@ -201,10 +204,12 @@ class AngelSurvivorsApp {
     if (this.state === 'playing') {
       this.state = 'paused';
       this.loop.setPaused(true);
+      this.audio.setBgmDucking(true);
       this.ui.showPauseModal(this.world, true);
     } else if (this.state === 'paused') {
       this.state = 'playing';
       this.ui.showPauseModal(this.world, false);
+      this.audio.setBgmDucking(false);
       this.loop.setPaused(false);
     }
   }

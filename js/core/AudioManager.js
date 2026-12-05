@@ -17,6 +17,8 @@ export class AudioManager {
     this.currentBgmKey = null;
     this.currentAudio = null;
     this.bgmVolume = 0.42;
+    this.bgmDucked = false;
+    this._fadeTimers = new WeakMap();
   }
 
   unlock() {
@@ -57,10 +59,46 @@ export class AudioManager {
     return this.muted;
   }
 
+  _getTargetBgmVolume() {
+    return this.bgmDucked ? this.bgmVolume * 0.42 : this.bgmVolume;
+  }
+
+  _fadeAudio(audio, targetVol, durationMs = 800, pauseOnZero = false) {
+    if (!audio) return;
+    const prevTimer = this._fadeTimers.get(audio);
+    if (prevTimer) clearInterval(prevTimer);
+
+    const startVol = audio.volume;
+    const steps = Math.max(1, Math.round(durationMs / 40));
+    let step = 0;
+
+    const timer = setInterval(() => {
+      step += 1;
+      const ratio = Math.min(1, step / steps);
+      audio.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * ratio));
+      if (ratio >= 1) {
+        clearInterval(timer);
+        this._fadeTimers.delete(audio);
+        if (pauseOnZero && targetVol <= 0.001) {
+          audio.pause();
+          audio.currentTime = 0;
+        }
+      }
+    }, 40);
+    this._fadeTimers.set(audio, timer);
+  }
+
+  setBgmDucking(ducked) {
+    this.bgmDucked = ducked;
+    if (this.currentAudio && !this.currentAudio.paused) {
+      this._fadeAudio(this.currentAudio, this._getTargetBgmVolume(), 260, false);
+    }
+  }
+
   /**
-   * 播放指定 BGM（若对应文件尚未放入 assets/audio/，静默跳过不报错）
+   * 平滑交叉淡入淡出切换 BGM（若对应文件尚未放入 assets/audio/，则平滑淡出当前曲目）
    */
-  playBgm(key) {
+  playBgm(key, fadeMs = 850) {
     const map = {
       lobby: './assets/audio/bgm_lobby.mp3',
       battle: './assets/audio/bgm_battle.mp3',
@@ -69,9 +107,9 @@ export class AudioManager {
     const url = map[key];
     if (!url || this.currentBgmKey === key) return;
 
-    if (this.currentAudio) {
-      this.currentAudio.pause();
-      this.currentAudio.currentTime = 0;
+    const prevAudio = this.currentAudio;
+    if (prevAudio) {
+      this._fadeAudio(prevAudio, 0, fadeMs, true);
     }
     this.currentBgmKey = key;
 
@@ -79,28 +117,34 @@ export class AudioManager {
     if (!audio) {
       audio = new Audio(url);
       audio.loop = true;
-      audio.volume = this.bgmVolume;
+      audio.volume = 0;
       audio.muted = this.muted;
       audio.onerror = () => {
-        // 文件尚未放入时不报错
         audio._missing = true;
       };
       this.bgmTracks.set(key, audio);
     }
 
-    if (audio._missing) return;
+    if (audio._missing) {
+      this.currentAudio = null;
+      return;
+    }
+
     this.currentAudio = audio;
     audio.muted = this.muted;
     audio.currentTime = 0;
+    audio.volume = 0;
     if (!this.muted) {
-      audio.play().catch(() => {});
+      audio.play()
+        .then(() => this._fadeAudio(audio, this._getTargetBgmVolume(), fadeMs, false))
+        .catch(() => {});
     }
   }
 
-  stopBgm() {
+  stopBgm(fadeMs = 600) {
     if (this.currentAudio) {
-      this.currentAudio.pause();
-      this.currentAudio.currentTime = 0;
+      this._fadeAudio(this.currentAudio, 0, fadeMs, true);
+      this.currentAudio = null;
     }
     this.currentBgmKey = null;
   }
