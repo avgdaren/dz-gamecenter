@@ -2,7 +2,7 @@
  * 遊戲中心 gamecenter — 天使幸存者前台宿主適配層
  * 透過 iframe 隔離原生 ES Modules 與樣式，並以 postMessage 完整對接 GameCenter SDK
  *
- * 作者：Antigravity / 小典（適配 Carinoasd 的 gamecenter）
+ * 作者：小蓝 / 小双 / 小典（適配 Carinoasd 的 gamecenter）
  */
 (function () {
   if (typeof GameCenter === 'undefined' || !GameCenter.register) return;
