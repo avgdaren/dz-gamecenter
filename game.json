@@ -8,6 +8,6 @@
   "unit": "分",
   "script": "game.js",
   "style": "style.css",
-  "icon": "assets/characters/seraphina.png",
+  "icon": "icon.png",
   "displayorder": 40
 }
