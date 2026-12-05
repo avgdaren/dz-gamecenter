@@ -331,6 +331,8 @@ export class World {
       const bossScale = this.stage.difficulty * (this.mode.id === 'endurance' ? 1.45 : 1.0) * powerMult;
       const boss = this._spawnEnemy('boss_abyss_lord', bossScale);
       this.activeBoss = boss;
+      this.audio.playBgm('boss');
+      this.audio.playExplosion(true);
       this.bus.emit('banner', '🔥 终局 Boss · 深渊堕落领主 萨麦尔 降临！');
     }
 
@@ -510,10 +512,11 @@ export class World {
     }
 
     this.spawnDamageText(enemy.x, enemy.y - enemy.radius, finalDmg, isCrit);
-    this.audio.playHit();
+    this.audio.playHit(isCrit);
 
     // 圣痕「炽热印记」：暴击概率触发圣光爆破
     if (isCrit && !fromSplash && this.player.hasStigma('radiant_blast') && Math.random() < 0.38) {
+      this.audio.playExplosion(false);
       this.addVisualEffect({
         kind: 'shockwave',
         x: enemy.x,
@@ -582,7 +585,7 @@ export class World {
   _hurtPlayer(damage) {
     const res = this.player.takeDamage(damage);
     if (res === 'blocked') {
-      this.audio.playLevelUp();
+      this.audio.playShieldBlock();
       this.addVisualEffect({
         kind: 'shockwave',
         x: this.player.x,
@@ -680,6 +683,7 @@ export class World {
           }
 
           if (p.splashRadius > 0) {
+            this.audio.playExplosion(false);
             this.addVisualEffect({
               kind: 'shockwave',
               x: p.x,
@@ -744,6 +748,7 @@ export class World {
           maxLife: 0.28,
         });
         this.spawnParticles(h.x, h.y, h.color || '#ff6b4a', 14, 150);
+        this.audio.playExplosion(true);
         this.shakeCamera(4);
         if (Math.hypot(this.player.x - h.x, this.player.y - h.y) <= h.radius + this.player.radius - 4) {
           this._hurtPlayer(h.damage);
@@ -908,6 +913,7 @@ export class World {
       e.aiTimer -= dt;
       if (e.aiTimer <= 0) {
         e.dead = true;
+        this.audio.playExplosion(true);
         this.spawnParticles(e.x, e.y, '#ff6f3c', 16, 160);
         this.addVisualEffect({
           kind: 'shockwave',

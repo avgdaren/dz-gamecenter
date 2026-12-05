@@ -134,6 +134,9 @@ export class Renderer {
     ctx.save();
     ctx.translate(this.width / 2 - camX, this.height / 2 - camY);
 
+    // 1.5 世界宏大地标与场景建筑层（祭坛法阵、圣殿断柱、血月花窗投影、猩红火盆）
+    this._drawWorldLandmarks(ctx, world, camX, camY);
+
     // 2. 圣咏光环（六芒星圣殿法阵）与地面红圈预警
     this._drawAuras(ctx, world);
     this._drawHazards(ctx, world);
@@ -165,7 +168,8 @@ export class Renderer {
 
     ctx.restore();
 
-    // 9. 视差圣光漂浮微尘 + 战场氛围电影暗角
+    // 9. 前景体积光束 + 视差圣光漂浮微尘 + 战场氛围电影暗角
+    this._drawGodRays(ctx, world, camX);
     this._drawAmbientMotes(ctx, world, camX, camY);
     this._drawVignette(ctx, world);
 
@@ -206,6 +210,231 @@ export class Renderer {
       ctx.lineTo(this.width, y);
     }
     ctx.stroke();
+  }
+
+  _hashCell(cx, cy) {
+    let n = Math.imul(cx, 374761393) + Math.imul(cy, 668265263);
+    n = (n ^ (n >>> 13)) * 1274126177;
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+  }
+
+  /**
+   * 确定性世界地标层：按 520x520 世界区块生成独具辨识度的圣殿/血月建筑与地面光影
+   */
+  _drawWorldLandmarks(ctx, world, camX, camY) {
+    const cell = 520;
+    const isBlood = world.stage.id === 'blood_belfry';
+    const minCx = Math.floor((camX - this.width * 0.65) / cell);
+    const maxCx = Math.floor((camX + this.width * 0.65) / cell);
+    const minCy = Math.floor((camY - this.height * 0.65) / cell);
+    const maxCy = Math.floor((camY + this.height * 0.65) / cell);
+
+    for (let cx = minCx; cx <= maxCx; cx++) {
+      for (let cy = minCy; cy <= maxCy; cy++) {
+        const h = this._hashCell(cx, cy);
+        const h2 = this._hashCell(cx + 17, cy - 31);
+        const wx = cx * cell + (0.25 + h * 0.5) * cell;
+        const wy = cy * cell + (0.25 + h2 * 0.5) * cell;
+
+        if (h < 0.34) {
+          // 巨型地面投影地标（圣殿祭坛玫瑰法阵 / 血月哥特花窗光影）
+          this._drawGrandFloorEmblem(ctx, wx, wy, isBlood, world.elapsed);
+        } else if (h < 0.72) {
+          // 立体石柱 / 猩红火盆与斜影
+          this._drawPillarOrBrazier(ctx, wx, wy, isBlood, world.elapsed, cx + cy);
+        } else {
+          // 嵌地圣光石灯 / 暗红裂隙阵眼
+          this._drawFloorLantern(ctx, wx, wy, isBlood, world.elapsed, cx * 3 + cy);
+        }
+      }
+    }
+  }
+
+  _drawGrandFloorEmblem(ctx, x, y, isBlood, elapsed) {
+    ctx.save();
+    ctx.translate(x, y);
+    const pulse = 0.85 + Math.sin(elapsed * 1.4 + x * 0.01) * 0.15;
+
+    if (isBlood) {
+      // 血月哥特花窗地面光影投影
+      const grad = ctx.createRadialGradient(0, 0, 15, 0, 0, 145);
+      grad.addColorStop(0, `rgba(255, 56, 100, ${0.14 * pulse})`);
+      grad.addColorStop(0.65, `rgba(170, 26, 70, ${0.08 * pulse})`);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, 145, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = `rgba(255, 92, 130, ${0.22 * pulse})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 118, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, 74, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 8 片哥特花瓣放射纹
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * 26, Math.sin(a) * 26);
+        ctx.lineTo(Math.cos(a) * 118, Math.sin(a) * 118);
+        ctx.stroke();
+      }
+    } else {
+      // 失落圣堂金色大祭坛地画
+      const grad = ctx.createRadialGradient(0, 0, 10, 0, 0, 150);
+      grad.addColorStop(0, `rgba(246, 213, 122, ${0.12 * pulse})`);
+      grad.addColorStop(0.6, `rgba(124, 232, 255, ${0.06 * pulse})`);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, 150, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = `rgba(246, 213, 122, ${0.22 * pulse})`;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(0, 0, 122, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([14, 10]);
+      ctx.beginPath();
+      ctx.arc(0, 0, 96, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 十二放射圣芒
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI) / 6;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * 44, Math.sin(a) * 44);
+        ctx.lineTo(Math.cos(a) * 122, Math.sin(a) * 122);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  _drawPillarOrBrazier(ctx, x, y, isBlood, elapsed, seed) {
+    ctx.save();
+    ctx.translate(x, y);
+
+    // 立体斜向长投射暗影（奠定场景光影方向：左上照向右下）
+    ctx.fillStyle = 'rgba(3, 5, 14, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(24, 22, 34, 18, 0.42, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (isBlood) {
+      // 血月猩红祭坛火盆
+      const flick = Math.sin(elapsed * 9 + seed) * 3;
+      const fireGlow = ctx.createRadialGradient(0, 0, 8, 0, 0, 74 + flick);
+      fireGlow.addColorStop(0, 'rgba(255, 86, 72, 0.28)');
+      fireGlow.addColorStop(1, 'rgba(255, 40, 80, 0)');
+      ctx.fillStyle = fireGlow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 74 + flick, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 黑曜石盆体
+      ctx.fillStyle = '#29182c';
+      ctx.strokeStyle = '#9c4c68';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 跳动猩红火焰核心
+      ctx.fillStyle = '#ff4d6d';
+      ctx.beginPath();
+      ctx.arc(0, -1, 11 + flick * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffe599';
+      ctx.beginPath();
+      ctx.arc(0, -2, 5 + flick * 0.2, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // 失落圣堂八角白金断柱
+      ctx.fillStyle = '#252d4f';
+      ctx.strokeStyle = 'rgba(246, 213, 122, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4 + Math.PI / 8;
+        const px = Math.cos(a) * 26;
+        const py = Math.sin(a) * 26;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 柱顶浅色切面 + 发光圣印
+      ctx.fillStyle = '#333f6b';
+      ctx.beginPath();
+      ctx.arc(-2, -2, 16, 0, Math.PI * 2);
+      ctx.fill();
+
+      const glow = 0.5 + Math.sin(elapsed * 2.4 + seed) * 0.25;
+      ctx.strokeStyle = `rgba(124, 232, 255, ${glow})`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(-2, -2, 9, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  _drawFloorLantern(ctx, x, y, isBlood, elapsed, seed) {
+    ctx.save();
+    ctx.translate(x, y);
+    const pulse = 0.75 + Math.sin(elapsed * 3.2 + seed) * 0.25;
+    const r = 48 * pulse;
+    const grad = ctx.createRadialGradient(0, 0, 4, 0, 0, r);
+    grad.addColorStop(0, isBlood ? 'rgba(255, 72, 110, 0.22)' : 'rgba(255, 226, 138, 0.22)');
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = isBlood ? '#ff6b8b' : '#fff0b3';
+    ctx.beginPath();
+    ctx.moveTo(0, -6);
+    ctx.lineTo(6, 0);
+    ctx.lineTo(0, 6);
+    ctx.lineTo(-6, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  _drawGodRays(ctx, world, camX) {
+    const isBlood = world.stage.id === 'blood_belfry';
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const shift = (((-camX * 0.08) % 360) + 360) % 360;
+    for (let i = -1; i < 4; i++) {
+      const startX = i * 380 + shift - 120;
+      const beamW = 130 + (i % 2) * 50;
+      const grad = ctx.createLinearGradient(startX, 0, startX + 220, this.height * 0.9);
+      grad.addColorStop(0, isBlood ? 'rgba(255, 65, 110, 0.065)' : 'rgba(255, 238, 175, 0.065)');
+      grad.addColorStop(0.55, isBlood ? 'rgba(180, 40, 95, 0.025)' : 'rgba(124, 232, 255, 0.025)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(startX, 0);
+      ctx.lineTo(startX + beamW, 0);
+      ctx.lineTo(startX + beamW + 280, this.height);
+      ctx.lineTo(startX + 280, this.height);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
   }
 
   _drawAuras(ctx, world) {

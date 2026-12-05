@@ -114,6 +114,7 @@ class AngelSurvivorsApp {
     this.bus.on('game_over', (report) => {
       this.state = 'result';
       this.loop.setPaused(true);
+      this.audio.playBgm('lobby');
       this.storage.addFeathers(report.feathersEarned);
 
       const score = Math.round(report.elapsed * 15 + report.kills * 12 + (report.victory ? 5000 : 0));
@@ -151,6 +152,7 @@ class AngelSurvivorsApp {
     });
 
     this.state = 'playing';
+    this.audio.playBgm('battle');
     this.ui.showBattleHUD(stage);
     this.ui.updateHUD(this.world);
     this.ui.showBanner(`✦ ${stage.name} · ${this.world.mode.name}开始！`);

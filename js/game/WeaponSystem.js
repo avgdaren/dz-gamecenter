@@ -288,7 +288,7 @@ export class WeaponSystem {
         isEvolved: !!def.isEvolved,
       });
     }
-    this.world.audio.playShoot();
+    this.world.audio.playShoot('feather');
   }
 
   _fireAbyssFeather(slot, def, st) {
@@ -323,7 +323,7 @@ export class WeaponSystem {
         isEvolved: !!def.isEvolved,
       });
     }
-    this.world.audio.playShoot();
+    this.world.audio.playShoot('abyss');
   }
 
   _fireThunder(slot, def, st) {
@@ -428,7 +428,7 @@ export class WeaponSystem {
         isEvolved: !!def.isEvolved,
       });
     }
-    this.world.audio.playShoot();
+    this.world.audio.playShoot('homing');
   }
 
   _fireBoomerang(slot, def, st) {
@@ -461,6 +461,6 @@ export class WeaponSystem {
         isEvolved: !!def.isEvolved,
       });
     }
-    this.world.audio.playShoot();
+    this.world.audio.playShoot('boomerang');
   }
 }
