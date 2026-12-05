@@ -1,19 +1,23 @@
 /**
- * 空间哈希网格：将大地图划分为 cellSize x cellSize 的格子，
- * 加速海量怪物之间的推挤、弹幕碰撞检测与最近目标索敌。
+ * 空间哈希网格（纯整数键，零字符串分配与 GC 卡顿）
  */
 export class SpatialGrid {
   constructor(cellSize = 128) {
     this.cellSize = cellSize;
     this.cells = new Map();
+    this._usedKeys = [];
   }
 
   clear() {
-    this.cells.clear();
+    for (let i = 0; i < this._usedKeys.length; i++) {
+      const bucket = this.cells.get(this._usedKeys[i]);
+      if (bucket) bucket.length = 0;
+    }
+    this._usedKeys.length = 0;
   }
 
   _key(cx, cy) {
-    return `${cx},${cy}`;
+    return (cx + 32768) * 65536 + (cy + 32768);
   }
 
   insert(entity) {
@@ -24,6 +28,9 @@ export class SpatialGrid {
     if (!bucket) {
       bucket = [];
       this.cells.set(key, bucket);
+    }
+    if (bucket.length === 0) {
+      this._usedKeys.push(key);
     }
     bucket.push(entity);
   }
@@ -38,7 +45,7 @@ export class SpatialGrid {
     for (let cx = minX; cx <= maxX; cx++) {
       for (let cy = minY; cy <= maxY; cy++) {
         const bucket = this.cells.get(this._key(cx, cy));
-        if (!bucket) continue;
+        if (!bucket || bucket.length === 0) continue;
         for (let i = 0; i < bucket.length; i++) {
           out.push(bucket[i]);
         }

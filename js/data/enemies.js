@@ -117,7 +117,7 @@ export const ENEMIES = {
     hp: 45000,
     speed: 98,
     damage: 36,
-    radius: 46,
+    radius: 60,
     exp: 400,
     color: '#ff2454',
     eyeColor: '#fff4c2',

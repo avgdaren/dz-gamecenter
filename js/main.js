@@ -155,7 +155,7 @@ class AngelSurvivorsApp {
     this.audio.setBgmDucking(false);
     this.audio.playBgm('battle', 700);
     this.ui.showBattleHUD(stage);
-    this.ui.updateHUD(this.world);
+    this.ui.updateHUD(this.world, true);
     this.ui.showBanner(`✦ ${stage.name} · ${this.world.mode.name}开始！`);
     this.loop.setPaused(false);
   }
@@ -196,6 +196,7 @@ class AngelSurvivorsApp {
     if (!this.world || this.world.isFinished) return;
     this.state = 'playing';
     this.audio.setBgmDucking(false);
+    this.ui.updateHUD(this.world, true);
     this.loop.setPaused(false);
   }
 

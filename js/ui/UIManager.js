@@ -33,6 +33,8 @@ export class UIManager {
     this.lastPosterUrl = '';
     this.bannerTimer = null;
     this.cutinTimer = null;
+    this._lastSlotsKey = '';
+    this._lastHudTick = 0;
 
     this._cacheElements();
     this._bindEvents();
@@ -336,13 +338,19 @@ export class UIManager {
   }
 
   showBattleHUD(stage) {
+    this._lastSlotsKey = '';
+    this._lastHudTick = 0;
     this.el.lobbyScreen.classList.add('hidden');
     this.el.hudLayer.classList.remove('hidden');
     this.el.hudStageName.textContent = stage.name;
     this.el.hudBossWrap.classList.add('hidden');
   }
 
-  updateHUD(world) {
+  updateHUD(world, force = false) {
+    const now = performance.now();
+    if (!force && now - this._lastHudTick < 95) return;
+    this._lastHudTick = now;
+
     const p = world.player;
     const expPct = Math.min(100, (p.exp / p.nextExp) * 100);
     this.el.expFill.style.width = `${expPct}%`;
@@ -379,32 +387,40 @@ export class UIManager {
       this.el.hudBossWrap.classList.add('hidden');
     }
 
-    // 武器与圣物槽
-    this.el.hudWeapons.innerHTML = Array.from({ length: 6 }, (_, i) => {
-      const slot = world.weapons.slots[i];
-      if (!slot) return `<div class="item-slot"></div>`;
-      const def = WEAPONS[slot.id];
-      return `
-        <div class="item-slot ${def.isEvolved ? 'evolved' : ''}" title="${def.name}">
-          ${renderIconHtml(def, 'slot-icon-img')}
-          <span class="slot-lv">${def.isEvolved ? '★' : slot.level}</span>
-        </div>
-      `;
-    }).join('');
-
+    // 武器与圣物槽（仅在构筑或等级变化时更新 DOM，彻底避免每帧重建 img 卡顿）
     const passiveEntries = Array.from(p.passives.entries());
-    this.el.hudPassives.innerHTML = Array.from({ length: 6 }, (_, i) => {
-      const pair = passiveEntries[i];
-      if (!pair) return `<div class="item-slot"></div>`;
-      const [pid, lv] = pair;
-      const def = PASSIVES[pid];
-      return `
-        <div class="item-slot" title="${def.name}">
-          ${renderIconHtml(def, 'slot-icon-img')}
-          <span class="slot-lv">${lv}</span>
-        </div>
-      `;
-    }).join('');
+    const slotsKey =
+      world.weapons.slots.map((s) => `${s.id}:${s.level}`).join('|') +
+      '##' +
+      passiveEntries.map(([id, lv]) => `${id}:${lv}`).join('|');
+
+    if (slotsKey !== this._lastSlotsKey) {
+      this._lastSlotsKey = slotsKey;
+      this.el.hudWeapons.innerHTML = Array.from({ length: 6 }, (_, i) => {
+        const slot = world.weapons.slots[i];
+        if (!slot) return `<div class="item-slot"></div>`;
+        const def = WEAPONS[slot.id];
+        return `
+          <div class="item-slot ${def.isEvolved ? 'evolved' : ''}" title="${def.name}">
+            ${renderIconHtml(def, 'slot-icon-img')}
+            <span class="slot-lv">${def.isEvolved ? '★' : slot.level}</span>
+          </div>
+        `;
+      }).join('');
+
+      this.el.hudPassives.innerHTML = Array.from({ length: 6 }, (_, i) => {
+        const pair = passiveEntries[i];
+        if (!pair) return `<div class="item-slot"></div>`;
+        const [pid, lv] = pair;
+        const def = PASSIVES[pid];
+        return `
+          <div class="item-slot" title="${def.name}">
+            ${renderIconHtml(def, 'slot-icon-img')}
+            <span class="slot-lv">${lv}</span>
+          </div>
+        `;
+      }).join('');
+    }
   }
 
   showBanner(text) {

@@ -7,10 +7,13 @@ export class Renderer {
     this.width = 0;
     this.height = 0;
 
-    // 图片与无缝平铺纹理缓存
+    // 图片、无缝平铺纹理与离屏光影缓存
     this.imageCache = new Map();
     this.patternCache = new Map();
-    this.ambientMotes = Array.from({ length: 38 }, () => ({
+    this.vignetteCache = new Map();
+    this.godRayCache = new Map();
+    this.viewBounds = { left: 0, right: 0, top: 0, bottom: 0 };
+    this.ambientMotes = Array.from({ length: 28 }, () => ({
       x: Math.random(),
       y: Math.random(),
       size: 1.4 + Math.random() * 2.6,
@@ -25,12 +28,15 @@ export class Renderer {
   }
 
   resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // 限制战斗画布最大 DPR 为 1.35，高分屏下 GPU 像素填充开销直降 55% 且清晰度几乎无损
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
     this.width = window.innerWidth;
     this.height = window.innerHeight;
     this.canvas.width = Math.floor(this.width * dpr);
     this.canvas.height = Math.floor(this.height * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.vignetteCache.clear();
+    this.godRayCache.clear();
   }
 
   _getImage(url) {
@@ -111,6 +117,14 @@ export class Renderer {
     const camX = world.camera.x + shakeX;
     const camY = world.camera.y + shakeY;
 
+    // 计算当前视野剔除边界（带 120px 缓冲）
+    const halfW = this.width * 0.5 + 120;
+    const halfH = this.height * 0.5 + 120;
+    this.viewBounds.left = camX - halfW;
+    this.viewBounds.right = camX + halfW;
+    this.viewBounds.top = camY - halfH;
+    this.viewBounds.bottom = camY + halfH;
+
     // 更新玩家移动光羽残影
     const p = world.player;
     if (Math.hypot(p.vx, p.vy) > 25 && Math.random() < 0.45) {
@@ -156,9 +170,10 @@ export class Renderer {
     this._drawPlayerTrail(ctx);
     this._drawPlayer(ctx, world);
 
-    // 7. 环绕星辉武器、己方弹幕与敌方弹幕
+    // 7. 环绕星辉武器、己方弹幕、巨型Boss置顶渲染与敌方弹幕
     this._drawOrbits(ctx, world);
     this._drawProjectiles(ctx, world);
+    this._drawBossOverlay(ctx, world);
     this._drawEnemyProjectiles(ctx, world);
 
     // 8. 圣光特效、粒子与伤害飘字
@@ -168,10 +183,11 @@ export class Renderer {
 
     ctx.restore();
 
-    // 9. 前景体积光束 + 视差圣光漂浮微尘 + 战场氛围电影暗角
+    // 9. 前景体积光束 + 视差微尘 + 离屏暗角 + Boss屏幕边缘指示箭头
     this._drawGodRays(ctx, world, camX);
     this._drawAmbientMotes(ctx, world, camX, camY);
     this._drawVignette(ctx, world);
+    this._drawBossIndicator(ctx, world, camX, camY);
 
     // 10. 移动端/触屏虚拟摇杆
     if (input?.joystick.active) {
@@ -414,27 +430,34 @@ export class Renderer {
   }
 
   _drawGodRays(ctx, world, camX) {
-    const isBlood = world.stage.id === 'blood_belfry';
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    const shift = (((-camX * 0.08) % 360) + 360) % 360;
-    for (let i = -1; i < 4; i++) {
-      const startX = i * 380 + shift - 120;
-      const beamW = 130 + (i % 2) * 50;
-      const grad = ctx.createLinearGradient(startX, 0, startX + 220, this.height * 0.9);
-      grad.addColorStop(0, isBlood ? 'rgba(255, 65, 110, 0.065)' : 'rgba(255, 238, 175, 0.065)');
-      grad.addColorStop(0.55, isBlood ? 'rgba(180, 40, 95, 0.025)' : 'rgba(124, 232, 255, 0.025)');
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.moveTo(startX, 0);
-      ctx.lineTo(startX + beamW, 0);
-      ctx.lineTo(startX + beamW + 280, this.height);
-      ctx.lineTo(startX + 280, this.height);
-      ctx.closePath();
-      ctx.fill();
+    const key = world.stage.id;
+    let cached = this.godRayCache.get(key);
+    if (!cached) {
+      const off = document.createElement('canvas');
+      off.width = this.width;
+      off.height = this.height;
+      const octx = off.getContext('2d');
+      const isBlood = key === 'blood_belfry';
+      for (let i = 0; i < 3; i++) {
+        const startX = i * (this.width * 0.36) - 60;
+        const beamW = 135 + (i % 2) * 45;
+        const grad = octx.createLinearGradient(startX, 0, startX + 220, this.height * 0.9);
+        grad.addColorStop(0, isBlood ? 'rgba(255, 65, 110, 0.065)' : 'rgba(255, 238, 175, 0.065)');
+        grad.addColorStop(0.55, isBlood ? 'rgba(180, 40, 95, 0.022)' : 'rgba(124, 232, 255, 0.022)');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        octx.fillStyle = grad;
+        octx.beginPath();
+        octx.moveTo(startX, 0);
+        octx.lineTo(startX + beamW, 0);
+        octx.lineTo(startX + beamW + 260, this.height);
+        octx.lineTo(startX + 260, this.height);
+        octx.closePath();
+        octx.fill();
+      }
+      cached = off;
+      this.godRayCache.set(key, cached);
     }
-    ctx.restore();
+    ctx.drawImage(cached, 0, 0);
   }
 
   _drawAuras(ctx, world) {
@@ -594,6 +617,7 @@ export class Renderer {
   }
 
   _drawGems(ctx, world) {
+    const vb = this.viewBounds;
     const gemUrls = [
       './assets/pickups/exp_crystal_blue.png',
       './assets/pickups/exp_crystal_purple.png',
@@ -602,6 +626,7 @@ export class Renderer {
     const colors = ['#7ce8ff', '#b294ff', '#ffe07a'];
     for (let i = 0; i < world.gems.length; i++) {
       const g = world.gems[i];
+      if (g.x < vb.left || g.x > vb.right || g.y < vb.top || g.y > vb.bottom) continue;
       const img = this._getImage(gemUrls[g.tier] || gemUrls[0]);
       if (img) {
         const sz = g.tier === 2 ? 22 : g.tier === 1 ? 19 : 16;
@@ -666,8 +691,12 @@ export class Renderer {
   }
 
   _drawEnemies(ctx, world) {
+    const vb = this.viewBounds;
     for (let i = 0; i < world.enemies.length; i++) {
       const e = world.enemies[i];
+      // Boss 提升至独立顶层渲染，避免被满屏超武弹幕遮挡
+      if (e.isBoss) continue;
+      if (e.x < vb.left || e.x > vb.right || e.y < vb.top || e.y > vb.bottom) continue;
       ctx.save();
       ctx.translate(e.x, e.y);
 
@@ -1074,11 +1103,117 @@ export class Renderer {
     ctx.restore();
   }
 
+  _drawBossOverlay(ctx, world) {
+    const e = world.activeBoss;
+    if (!e || e.dead) return;
+    const vb = this.viewBounds;
+    if (e.x < vb.left - 180 || e.x > vb.right + 180 || e.y < vb.top - 180 || e.y > vb.bottom + 180) return;
+
+    ctx.save();
+    ctx.translate(e.x, e.y);
+
+    // 巨型落地阴影
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.56)';
+    ctx.beginPath();
+    ctx.ellipse(0, e.radius * 1.45, e.radius * 1.65, e.radius * 0.52, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 魔神猩红背光气场（满屏弹幕中依然极高能见度）
+    const enraged = e.bossPhase === 2;
+    const auraR = e.radius * (enraged ? 2.55 : 2.2);
+    ctx.fillStyle = enraged ? 'rgba(255, 28, 78, 0.22)' : 'rgba(220, 32, 74, 0.14)';
+    ctx.beginPath();
+    ctx.arc(0, 0, auraR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 巨型双层旋转暗红邪阵
+    ctx.save();
+    ctx.rotate(world.elapsed * (enraged ? 1.5 : 0.9));
+    ctx.strokeStyle = enraged ? 'rgba(255, 64, 110, 0.92)' : 'rgba(255, 42, 92, 0.78)';
+    ctx.lineWidth = 3.5;
+    ctx.setLineDash([18, 12]);
+    ctx.beginPath();
+    ctx.arc(0, 0, e.radius * 1.58, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // 巨型萨麦尔 4 帧精灵（~270px 魔神压迫感！）
+    const spriteImg = this._getImage(`./assets/enemies/${e.typeId}.png?v=3`);
+    const facingLeft = world.player.x < e.x;
+    const bob = Math.sin(world.elapsed * 6.5) * 4.5;
+    const drawSize = e.radius * 4.5; // 60 * 4.5 = 270px
+
+    ctx.save();
+    ctx.translate(0, bob - 14);
+    if (facingLeft) ctx.scale(-1, 1);
+    if (spriteImg) {
+      this._drawSpriteFrame(ctx, spriteImg, drawSize, world.elapsed, enraged ? 9 : 7);
+    } else {
+      ctx.fillStyle = e.color;
+      ctx.beginPath();
+      ctx.arc(0, 0, e.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (e.flashTimer > 0) {
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+      ctx.beginPath();
+      ctx.arc(0, 0, e.radius * 1.25, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 转场 1.5s 无敌护盾结界
+    if (e.phaseInvulnTimer > 0) {
+      ctx.strokeStyle = 'rgba(255, 80, 125, 0.98)';
+      ctx.fillStyle = 'rgba(255, 36, 84, 0.24)';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, e.radius * 2.1 + Math.sin(world.elapsed * 24) * 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  _drawBossIndicator(ctx, world, camX, camY) {
+    const boss = world.activeBoss;
+    if (!boss || boss.dead) return;
+    const sx = this.width / 2 + (boss.x - camX);
+    const sy = this.height / 2 + (boss.y - camY);
+    const pad = 44;
+    // 若 Boss 已在屏幕内则不画边缘箭头
+    if (sx > pad && sx < this.width - pad && sy > pad && sy < this.height - pad) return;
+
+    const angle = Math.atan2(sy - this.height / 2, sx - this.width / 2);
+    const ix = Math.max(pad, Math.min(this.width - pad, this.width / 2 + Math.cos(angle) * (this.width * 0.44)));
+    const iy = Math.max(pad + 54, Math.min(this.height - pad - 40, this.height / 2 + Math.sin(angle) * (this.height * 0.42)));
+
+    ctx.save();
+    ctx.translate(ix, iy);
+    ctx.rotate(angle);
+    ctx.fillStyle = '#ff2f5e';
+    ctx.strokeStyle = '#fff0c2';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(16, 0);
+    ctx.lineTo(-10, -10);
+    ctx.lineTo(-5, 0);
+    ctx.lineTo(-10, 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
   _drawProjectiles(ctx, world) {
+    const vb = this.viewBounds;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     for (let i = 0; i < world.projectiles.length; i++) {
       const p = world.projectiles[i];
+      if (p.x < vb.left || p.x > vb.right || p.y < vb.top || p.y > vb.bottom) continue;
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.angle);
@@ -1260,15 +1395,26 @@ export class Renderer {
   }
 
   _drawVignette(ctx, world) {
-    const cx = this.width / 2;
-    const cy = this.height / 2;
-    const outerR = Math.hypot(cx, cy);
-    const grad = ctx.createRadialGradient(cx, cy, outerR * 0.45, cx, cy, outerR);
-    grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
-    const tint = world.stage.id === 'blood_belfry' ? 'rgba(26, 4, 16, 0.56)' : 'rgba(5, 8, 22, 0.5)';
-    grad.addColorStop(1, tint);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, this.width, this.height);
+    const key = world.stage.id;
+    let cached = this.vignetteCache.get(key);
+    if (!cached) {
+      const off = document.createElement('canvas');
+      off.width = this.width;
+      off.height = this.height;
+      const octx = off.getContext('2d');
+      const cx = this.width / 2;
+      const cy = this.height / 2;
+      const outerR = Math.hypot(cx, cy);
+      const grad = octx.createRadialGradient(cx, cy, outerR * 0.46, cx, cy, outerR);
+      grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      const tint = key === 'blood_belfry' ? 'rgba(26, 4, 16, 0.54)' : 'rgba(5, 8, 22, 0.48)';
+      grad.addColorStop(1, tint);
+      octx.fillStyle = grad;
+      octx.fillRect(0, 0, this.width, this.height);
+      cached = off;
+      this.vignetteCache.set(key, cached);
+    }
+    ctx.drawImage(cached, 0, 0);
   }
 
   _drawJoystick(ctx, joy) {

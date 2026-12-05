@@ -346,7 +346,7 @@ export class World {
 
     // 普通波次刷怪（Boss 战期间适度降低杂兵密度，突出 Boss 机制博弈）
     this.spawnTimer -= dt;
-    const maxEnemies = this.bossSpawned ? 120 : 340;
+    const maxEnemies = this.bossSpawned ? 90 : 230;
     if (this.spawnTimer <= 0 && this.enemies.length < maxEnemies) {
       this.spawnTimer = this.bossSpawned ? wave.interval * 1.9 : wave.interval;
       const count = this.bossSpawned ? Math.max(2, Math.floor(wave.count * 0.45)) : wave.count;
