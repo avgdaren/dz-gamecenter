@@ -22,7 +22,7 @@ export const CHARACTERS = [
     startWeapon: 'feather_blade',
     unlockCost: 0,
     portraitUrl: './assets/characters/seraphina.png',
-    spriteUrl: './assets/characters/seraphina_sprite.png',
+    spriteUrl: './assets/characters/seraphina_sprite.png?v=3',
     starPerks: {
       3: '3★ 质变：开局初始武器「圣光羽刃」直接 LV.2',
       5: '5★ 质变：「六翼炽天裁决」持续 +2 秒，光羽齐射增至 12 方向',
@@ -56,7 +56,7 @@ export const CHARACTERS = [
     startWeapon: 'thunder_lance',
     unlockCost: 350,
     portraitUrl: './assets/characters/michael.png',
-    spriteUrl: './assets/characters/michael_sprite.png',
+    spriteUrl: './assets/characters/michael_sprite.png?v=3',
     starPerks: {
       3: '3★ 质变：暴击伤害倍率提升至 205%（原 175%）',
       5: '5★ 质变：「终焉圣剑降临」冲击波范围 +30% 并额外降下 4 道圣雷',
@@ -90,7 +90,7 @@ export const CHARACTERS = [
     startWeapon: 'holy_aura',
     unlockCost: 550,
     portraitUrl: './assets/characters/raphael.png',
-    spriteUrl: './assets/characters/raphael_sprite.png',
+    spriteUrl: './assets/characters/raphael_sprite.png?v=3',
     starPerks: {
       3: '3★ 质变：每局获得 1 次濒死圣光护佑（保留 35% 生命并清场）',
       5: '5★ 质变：「永恒治愈圣域」期间全武器伤害 +30%、冷却加速 20%',

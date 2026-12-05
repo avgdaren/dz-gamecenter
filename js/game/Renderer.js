@@ -315,7 +315,7 @@ export class Renderer {
     for (let i = 0; i < world.enemyProjectiles.length; i++) {
       const b = world.enemyProjectiles[i];
       if (orbImg) {
-        const sz = b.radius * 3.0;
+        const sz = b.radius * 2.3;
         ctx.drawImage(orbImg, b.x - sz / 2, b.y - sz / 2, sz, sz);
         continue;
       }
@@ -461,7 +461,7 @@ export class Renderer {
         ctx.restore();
       }
 
-      const spriteImg = this._getImage(`./assets/enemies/${e.typeId}.png`);
+      const spriteImg = this._getImage(`./assets/enemies/${e.typeId}.png?v=3`);
       if (spriteImg) {
         const facingLeft = world.player.x < e.x;
         const bob = Math.sin(world.elapsed * 9 + e.uid) * (e.isBoss ? 3 : 1.8);
