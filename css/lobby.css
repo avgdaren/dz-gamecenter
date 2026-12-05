@@ -322,6 +322,18 @@
   color: #1c1305;
 }
 
+.mode-btn.mode-hard.active {
+  background: linear-gradient(135deg, #ff6b8b, #d92654);
+  color: #fff8fa;
+  box-shadow: 0 0 14px rgba(255, 75, 118, 0.45);
+}
+
+.btn-guide-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
 .char-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));

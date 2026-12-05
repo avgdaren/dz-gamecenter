@@ -39,6 +39,10 @@ export class UIManager {
     this._cacheElements();
     this._bindEvents();
     this.renderLobby();
+    // 首次进入自动弹出极简新手指南
+    if (!this.storage.data.hasSeenGuide) {
+      this.openGuide();
+    }
   }
 
   _cacheElements() {
@@ -114,6 +118,7 @@ export class UIManager {
       stigmaFeathers: document.getElementById('stigma-feathers'),
       stigmaEquippedBar: document.getElementById('stigma-equipped-bar'),
       stigmaGrid: document.getElementById('stigma-grid'),
+      guideModal: document.getElementById('guide-modal'),
       codexModal: document.getElementById('codex-modal'),
       codexList: document.getElementById('codex-list'),
       rankModal: document.getElementById('rank-modal'),
@@ -147,6 +152,12 @@ export class UIManager {
         });
         this.renderLobby();
       });
+    });
+
+    document.getElementById('btn-open-guide').addEventListener('click', () => this.openGuide());
+    document.getElementById('btn-guide-close').addEventListener('click', () => {
+      this.el.guideModal.classList.add('hidden');
+      this.storage.markGuideSeen();
     });
 
     document.getElementById('btn-open-stigmata').addEventListener('click', () => this.openStigmata());
@@ -432,17 +443,24 @@ export class UIManager {
     }, 3000);
   }
 
+  openGuide() {
+    this.el.guideModal.classList.remove('hidden');
+  }
+
   showUltimateCutin(character) {
     this.el.cutinPortrait.innerHTML = character.portraitUrl
       ? `<img src="${character.portraitUrl}" alt="${character.name}" />`
       : buildCharacterSvg(character);
     this.el.cutinTitle.textContent = character.ultimate.name;
     this.el.cutinQuote.textContent = character.ultimate.quote;
+    // 强制重播 CSS 虚影与大字冲击动画
+    this.el.cutinOverlay.classList.add('hidden');
+    void this.el.cutinOverlay.offsetWidth;
     this.el.cutinOverlay.classList.remove('hidden');
     clearTimeout(this.cutinTimer);
     this.cutinTimer = setTimeout(() => {
       this.el.cutinOverlay.classList.add('hidden');
-    }, 1550);
+    }, 1520);
   }
 
   showLevelUpModal(choices, rerollsLeft, onPick, onReroll) {

@@ -297,8 +297,9 @@ export class World {
   _getHpScale() {
     const p = this.progress;
     const greedScale = this.player.hasStigma('seraph_greed') ? 1.15 : 1.0;
-    // 平滑加速成长：无超武满级构筑靠走位可惊险通关，超武则享受清屏爆发
-    return (1 + p * 1.8 + Math.pow(p, 2.1) * 3.1) * this.stage.difficulty * greedScale;
+    const modeHp = this.mode.hpMult || 1.0;
+    // 平滑加速成长：标准模式无超武可惊险通关，Hard 模式全面高压挑战
+    return (1 + p * 1.8 + Math.pow(p, 2.1) * 3.1) * this.stage.difficulty * modeHp * greedScale;
   }
 
   _updateSpawning(dt) {
@@ -331,12 +332,12 @@ export class World {
       this.bus.emit('banner', '⚠️ 深渊领主即将降临！最后 25 秒终末冲刺！');
     }
 
-    // 终局 Boss 降临（按玩家当前超武数量与星级动态适配血量，保证 30~45 秒史诗战）
+    // 终局 Boss 降临（按玩家当前超武数量、星级与模式难度动态适配血量）
     if (!this.bossSpawned && this.elapsed >= this.durationSec) {
       this.bossSpawned = true;
       const evolvedCount = this.weapons.slots.filter((s) => WEAPONS[s.id]?.isEvolved).length;
       const powerMult = 1 + evolvedCount * 0.72 + (this.charStar - 1) * 0.12;
-      const bossScale = this.stage.difficulty * (this.mode.id === 'endurance' ? 1.45 : 1.0) * powerMult;
+      const bossScale = this.stage.difficulty * (this.mode.bossMult || 1.0) * powerMult;
       const boss = this._spawnEnemy('boss_abyss_lord', bossScale);
       this.activeBoss = boss;
       this.audio.playBgm('boss');
@@ -348,7 +349,8 @@ export class World {
     this.spawnTimer -= dt;
     const maxEnemies = this.bossSpawned ? 90 : 230;
     if (this.spawnTimer <= 0 && this.enemies.length < maxEnemies) {
-      this.spawnTimer = this.bossSpawned ? wave.interval * 1.9 : wave.interval;
+      const rateMult = this.mode.spawnRateMult || 1.0;
+      this.spawnTimer = (this.bossSpawned ? wave.interval * 1.9 : wave.interval) * rateMult;
       const count = this.bossSpawned ? Math.max(2, Math.floor(wave.count * 0.45)) : wave.count;
       for (let i = 0; i < count; i++) {
         const typeId = wave.pool[Math.floor(Math.random() * wave.pool.length)];
@@ -392,7 +394,8 @@ export class World {
     const def = ENEMIES[typeId];
     const angle = Math.random() * Math.PI * 2;
     const dist = Math.max(window.innerWidth, window.innerHeight) * 0.56 + 90 + Math.random() * 75;
-    const speedScale = 1 + this.progress * 0.22;
+    const speedScale = (1 + this.progress * 0.22) * (this.mode.speedMult || 1.0);
+    const dmgScale = this.stage.difficulty * (this.mode.damageMult || 1.0) * (1 + this.progress * 0.35);
     const enemy = {
       uid: nextEnemyUid++,
       typeId,
@@ -402,7 +405,7 @@ export class World {
       hp: Math.round(def.hp * hpScale),
       maxHp: Math.round(def.hp * hpScale),
       speed: def.speed * speedScale * (0.94 + Math.random() * 0.12),
-      damage: Math.round(def.damage * this.stage.difficulty * (1 + this.progress * 0.35)),
+      damage: Math.round(def.damage * dmgScale),
       radius: def.radius,
       exp: def.exp,
       color: def.color,

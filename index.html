@@ -28,6 +28,7 @@
           </div>
         </div>
         <div class="header-stats">
+          <button id="btn-open-guide" class="btn-ghost btn-guide-pill" title="查看新手玩法指南">❓ 玩法指南</button>
           <div class="currency-pill" title="圣羽：用于圣殿天赋强化与角色解锁">
             <span class="currency-icon">🪶</span>
             <span id="lobby-feathers">0</span>
@@ -87,7 +88,7 @@
               <h3>选择降临战场</h3>
               <div class="mode-switch" id="mode-switch">
                 <button type="button" class="mode-btn active" data-mode="standard">标准 4 分钟</button>
-                <button type="button" class="mode-btn" data-mode="endurance">持久 12 分钟</button>
+                <button type="button" class="mode-btn mode-hard" data-mode="hard">困难 8 分钟 · HARD</button>
               </div>
             </div>
             <div class="stage-list" id="stage-list"></div>
@@ -256,6 +257,37 @@
           <button id="btn-share-discuz" class="btn-secondary">📮 分享战报至论坛</button>
           <button id="btn-result-retry" class="btn-primary">⚔️ 再次出战</button>
           <button id="btn-result-lobby" class="btn-ghost">返回圣殿</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 新手玩法指南弹窗 -->
+    <div id="guide-modal" class="modal-backdrop hidden">
+      <div class="modal-panel wide-panel">
+        <div class="modal-header">
+          <div class="modal-badge gold">✦ 圣域新手引导 · 5 秒上手 ✦</div>
+          <h2>欢迎来到《天使幸存者》</h2>
+          <p class="modal-sub">掌握下面 3 个核心要点，轻松开启爽快割草与 Boss 激战</p>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="guide-step">01</div>
+            <h4>走位割草 &amp; 躲避红圈</h4>
+            <p>PC 用 <strong>WASD / 方向键</strong>（手机端任意处拖动摇杆）走位，武器全自动攻击。注意躲避敌方亮红弹幕、冲锋红线与地面红圈；击碎发光烛台可掉落回血与全图吸经验磁铁。</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-step">02</div>
+            <h4>进化「超武」清屏质变</h4>
+            <p>将任意基础武器升至 <strong>LV.5</strong> 并持有对应<strong>被动圣物</strong>（升级时带「超武必备」标签），拾取精英怪掉落的<strong>圣辉宝箱</strong>即可进化为强力超武！</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-step">03</div>
+            <h4>羽翼解放 &amp; 局外养成</h4>
+            <p>右下角能量满 100% 按 <strong>Space 空格</strong> 释放「羽翼解放」，爆发输出并<strong>清空周围敌方弹幕</strong>。结算获得的圣羽可用于<strong>角色升星突破、装配 3 枚圣痕、点圣殿天赋</strong>。</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-guide-close" class="btn-primary">✦ 我明白了，准备出战！</button>
         </div>
       </div>
     </div>

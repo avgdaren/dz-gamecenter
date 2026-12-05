@@ -11,6 +11,7 @@ const DEFAULT_SAVE = {
   equippedStigmata: ['aegis_shield', 'radiant_blast'],
   talents: {},
   localRanks: [],
+  hasSeenGuide: false,
 };
 
 export class StorageAdapter {
@@ -114,6 +115,11 @@ export class StorageAdapter {
     this.data.localRanks.push(entry);
     this.data.localRanks.sort((a, b) => b.score - a.score || b.elapsed - a.elapsed);
     this.data.localRanks = this.data.localRanks.slice(0, 20);
+    this.save();
+  }
+
+  markGuideSeen() {
+    this.data.hasSeenGuide = true;
     this.save();
   }
 }

@@ -135,21 +135,30 @@ export const GAME_MODES = {
     id: 'standard',
     name: '标准模式',
     durationSec: 240, // 4 分钟高密度黄金单局
-    timeScale: 1.0,
+    hpMult: 1.0,
+    damageMult: 1.0,
+    speedMult: 1.0,
+    spawnRateMult: 1.0,
+    bossMult: 1.0,
     featherBonus: 1.0,
     desc: '4 分钟零垃圾时间冲刺，紧凑精英波次，终局 Boss 史诗压轴',
   },
-  endurance: {
-    id: 'endurance',
-    name: '持久模式',
-    durationSec: 720, // 12 分钟多超武持久战
-    timeScale: 3.0,
-    featherBonus: 1.45,
-    desc: '12 分钟深度构筑马拉松，多超武成型挑战极限潮汐',
+  hard: {
+    id: 'hard',
+    name: '困难模式 · HARD',
+    durationSec: 480, // 8 分钟高压挑战
+    hpMult: 1.65,
+    damageMult: 1.45,
+    speedMult: 1.14,
+    spawnRateMult: 0.82,
+    bossMult: 1.75,
+    featherBonus: 1.85,
+    desc: '8 分钟高难高压试炼，魔物血量/伤害/移速/密度全面上调，圣羽回报 ×1.85',
   },
 };
 
 export function getModeById(id) {
+  if (id === 'endurance') return GAME_MODES.hard;
   return GAME_MODES[id] || GAME_MODES.standard;
 }
 
