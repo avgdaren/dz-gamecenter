@@ -145,6 +145,7 @@ class gamecenter_verify_<識別碼> {
 ## 6. 發布檢查表
 
 - [ ] `game.json` 是合法 JSON，`name` 有填
+- [ ] 依照[项目署名规则](../../../AGENTS.md#项目署名与管理员交付)检查 `author` 与交付说明，发给论坛管理员前复核最终压缩包中的署名
 - [ ] `GameCenter.register` 的識別碼跟資料夾名稱一樣
 - [ ] 每局都先 `api.start()`、結束只 `submit` 一次
 - [ ] 遊客也能玩（`info.guest` 時照樣能開始）
