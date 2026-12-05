@@ -3,7 +3,7 @@
 /**
  * 遊戲中心 gamecenter — 天使幸存者伺服器校驗
  *
- * 作者：小蓝 / 小双 / 小典（適配 Carinoasd 的 gamecenter）
+ * 作者：avg达人 / 小双 / 小典（適配 Carinoasd 的 gamecenter）
  *
  * 校驗策略：
  *   1. 驗證版本號、模式、地圖、角色白名單與參數合理上下界；
