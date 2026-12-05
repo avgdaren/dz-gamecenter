@@ -114,7 +114,7 @@ export const ENEMIES = {
   boss_abyss_lord: {
     id: 'boss_abyss_lord',
     name: '深渊堕落领主 · 萨麦尔',
-    hp: 38000,
+    hp: 45000,
     speed: 98,
     damage: 36,
     radius: 46,

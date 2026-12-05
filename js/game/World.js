@@ -1,5 +1,6 @@
 import { SpatialGrid } from '../core/SpatialGrid.js';
 import { ENEMIES, getModeById } from '../data/enemies.js';
+import { WEAPONS } from '../data/weapons.js';
 import { Player } from './Player.js';
 import { WeaponSystem } from './WeaponSystem.js';
 
@@ -322,10 +323,12 @@ export class World {
       }
     }
 
-    // 终局 Boss 降临
+    // 终局 Boss 降临（按玩家当前超武数量与星级动态适配血量，保证 30~45 秒史诗战）
     if (!this.bossSpawned && this.elapsed >= this.durationSec) {
       this.bossSpawned = true;
-      const bossScale = this.stage.difficulty * (this.mode.id === 'endurance' ? 1.45 : 1.0);
+      const evolvedCount = this.weapons.slots.filter((s) => WEAPONS[s.id]?.isEvolved).length;
+      const powerMult = 1 + evolvedCount * 0.72 + (this.charStar - 1) * 0.12;
+      const bossScale = this.stage.difficulty * (this.mode.id === 'endurance' ? 1.45 : 1.0) * powerMult;
       const boss = this._spawnEnemy('boss_abyss_lord', bossScale);
       this.activeBoss = boss;
       this.bus.emit('banner', '🔥 终局 Boss · 深渊堕落领主 萨麦尔 降临！');
@@ -414,6 +417,7 @@ export class World {
       bossPhase: 1,
       bossSkillIdx: 0,
       phaseInvulnTimer: 0,
+      armorDamageWindow: 0,
     };
     this.enemies.push(enemy);
     return enemy;
@@ -456,7 +460,21 @@ export class World {
       }
       return;
     }
-    enemy.hp -= dmg;
+    // Boss 深渊霸体软护甲（Boss Armor）：1 秒内承受伤害超过 3.4% 最大血量后，超出部分减伤 70%，杜绝贴脸秒杀
+    let finalDmg = dmg;
+    if (enemy.isBoss) {
+      const softCap = enemy.maxHp * 0.034;
+      if (enemy.armorDamageWindow >= softCap) {
+        finalDmg = Math.max(1, Math.round(dmg * 0.3));
+      } else if (enemy.armorDamageWindow + dmg > softCap) {
+        const normalPart = softCap - enemy.armorDamageWindow;
+        const reducedPart = (dmg - normalPart) * 0.3;
+        finalDmg = Math.max(1, Math.round(normalPart + reducedPart));
+      }
+      enemy.armorDamageWindow += finalDmg;
+    }
+
+    enemy.hp -= finalDmg;
     // Boss 50% 血量强制锁血并触发 1.5s 无敌转场，杜绝光速秒杀跳过二阶段
     if (enemy.isBoss && enemy.bossPhase === 1 && enemy.hp <= enemy.maxHp * 0.5) {
       enemy.hp = Math.round(enemy.maxHp * 0.5);
@@ -477,9 +495,9 @@ export class World {
       this._spawnSwarmRing(12, this._getHpScale() * 0.65);
     }
     enemy.flashTimer = 0.11;
-    this.totalDamage += dmg;
+    this.totalDamage += finalDmg;
     if (weaponId && weaponId !== 'ultimate') {
-      this.weapons.recordDamage(weaponId, dmg);
+      this.weapons.recordDamage(weaponId, finalDmg);
     }
 
     if (knockback > 0 && enemy.knockbackResist < 1 && enemy.aiState !== 'charging') {
@@ -491,7 +509,7 @@ export class World {
       enemy.knockVy = (dy / len) * kb * 3.8;
     }
 
-    this.spawnDamageText(enemy.x, enemy.y - enemy.radius, dmg, isCrit);
+    this.spawnDamageText(enemy.x, enemy.y - enemy.radius, finalDmg, isCrit);
     this.audio.playHit();
 
     // 圣痕「炽热印记」：暴击概率触发圣光爆破
@@ -759,6 +777,10 @@ export class World {
 
       if (e.flashTimer > 0) e.flashTimer -= dt;
       if (e.phaseInvulnTimer > 0) e.phaseInvulnTimer -= dt;
+      if (e.isBoss && e.armorDamageWindow > 0) {
+        // 每秒平滑恢复软护甲阈值窗口
+        e.armorDamageWindow = Math.max(0, e.armorDamageWindow - e.maxHp * 0.034 * dt);
+      }
 
       const dx = px - e.x;
       const dy = py - e.y;
