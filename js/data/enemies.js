@@ -114,8 +114,8 @@ export const ENEMIES = {
   boss_abyss_lord: {
     id: 'boss_abyss_lord',
     name: '深渊堕落领主 · 萨麦尔',
-    hp: 9800,
-    speed: 96,
+    hp: 38000,
+    speed: 98,
     damage: 36,
     radius: 46,
     exp: 400,
@@ -123,7 +123,7 @@ export const ENEMIES = {
     eyeColor: '#fff4c2',
     shape: 'boss',
     spriteUrl: './assets/enemies/boss_abyss_lord.png',
-    behavior: 'boss', // 三技能循环 + 50% 血量二阶段狂暴
+    behavior: 'boss', // 三技能循环 + 50% 血量强制无敌转场二阶段狂暴
     knockbackResist: 1.0,
     isBoss: true,
     dropsChest: true,
@@ -134,18 +134,18 @@ export const GAME_MODES = {
   standard: {
     id: 'standard',
     name: '标准模式',
-    durationSec: 360, // 6 分钟高密度主模式
+    durationSec: 240, // 4 分钟高密度黄金单局
     timeScale: 1.0,
     featherBonus: 1.0,
-    desc: '6 分钟高密度冲刺，机制怪频出，终局 Boss 压轴',
+    desc: '4 分钟零垃圾时间冲刺，紧凑精英波次，终局 Boss 史诗压轴',
   },
   endurance: {
     id: 'endurance',
     name: '持久模式',
-    durationSec: 900, // 15 分钟持久挑战
-    timeScale: 2.5,
+    durationSec: 720, // 12 分钟多超武持久战
+    timeScale: 3.0,
     featherBonus: 1.45,
-    desc: '15 分钟深度构筑马拉松，多超武成型挑战极限潮汐',
+    desc: '12 分钟深度构筑马拉松，多超武成型挑战极限潮汐',
   },
 };
 

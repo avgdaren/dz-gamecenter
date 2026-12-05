@@ -46,8 +46,35 @@ export class Renderer {
       entry.loaded = true;
       this.patternCache.delete(url);
     };
+    img.onerror = () => {
+      entry.loaded = false;
+    };
     img.src = url;
     return null;
+  }
+
+  /**
+   * 通用精灵绘制器：自动兼容单帧静图 (1:1) 与横向多帧序列帧精灵表 (如 4 帧 512x128)
+   */
+  _drawSpriteFrame(ctx, img, drawSize, animTime, fps = 8) {
+    if (img.width >= img.height * 1.8) {
+      const frames = Math.max(2, Math.round(img.width / img.height));
+      const frameW = img.width / frames;
+      const idx = Math.floor(animTime * fps) % frames;
+      ctx.drawImage(
+        img,
+        idx * frameW,
+        0,
+        frameW,
+        img.height,
+        -drawSize / 2,
+        -drawSize / 2,
+        drawSize,
+        drawSize
+      );
+    } else {
+      ctx.drawImage(img, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+    }
   }
 
   _getFloorPattern(url, tileSize = 260) {
@@ -283,9 +310,15 @@ export class Renderer {
   }
 
   _drawEnemyProjectiles(ctx, world) {
+    const orbImg = this._getImage('./assets/projectiles/enemy_orb.png');
     ctx.save();
     for (let i = 0; i < world.enemyProjectiles.length; i++) {
       const b = world.enemyProjectiles[i];
+      if (orbImg) {
+        const sz = b.radius * 3.0;
+        ctx.drawImage(orbImg, b.x - sz / 2, b.y - sz / 2, sz, sz);
+        continue;
+      }
       ctx.fillStyle = 'rgba(255, 47, 94, 0.38)';
       ctx.beginPath();
       ctx.arc(b.x, b.y, b.radius + 5, 0, Math.PI * 2);
@@ -435,11 +468,11 @@ export class Renderer {
         const pulse = e.shape === 'bomber' && e.aiState === 'priming'
           ? 1 + Math.sin(world.elapsed * 28) * 0.16
           : 1;
-        const drawSize = e.radius * (e.isBoss ? 3.1 : e.isElite ? 2.9 : 2.75) * pulse;
+        const drawSize = e.radius * (e.isBoss ? 3.2 : e.isElite ? 3.0 : 2.85) * pulse;
         ctx.save();
         ctx.translate(0, bob);
         if (facingLeft) ctx.scale(-1, 1);
-        ctx.drawImage(spriteImg, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+        this._drawSpriteFrame(ctx, spriteImg, drawSize, world.elapsed + e.uid * 0.17, e.isBoss ? 7 : 8);
         if (e.flashTimer > 0) {
           ctx.globalCompositeOperation = 'lighter';
           ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
@@ -448,6 +481,19 @@ export class Renderer {
           ctx.fill();
         }
         ctx.restore();
+
+        // Boss 转场无敌护盾结界
+        if (e.phaseInvulnTimer > 0) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 58, 108, 0.95)';
+          ctx.fillStyle = 'rgba(255, 36, 84, 0.22)';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, e.radius * 1.45 + Math.sin(world.elapsed * 22) * 4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
 
         if (e.isElite && !e.isBoss) {
           const w = 48;
@@ -672,29 +718,33 @@ export class Renderer {
     ctx.fill();
 
     const r = p.radius + 3;
+    const isMoving = Math.hypot(p.vx, p.vy) > 15;
+    const bounce = isMoving ? Math.abs(Math.sin(p.animTime * 14)) * -4.5 : Math.sin(p.animTime * 3.5) * 1.5;
+    const tilt = isMoving ? Math.sin(p.animTime * 14) * 0.06 : 0;
+    const facingLeft = p.facingX < -0.1;
+
     if (spriteImg) {
-      // Q 版战斗小人：带左右朝向翻转与轻快跑动弹跳
-      const isMoving = Math.hypot(p.vx, p.vy) > 15;
-      const bounce = isMoving ? Math.abs(Math.sin(p.animTime * 14)) * -4.5 : Math.sin(p.animTime * 3.5) * 1.5;
-      const tilt = isMoving ? Math.sin(p.animTime * 14) * 0.06 : 0;
-      const facingLeft = p.facingX < -0.1;
-      const drawSize = 58 * (p.ultActiveTimer > 0 ? 1.12 : 1.0);
+      // Q 版战斗小人：自动支持单帧或横向多帧序列帧动画
+      const drawSize = 68 * (p.ultActiveTimer > 0 ? 1.12 : 1.0);
 
       ctx.save();
-      ctx.translate(0, bounce - 4);
+      ctx.translate(0, bounce - 5);
       ctx.rotate(tilt);
       if (facingLeft) ctx.scale(-1, 1);
-      ctx.drawImage(spriteImg, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+      this._drawSpriteFrame(ctx, spriteImg, drawSize, p.animTime, isMoving ? 10 : 5);
       if (p.hurtFlashTimer > 0) {
         ctx.globalCompositeOperation = 'lighter';
         ctx.fillStyle = 'rgba(255, 70, 100, 0.5)';
         ctx.beginPath();
-        ctx.arc(0, 0, 22, 0, Math.PI * 2);
+        ctx.arc(0, 0, 24, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
     } else {
-      // 多层圣洁羽翼 + 透明立绘徽章回退（加百列 / 路西菲尔）
+      // 尚未补齐 *_sprite.png 的角色：统一加入与 Q 版小人一致的弹跳与倾斜动效
+      ctx.save();
+      ctx.translate(0, bounce - 3);
+      ctx.rotate(tilt);
       ctx.save();
       ctx.scale(wingScale, wingScale);
       for (const side of [-1, 1]) {
@@ -725,6 +775,7 @@ export class Renderer {
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.clip();
+        if (facingLeft) ctx.scale(-1, 1);
         const s = r * 2.5;
         ctx.drawImage(portraitImg, -s / 2, -s * 0.34, s, s * (portraitImg.height / portraitImg.width));
         if (p.hurtFlashTimer > 0) {
@@ -744,6 +795,7 @@ export class Renderer {
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, Math.PI * 2);
       ctx.stroke();
+      ctx.restore();
     }
 
     // 脚下精简血条
@@ -802,7 +854,49 @@ export class Renderer {
       ctx.translate(p.x, p.y);
       ctx.rotate(p.angle);
 
-      if (p.kind === 'feather') {
+      // 优先使用手绘弹幕贴图（方向 B：放入 assets/projectiles/<weaponId>.png 自动生效）
+      const projImg = this._getImage(`./assets/projectiles/${p.weaponId}.png`);
+      if (projImg) {
+        const sz = p.radius * 3.0;
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.drawImage(projImg, -sz / 2, -sz / 2, sz, sz);
+        ctx.restore();
+        continue;
+      }
+
+      if (p.kind === 'abyss_feather') {
+        // 路西菲尔专属：暗紫 + 绯红双色流光堕落黑羽
+        const tailLen = p.isEvolved ? p.radius * 4.2 : p.radius * 2.8;
+        const tail = ctx.createLinearGradient(-tailLen, 0, p.radius * 1.5, 0);
+        tail.addColorStop(0, 'rgba(130, 30, 180, 0)');
+        tail.addColorStop(0.55, 'rgba(201, 91, 255, 0.75)');
+        tail.addColorStop(1, '#ff3d8b');
+        ctx.fillStyle = tail;
+        ctx.beginPath();
+        ctx.moveTo(p.radius * 1.6, 0);
+        ctx.lineTo(-tailLen, -p.radius * 0.32);
+        ctx.lineTo(-tailLen * 0.75, 0);
+        ctx.lineTo(-tailLen, p.radius * 0.32);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#2d0c45';
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(p.radius * 1.6, 0);
+        ctx.quadraticCurveTo(0, -p.radius * 0.62, -p.radius * 1.25, 0);
+        ctx.quadraticCurveTo(0, p.radius * 0.62, p.radius * 1.6, 0);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ff99cc';
+        ctx.beginPath();
+        ctx.moveTo(p.radius * 1.2, 0);
+        ctx.quadraticCurveTo(0, -p.radius * 0.2, -p.radius * 0.7, 0);
+        ctx.quadraticCurveTo(0, p.radius * 0.2, p.radius * 1.2, 0);
+        ctx.fill();
+      } else if (p.kind === 'feather') {
         // 圣光羽刃 + 流光长拖尾
         const tailLen = p.isEvolved ? p.radius * 3.8 : p.radius * 2.5;
         const tail = ctx.createLinearGradient(-tailLen, 0, p.radius * 1.4, 0);

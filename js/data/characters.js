@@ -124,7 +124,7 @@ export const CHARACTERS = [
     startWeapon: 'sacred_cross',
     unlockCost: 700,
     portraitUrl: './assets/characters/gabriel.png',
-    spriteUrl: '',
+    spriteUrl: './assets/characters/gabriel_sprite.png',
     starPerks: {
       3: '3★ 质变：移动速度额外 +12%，拾取范围 +30%',
       5: '5★ 质变：「疾风神谕时刻」期间全武器冷却再缩减 35%',
@@ -154,11 +154,11 @@ export const CHARACTERS = [
     themeColor: '#d47cff',
     accentColor: '#ff4d79',
     wingColor: '#9c52d9',
-    desc: '曾居晨星之位的堕落使徒，以极致暴击与暗影星雨收割深渊。',
-    startWeapon: 'prayer_orb',
+    desc: '曾居晨星之位的堕落使徒，以极致暴击与深渊黑羽收割战场。',
+    startWeapon: 'abyss_feather',
     unlockCost: 900,
     portraitUrl: './assets/characters/lucifer.png',
-    spriteUrl: '',
+    spriteUrl: './assets/characters/lucifer_sprite.png',
     starPerks: {
       3: '3★ 质变：基础暴击率 +10%，暴击伤害提升至 195%',
       5: '5★ 质变：「黑翼深渊风暴」瞬间吸取全图圣晶并触发双倍暗影爆破',

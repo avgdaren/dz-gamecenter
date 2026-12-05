@@ -295,8 +295,8 @@ export class World {
   _getHpScale() {
     const p = this.progress;
     const greedScale = this.player.hasStigma('seraph_greed') ? 1.15 : 1.0;
-    // 分段加速成长：前期顺滑，中后期显著加压，逼出超武质变需求
-    return (1 + p * 2.2 + Math.pow(p, 2.35) * 4.4) * this.stage.difficulty * greedScale;
+    // 平滑加速成长：无超武满级构筑靠走位可惊险通关，超武则享受清屏爆发
+    return (1 + p * 1.8 + Math.pow(p, 2.1) * 3.1) * this.stage.difficulty * greedScale;
   }
 
   _updateSpawning(dt) {
@@ -413,6 +413,7 @@ export class World {
       chargeTargetY: 0,
       bossPhase: 1,
       bossSkillIdx: 0,
+      phaseInvulnTimer: 0,
     };
     this.enemies.push(enemy);
     return enemy;
@@ -449,7 +450,32 @@ export class World {
 
   damageEnemy(enemy, dmg, isCrit, weaponId, knockback = 24, fromSplash = false) {
     if (enemy.dead) return;
+    if (enemy.phaseInvulnTimer > 0) {
+      if (Math.random() < 0.25) {
+        this.spawnDamageText(enemy.x, enemy.y - enemy.radius, '🛡️ 免疫', false, '#ff9cb0');
+      }
+      return;
+    }
     enemy.hp -= dmg;
+    // Boss 50% 血量强制锁血并触发 1.5s 无敌转场，杜绝光速秒杀跳过二阶段
+    if (enemy.isBoss && enemy.bossPhase === 1 && enemy.hp <= enemy.maxHp * 0.5) {
+      enemy.hp = Math.round(enemy.maxHp * 0.5);
+      enemy.bossPhase = 2;
+      enemy.phaseInvulnTimer = 1.5;
+      enemy.speed *= 1.2;
+      this.shakeCamera(12);
+      this.addVisualEffect({
+        kind: 'shockwave',
+        x: enemy.x,
+        y: enemy.y,
+        radius: 320,
+        color: '#ff2454',
+        life: 0.6,
+        maxLife: 0.6,
+      });
+      this.bus.emit('banner', '🔥 萨麦尔进入【狂暴二阶段】！暗影护盾展开，弹幕全面强化！');
+      this._spawnSwarmRing(12, this._getHpScale() * 0.65);
+    }
     enemy.flashTimer = 0.11;
     this.totalDamage += dmg;
     if (weaponId && weaponId !== 'ultimate') {
@@ -631,6 +657,10 @@ export class World {
           p.hitSet.add(e.uid);
           this.damageEnemy(e, p.damage, p.isCrit, p.weaponId, 20);
 
+          if (p.leechChance && p.isCrit && Math.random() < p.leechChance) {
+            this.player.heal(2);
+          }
+
           if (p.splashRadius > 0) {
             this.addVisualEffect({
               kind: 'shockwave',
@@ -728,6 +758,7 @@ export class World {
       }
 
       if (e.flashTimer > 0) e.flashTimer -= dt;
+      if (e.phaseInvulnTimer > 0) e.phaseInvulnTimer -= dt;
 
       const dx = px - e.x;
       const dy = py - e.y;
@@ -914,13 +945,9 @@ export class World {
   }
 
   _updateBossAI(boss, dx, dy, dist, dt) {
-    // 50% 血量进入狂暴二阶段
-    if (boss.bossPhase === 1 && boss.hp <= boss.maxHp * 0.5) {
-      boss.bossPhase = 2;
-      boss.speed *= 1.2;
-      this.shakeCamera(10);
-      this.bus.emit('banner', '🔥 萨麦尔进入【狂暴二阶段】！弹幕与天罚全面强化！');
-      this._spawnSwarmRing(12, this._getHpScale() * 0.7);
+    if (boss.phaseInvulnTimer > 0) {
+      // 转场蓄力停顿，准备释放二阶段狂暴弹幕
+      return;
     }
 
     const enraged = boss.bossPhase === 2;
@@ -1028,7 +1055,9 @@ export class World {
       if (dist < 22) {
         this.gems.splice(i, 1);
         this.audio.playGem();
-        const leveledUp = this.player.gainExp(g.value);
+        // 4 分钟标准模式额外给 1.25x 经验倍率，保证流畅成型超武
+        const modeExpBoost = this.mode.id === 'standard' ? 1.28 : 1.0;
+        const leveledUp = this.player.gainExp(g.value * modeExpBoost);
         if (leveledUp) {
           this.audio.playLevelUp();
           this.bus.emit('level_up');

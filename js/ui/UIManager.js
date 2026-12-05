@@ -13,10 +13,11 @@ function formatTime(sec) {
 }
 
 function renderIconHtml(item, className = 'ui-icon-img') {
+  const fallback = item?.icon || '✦';
   if (item?.iconUrl) {
-    return `<img class="${className}" src="${item.iconUrl}" alt="${item.name || ''}" />`;
+    return `<img class="${className}" src="${item.iconUrl}" alt="${item.name || ''}" onerror="this.replaceWith(document.createTextNode('${fallback}'))" />`;
   }
-  return item?.icon || '✦';
+  return fallback;
 }
 
 export class UIManager {

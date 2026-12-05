@@ -1,7 +1,7 @@
 /**
  * 武器与超武进化数据表
- * 平衡设计：普通 Lv.1~Lv.5 平滑过渡但无法无脑碾压中后期高压潮汐，
- * 进化为【超武】后迎来真正的伤害与形态质变！
+ * 平衡设计：普通 Lv.4~Lv.5 武器配合走位可惊险通关，
+ * 进化为【超武】后迎来 2.5~3 倍清屏质变与机制升华。
  */
 export const WEAPON_MAX_LEVEL = 5;
 
@@ -17,11 +17,11 @@ export const WEAPONS = {
     evolvedId: 'seraph_storm',
     desc: '向最近的魔物高速射出穿透型圣光羽刃。',
     levels: [
-      { damage: 17, cooldown: 0.96, count: 1, pierce: 2, speed: 550, size: 11, note: '射出 1 道穿透羽刃' },
-      { damage: 21, cooldown: 0.9, count: 2, pierce: 2, speed: 570, size: 11, note: '羽刃数量 +1，伤害微幅提升' },
-      { damage: 26, cooldown: 0.84, count: 2, pierce: 3, speed: 590, size: 12, note: '穿透 +1，攻速提升' },
-      { damage: 31, cooldown: 0.78, count: 3, pierce: 3, speed: 610, size: 13, note: '羽刃数量 +1' },
-      { damage: 37, cooldown: 0.72, count: 3, pierce: 4, speed: 640, size: 14, note: '满级：三连高穿透羽刃（可进化超武）' },
+      { damage: 19, cooldown: 0.92, count: 1, pierce: 2, speed: 560, size: 11, note: '射出 1 道穿透羽刃' },
+      { damage: 25, cooldown: 0.85, count: 2, pierce: 2, speed: 580, size: 12, note: '羽刃数量 +1，伤害提升' },
+      { damage: 32, cooldown: 0.78, count: 2, pierce: 3, speed: 605, size: 13, note: '穿透 +1，攻速提升' },
+      { damage: 41, cooldown: 0.7, count: 3, pierce: 3, speed: 630, size: 14, note: '羽刃数量 +1，伤害显著提升' },
+      { damage: 52, cooldown: 0.62, count: 4, pierce: 4, speed: 660, size: 15, note: '满级：四连高穿透羽刃（可进化超武）' },
     ],
   },
   seraph_storm: {
@@ -34,7 +34,38 @@ export const WEAPONS = {
     baseId: 'feather_blade',
     color: '#fff4b8',
     desc: '【超武】极速齐射 6 道炽天光羽，超高穿透并撕裂整片魔潮。',
-    stats: { damage: 76, cooldown: 0.34, count: 6, pierce: 8, speed: 800, size: 17, spread: 0.14 },
+    stats: { damage: 82, cooldown: 0.34, count: 6, pierce: 8, speed: 800, size: 17, spread: 0.14 },
+  },
+
+  abyss_feather: {
+    id: 'abyss_feather',
+    name: '深渊黑羽',
+    icon: '🪶',
+    iconUrl: './assets/icons/abyss_feather.png',
+    type: 'abyss_feather',
+    color: '#c95bff',
+    passiveId: 'lucky_clover',
+    evolvedId: 'morningstar_abyss',
+    desc: '路西菲尔专属：射出暗紫绯红的堕落黑羽，穿透敌人并附带高额暴击。',
+    levels: [
+      { damage: 21, cooldown: 0.94, count: 1, pierce: 2, speed: 580, size: 12, bonusCrit: 0.12, note: '射出 1 道高暴击深渊黑羽' },
+      { damage: 28, cooldown: 0.86, count: 2, pierce: 2, speed: 600, size: 13, bonusCrit: 0.15, note: '黑羽数量 +1，暴击率提升' },
+      { damage: 36, cooldown: 0.78, count: 2, pierce: 3, speed: 625, size: 14, bonusCrit: 0.18, note: '穿透 +1，伤害与攻速提升' },
+      { damage: 46, cooldown: 0.7, count: 3, pierce: 4, speed: 650, size: 15, bonusCrit: 0.22, note: '黑羽数量 +1，穿透强化' },
+      { damage: 58, cooldown: 0.62, count: 4, pierce: 4, speed: 680, size: 16, bonusCrit: 0.25, note: '满级：四连高暴穿透深渊黑羽（可进化超武）' },
+    ],
+  },
+  morningstar_abyss: {
+    id: 'morningstar_abyss',
+    name: '晨星堕天风暴',
+    icon: '🌑',
+    iconUrl: './assets/icons/morningstar_abyss.png',
+    type: 'abyss_feather',
+    isEvolved: true,
+    baseId: 'abyss_feather',
+    color: '#ff3d8b',
+    desc: '【超武】倾泻 7 道晨星暗影黑羽，触发绯红暗影爆破并在暴击时汲取生命。',
+    stats: { damage: 90, cooldown: 0.36, count: 7, pierce: 7, speed: 800, size: 18, spread: 0.16, bonusCrit: 0.35, splashRadius: 64, leechChance: 0.2 },
   },
 
   thunder_lance: {
@@ -48,11 +79,11 @@ export const WEAPONS = {
     evolvedId: 'divine_judgement',
     desc: '召唤天界圣雷劈落随机魔物，造成范围雷霆爆发。',
     levels: [
-      { damage: 28, cooldown: 1.95, count: 1, radius: 60, note: '降下 1 道圣雷' },
-      { damage: 34, cooldown: 1.82, count: 2, radius: 66, note: '落雷数量 +1，范围微增' },
-      { damage: 42, cooldown: 1.7, count: 2, radius: 74, note: '伤害与雷击范围提升' },
-      { damage: 50, cooldown: 1.56, count: 3, radius: 80, note: '落雷数量 +1' },
-      { damage: 60, cooldown: 1.44, count: 3, radius: 88, note: '满级：三重裁决雷枪（可进化超武）' },
+      { damage: 30, cooldown: 1.88, count: 1, radius: 64, note: '降下 1 道圣雷' },
+      { damage: 39, cooldown: 1.72, count: 2, radius: 72, note: '落雷数量 +1，范围微增' },
+      { damage: 50, cooldown: 1.56, count: 2, radius: 80, note: '伤害与雷击范围提升' },
+      { damage: 64, cooldown: 1.4, count: 3, radius: 88, note: '落雷数量 +1' },
+      { damage: 82, cooldown: 1.24, count: 4, radius: 98, note: '满级：四重裁决雷枪（可进化超武）' },
     ],
   },
   divine_judgement: {
@@ -65,7 +96,7 @@ export const WEAPONS = {
     baseId: 'thunder_lance',
     color: '#b694ff',
     desc: '【超武】高频降下 6 道巨型紫金天罚圣雷，大范围清屏裁决。',
-    stats: { damage: 128, cooldown: 0.72, count: 6, radius: 132 },
+    stats: { damage: 136, cooldown: 0.7, count: 6, radius: 132 },
   },
 
   holy_aura: {
@@ -79,11 +110,11 @@ export const WEAPONS = {
     evolvedId: 'eternal_sanctuary',
     desc: '在脚下展开圣咏法阵，持续净化并轻微击退靠近的魔物。',
     levels: [
-      { damage: 9, cooldown: 0.48, radius: 82, knockback: 28, note: '展开基础圣咏法阵' },
-      { damage: 12, cooldown: 0.45, radius: 94, knockback: 32, note: '法阵范围与伤害提升' },
-      { damage: 16, cooldown: 0.42, radius: 106, knockback: 36, note: '净化频率加快，范围扩大' },
-      { damage: 21, cooldown: 0.39, radius: 118, knockback: 42, note: '法阵范围与击退增强' },
-      { damage: 26, cooldown: 0.36, radius: 130, knockback: 48, note: '满级：圣咏净化法阵（可进化超武）' },
+      { damage: 11, cooldown: 0.46, radius: 86, knockback: 30, note: '展开基础圣咏法阵' },
+      { damage: 15, cooldown: 0.42, radius: 98, knockback: 36, note: '法阵范围与伤害提升' },
+      { damage: 21, cooldown: 0.38, radius: 112, knockback: 42, note: '净化频率加快，范围扩大' },
+      { damage: 28, cooldown: 0.34, radius: 126, knockback: 48, note: '法阵范围与击退增强' },
+      { damage: 37, cooldown: 0.3, radius: 142, knockback: 56, note: '满级：圣咏净化法阵（可进化超武）' },
     ],
   },
   eternal_sanctuary: {
@@ -96,7 +127,7 @@ export const WEAPONS = {
     baseId: 'holy_aura',
     color: '#ffe38e',
     desc: '【超武】展开璀璨金色圣域，高频灼烧击退敌人并持续恢复生命。',
-    stats: { damage: 58, cooldown: 0.22, radius: 198, knockback: 92, healPerTick: 0.8 },
+    stats: { damage: 64, cooldown: 0.22, radius: 198, knockback: 92, healPerTick: 0.8 },
   },
 
   star_orbit: {
@@ -110,11 +141,11 @@ export const WEAPONS = {
     evolvedId: 'celestial_orbit',
     desc: '召唤高速旋转的星辉圣环围绕自身，切割并击退触碰的魔物。',
     levels: [
-      { damage: 14, count: 2, radius: 86, orbSize: 12, rotSpeed: 2.6, note: '2 枚星辉圣环环绕护身' },
-      { damage: 18, count: 2, radius: 94, orbSize: 13, rotSpeed: 2.9, note: '伤害与转速提升' },
-      { damage: 23, count: 3, radius: 102, orbSize: 14, rotSpeed: 3.1, note: '圣环数量 +1' },
-      { damage: 28, count: 3, radius: 110, orbSize: 15, rotSpeed: 3.4, note: '伤害与环绕半径提升' },
-      { damage: 34, count: 4, radius: 118, orbSize: 16, rotSpeed: 3.7, note: '满级：四枚星辉圣环（可进化超武）' },
+      { damage: 16, count: 2, radius: 88, orbSize: 13, rotSpeed: 2.7, note: '2 枚星辉圣环环绕护身' },
+      { damage: 22, count: 3, radius: 96, orbSize: 14, rotSpeed: 3.0, note: '圣环数量 +1，转速提升' },
+      { damage: 29, count: 3, radius: 104, orbSize: 15, rotSpeed: 3.3, note: '伤害与环绕半径提升' },
+      { damage: 37, count: 4, radius: 114, orbSize: 16, rotSpeed: 3.6, note: '圣环数量 +1' },
+      { damage: 47, count: 5, radius: 122, orbSize: 17, rotSpeed: 4.0, note: '满级：五枚星辉圣环（可进化超武）' },
     ],
   },
   celestial_orbit: {
@@ -127,7 +158,7 @@ export const WEAPONS = {
     baseId: 'star_orbit',
     color: '#ffd875',
     desc: '【超武】7 枚巨型圣金星轨极速旋转，形成铜墙铁壁般的防御圈。',
-    stats: { damage: 76, count: 7, radius: 148, orbSize: 21, rotSpeed: 5.4 },
+    stats: { damage: 82, count: 7, radius: 148, orbSize: 21, rotSpeed: 5.4 },
   },
 
   prayer_orb: {
@@ -141,11 +172,11 @@ export const WEAPONS = {
     evolvedId: 'astral_barrage',
     desc: '释放自动追踪魔物的圣洁光球，稳定打击高威胁目标。',
     levels: [
-      { damage: 19, cooldown: 1.22, count: 1, speed: 350, size: 11, note: '发射 1 枚追踪光球' },
-      { damage: 24, cooldown: 1.14, count: 2, speed: 370, size: 11, note: '光球数量 +1' },
-      { damage: 30, cooldown: 1.06, count: 2, speed: 395, size: 12, note: '伤害与追踪速度提升' },
-      { damage: 36, cooldown: 0.98, count: 3, speed: 420, size: 13, note: '光球数量 +1' },
-      { damage: 44, cooldown: 0.9, count: 3, speed: 450, size: 13, note: '满级：三重圣光追踪弹（可进化超武）' },
+      { damage: 22, cooldown: 1.15, count: 1, speed: 370, size: 11, note: '发射 1 枚追踪光球' },
+      { damage: 29, cooldown: 1.04, count: 2, speed: 395, size: 12, note: '光球数量 +1' },
+      { damage: 38, cooldown: 0.94, count: 3, speed: 420, size: 12, note: '光球数量 +1，伤害提升' },
+      { damage: 48, cooldown: 0.84, count: 3, speed: 450, size: 13, note: '伤害与追踪速度大幅提升' },
+      { damage: 60, cooldown: 0.72, count: 4, speed: 480, size: 14, note: '满级：四连圣光追踪弹（可进化超武）' },
     ],
   },
   astral_barrage: {
@@ -158,7 +189,7 @@ export const WEAPONS = {
     baseId: 'prayer_orb',
     color: '#ff9fe5',
     desc: '【超武】倾泻密集圣灵追踪星雨，命中后引发大范围圣光爆破。',
-    stats: { damage: 88, cooldown: 0.42, count: 6, speed: 560, size: 15, splashRadius: 68 },
+    stats: { damage: 94, cooldown: 0.42, count: 6, speed: 560, size: 15, splashRadius: 68 },
   },
 
   sacred_cross: {
@@ -172,11 +203,11 @@ export const WEAPONS = {
     evolvedId: 'judgement_boomerang',
     desc: '向索敌方向掷出回旋圣十字，往返穿透沿途所有魔物。',
     levels: [
-      { damage: 22, cooldown: 1.52, count: 1, speed: 450, size: 14, note: '掷出 1 枚回旋圣十字' },
-      { damage: 27, cooldown: 1.42, count: 1, speed: 480, size: 16, note: '体积与伤害提升' },
-      { damage: 33, cooldown: 1.32, count: 2, speed: 505, size: 17, note: '十字数量 +1' },
-      { damage: 40, cooldown: 1.22, count: 2, speed: 530, size: 18, note: '伤害与穿透速度提升' },
-      { damage: 48, cooldown: 1.12, count: 3, speed: 555, size: 19, note: '满级：三重回旋圣十字（可进化超武）' },
+      { damage: 25, cooldown: 1.44, count: 1, speed: 460, size: 15, note: '掷出 1 枚回旋圣十字' },
+      { damage: 33, cooldown: 1.32, count: 2, speed: 490, size: 16, note: '十字数量 +1' },
+      { damage: 43, cooldown: 1.2, count: 2, speed: 515, size: 17, note: '体积与伤害提升' },
+      { damage: 55, cooldown: 1.08, count: 3, speed: 540, size: 18, note: '十字数量 +1' },
+      { damage: 68, cooldown: 0.96, count: 3, speed: 570, size: 20, note: '满级：三重回旋圣十字（可进化超武）' },
     ],
   },
   judgement_boomerang: {
@@ -189,7 +220,7 @@ export const WEAPONS = {
     baseId: 'sacred_cross',
     color: '#ffdf73',
     desc: '【超武】连续掷出 5 枚巨型圣金审判十字，超高暴击清扫全场。',
-    stats: { damage: 108, cooldown: 0.62, count: 5, speed: 650, size: 26, bonusCrit: 0.35 },
+    stats: { damage: 115, cooldown: 0.6, count: 5, speed: 650, size: 26, bonusCrit: 0.35 },
   },
 };
 

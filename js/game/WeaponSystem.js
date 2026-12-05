@@ -142,24 +142,25 @@ export class WeaponSystem {
       }
     }
 
-    // 4. 新被动
+    // 4. 新被动（当玩家已有对应 Lv.4~5 武器时大幅提升权重，减少凑不齐超武的挫败感）
     if (player.passives.size < MAX_PASSIVES) {
       for (const pid of PASSIVE_IDS) {
         if (player.passives.has(pid)) continue;
         const def = PASSIVES[pid];
-        const wDef = WEAPONS[def.evolves];
-        const hasMatchingWeapon = this.slots.some((s) => s.id === def.evolves);
+        const matchingSlot = this.slots.find((s) => WEAPONS[s.id]?.passiveId === pid);
+        const wDef = matchingSlot ? WEAPONS[matchingSlot.id] : WEAPONS[def.evolves];
+        const isHighLvMatch = matchingSlot && matchingSlot.level >= 4;
         pool.push({
           kind: 'passive',
           id: pid,
           icon: def.icon,
           iconUrl: def.iconUrl,
           name: def.name,
-          tag: hasMatchingWeapon ? '推荐圣物' : '新圣物',
+          tag: isHighLvMatch ? '超武必备' : matchingSlot ? '推荐圣物' : '新圣物',
           levelText: 'NEW · LV.1',
           desc: def.desc,
           synergy: wDef ? `可进化：${wDef.name}` : '',
-          weight: hasMatchingWeapon ? 1.8 : 0.9,
+          weight: isHighLvMatch ? 3.2 : matchingSlot ? 2.0 : 0.9,
         });
       }
     }
@@ -233,6 +234,8 @@ export class WeaponSystem {
 
       if (def.type === 'projectile_nearest') {
         this._fireNearest(slot, def, st);
+      } else if (def.type === 'abyss_feather') {
+        this._fireAbyssFeather(slot, def, st);
       } else if (def.type === 'strike_random') {
         this._fireThunder(slot, def, st);
       } else if (def.type === 'aura') {
@@ -281,6 +284,41 @@ export class WeaponSystem {
         radius: st.size * player.stats.area,
         pierce: st.pierce,
         life: 1.4,
+        color: def.color,
+        isEvolved: !!def.isEvolved,
+      });
+    }
+    this.world.audio.playShoot();
+  }
+
+  _fireAbyssFeather(slot, def, st) {
+    const player = this.world.player;
+    const target = this.world.findNearestEnemy(player.x, player.y, 700);
+    let baseAngle = Math.atan2(player.facingY, player.facingX);
+    if (target) {
+      baseAngle = Math.atan2(target.y - player.y, target.x - player.x);
+    }
+
+    const spread = st.spread || 0.17;
+    for (let i = 0; i < st.count; i++) {
+      const offset = (i - (st.count - 1) / 2) * spread;
+      const angle = baseAngle + offset;
+      const { dmg, isCrit } = this._calcDamage(st.damage, st.bonusCrit || 0);
+      this.world.spawnProjectile({
+        weaponId: slot.id,
+        kind: 'abyss_feather',
+        x: player.x,
+        y: player.y,
+        vx: Math.cos(angle) * st.speed,
+        vy: Math.sin(angle) * st.speed,
+        angle,
+        damage: dmg,
+        isCrit,
+        radius: st.size * player.stats.area,
+        pierce: st.pierce,
+        splashRadius: st.splashRadius ? st.splashRadius * player.stats.area : 0,
+        leechChance: st.leechChance || 0,
+        life: 1.45,
         color: def.color,
         isEvolved: !!def.isEvolved,
       });
