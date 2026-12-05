@@ -173,7 +173,7 @@ export const STAGES = [
     difficulty: 1.0,
     featherBonus: 1.0,
     bgColor: '#101528',
-    floorTextureUrl: './assets/maps/cathedral_floor.jpg',
+    floorTextureUrl: './assets/maps/cathedral_floor.webp',
     tileLineColor: 'rgba(246, 213, 122, 0.08)',
     tileAccentColor: 'rgba(124, 232, 255, 0.05)',
     waves: [
@@ -194,7 +194,7 @@ export const STAGES = [
     difficulty: 1.28,
     featherBonus: 1.35,
     bgColor: '#1b1020',
-    floorTextureUrl: './assets/maps/blood_belfry_floor.jpg',
+    floorTextureUrl: './assets/maps/blood_belfry_floor.webp',
     tileLineColor: 'rgba(255, 91, 119, 0.1)',
     tileAccentColor: 'rgba(246, 213, 122, 0.05)',
     waves: [

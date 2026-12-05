@@ -6,7 +6,7 @@
   flex-direction: column;
   background:
     linear-gradient(180deg, rgba(10, 13, 28, 0.72) 0%, rgba(13, 17, 36, 0.56) 45%, rgba(9, 11, 24, 0.88) 100%),
-    url('../assets/maps/sanctuary_hall.jpg') center / cover no-repeat;
+    url('../assets/maps/sanctuary_hall.webp') center / cover no-repeat;
   overflow-y: auto;
 }
 

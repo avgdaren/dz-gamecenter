@@ -21,7 +21,7 @@ export const CHARACTERS = [
     desc: '圣殿最耀眼的六翼炽天使，擅长高速连射圣光羽刃，灵活优雅地撕裂深渊潮汐。',
     startWeapon: 'feather_blade',
     unlockCost: 0,
-    portraitUrl: './assets/characters/seraphina.png',
+    portraitUrl: './assets/characters/seraphina.webp',
     spriteUrl: './assets/characters/seraphina_sprite.png?v=3',
     starPerks: {
       3: '3★ 质变：开局初始武器「圣光羽刃」直接 LV.2',
@@ -55,7 +55,7 @@ export const CHARACTERS = [
     desc: '执掌天界雷霆与裁决之剑的战天使，拥有惊人的范围打击力与暴击爆发。',
     startWeapon: 'thunder_lance',
     unlockCost: 350,
-    portraitUrl: './assets/characters/michael.png',
+    portraitUrl: './assets/characters/michael.webp',
     spriteUrl: './assets/characters/michael_sprite.png?v=3',
     starPerks: {
       3: '3★ 质变：暴击伤害倍率提升至 205%（原 175%）',
@@ -89,7 +89,7 @@ export const CHARACTERS = [
     desc: '温柔却不可动摇的治愈与守护天使，以圣咏光环持续净化近身魔物。',
     startWeapon: 'holy_aura',
     unlockCost: 550,
-    portraitUrl: './assets/characters/raphael.png',
+    portraitUrl: './assets/characters/raphael.webp',
     spriteUrl: './assets/characters/raphael_sprite.png?v=3',
     starPerks: {
       3: '3★ 质变：每局获得 1 次濒死圣光护佑（保留 35% 生命并清场）',
@@ -123,7 +123,7 @@ export const CHARACTERS = [
     desc: '司掌天界神谕与疾风的传令天使，机动性与冷却缩减冠绝群翼。',
     startWeapon: 'sacred_cross',
     unlockCost: 700,
-    portraitUrl: './assets/characters/gabriel.png',
+    portraitUrl: './assets/characters/gabriel.webp',
     spriteUrl: './assets/characters/gabriel_sprite.png',
     starPerks: {
       3: '3★ 质变：移动速度额外 +12%，拾取范围 +30%',
@@ -157,7 +157,7 @@ export const CHARACTERS = [
     desc: '曾居晨星之位的堕落使徒，以极致暴击与深渊黑羽收割战场。',
     startWeapon: 'abyss_feather',
     unlockCost: 900,
-    portraitUrl: './assets/characters/lucifer.png',
+    portraitUrl: './assets/characters/lucifer.webp',
     spriteUrl: './assets/characters/lucifer_sprite.png',
     starPerks: {
       3: '3★ 质变：基础暴击率 +10%，暴击伤害提升至 195%',
