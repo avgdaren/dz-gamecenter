@@ -8,6 +8,33 @@ Discuz! X5「游戏中心」插件的开发仓库 —— 天使动漫游戏中�
 
 ---
 
+## 游戏一览
+
+下表汇总本地论坛已有的游戏，供讨论新玩法时查重。难度和规则变体合在同一行。GitHub 入口指向目前可查的源码或交接，标「本地」的条目可按游戏标识在测试站查阅。
+
+| 游戏 | 类型 | 核心玩法 | 查阅入口 |
+| --- | --- | --- | --- |
+| 天使扫雷 | 扫雷 | 在 16×16 雷区避开 40 颗雷，翻开全部安全格，比完成用时。 | [默认分支](source/plugin/gamecenter/games/minesweeper/) |
+| 翻牌记忆配对 | 记忆配对 | 翻开角色牌找相同的一对，尽量少翻错。另有每日同牌挑战。 | [默认分支](source/plugin/gamecenter/games/memory/) |
+| 天使消消乐 | 交换三消 | 每日同盘，30 步内收集星光，用连消和特效组合得分。 | 本地 `angel_match` |
+| 天使合成大西瓜 | 物理合成 | 投入水果并合并同类，两颗西瓜相碰会移出果篮。含 90 手与不限手数两种模式。 | 本地 `angel_melon_90` / `angel_melon` |
+| 滑块消除 | 滑块消除 | 在 9×9 棋盘横移已有彩块，填满整行后消除，利用下落连锁与技能得分。 | 本地 `slide_blocks` |
+| 俄罗斯方块 | 落块拼行 | 移动、旋转从上方落下的方块，拼满横行消除，分数越高下落越快。 | [平台分支](https://github.com/avgdaren/dz-gamecenter/tree/platform/1.8.x/source/plugin/gamecenter/games/tetris) |
+| 贪食蛇 | 街机反应 | 操控不断变长和加速的蛇吃食物与限时金星，避开墙壁和蛇身。 | [默认分支](source/plugin/gamecenter/games/snake/) |
+| 天使打捞队 | 定时打捞 | 60 秒内手动出网，避开石头，连捞鱼类和宝物冲分。另有每日同图。 | 本地 `salvage` |
+| 星光弹珠弹射 | 弹射撞钉 | 用 10 颗星珠瞄准撞钉，利用刷新钉、连锁和三珠齐发叠分。 | 本地 `star_peggle` |
+| 好友五子棋 | 双人棋类 | 与论坛好友开房对弈，黑白轮流落子，先连成五子的一方获胜。 | [默认分支](source/plugin/gamecenter/games/gomoku/) |
+| 黑白棋 | 双人棋类 | 在 8×8 棋盘夹击翻子，终局子多者胜，支持好友约战和自动匹配。 | [平台分支](https://github.com/avgdaren/dz-gamecenter/tree/platform/1.8.x/source/plugin/gamecenter/games/reversi) |
+| 天使水族馆 | 放置养成 | 在线和离线都能自动钓鱼，收集鱼类、装饰并布置自己的鱼缸。 | [水族馆交接 #87](https://github.com/avgdaren/dz-gamecenter/pull/87) |
+| 天使弹幕 | 弹幕躲避 | 纯躲避玩法，靠走位穿过轮换弹幕和头目战，擦弹加分。 | [平台分支](https://github.com/avgdaren/dz-gamecenter/tree/platform/1.8.x/source/plugin/gamecenter/games/danmaku) |
+| 天使弹幕祭 | 弹幕射击 | 自动射击、集中走位、升级火力和释放大招，连续打四关。三档难度各有榜单。 | [论坛版交接 #83](https://github.com/avgdaren/dz-gamecenter/pull/83) |
+| 天使幸存者 | 生存割草 | 移动走位，武器自动攻击。升级并组合能力进化超武，用觉醒爆发迎战最终头目。 | [独立版分支](https://github.com/avgdaren/dz-gamecenter/tree/feat/angel-survivors) |
+| 天使讨伐令 | 回合制首领战 | 单人或双人合作讨伐首领，每轮根据预告选择攻击、守护或恢复。 | [默认分支](source/plugin/gamecenter/games/raid/) · [新版交接 #85](https://github.com/avgdaren/dz-gamecenter/pull/85) |
+
+版本、同步与验收进度见 [GitHub 版本索引 #88](https://github.com/avgdaren/dz-gamecenter/issues/88)。新增游戏时在本表补上一行。
+
+---
+
 ## 这是什么
 
 在 Discuz! X5 论坛上做「浏览器点开即玩」的小游戏，从**单人打榜**逐步扩到**双人对战**。
@@ -17,7 +44,7 @@ Discuz! X5「游戏中心」插件的开发仓库 —— 天使动漫游戏中�
 - 前台入口：`plugin.php?id=gamecenter`
 - 后台入口：插件 → 游戏中心 → 遊戲管理
 
-**当前里程碑：v0 已交付；v1a 五子棋候选待本地验收** —— 详见 [docs/STATE.md](docs/STATE.md)
+早期开发与验收记录见 [docs/STATE.md](docs/STATE.md)。
 
 ---
 
