@@ -28,6 +28,7 @@ class AngelSurvivorsApp {
     this.world = null;
     this.state = 'lobby'; // 'lobby' | 'playing' | 'paused' | 'modal' | 'result'
     this.pendingLevelUps = 0;
+    this.currentRunSeed = 0;
 
     this.input = new InputManager(this.canvas, {
       onUltimate: () => this._handleUltimate(),
@@ -145,27 +146,81 @@ class AngelSurvivorsApp {
       };
       this.storage.recordRun(entry);
 
-      // 提交给 Discuz 游戏中心 verify.php 校验并计入日/周/总榜
+      // 计算与 verify.php 完全一致的 Park-Miller 种子绑定指纹
+      const bt = report.bossTelemetry || {};
+      const elapsedInt = Math.round(report.elapsed);
+      const damageInt = Math.round(report.totalDamage || 0);
+      const bossHp = Math.round(bt.maxHp || 0);
+      const bossDmg = Math.round(bt.damageDealt || 0);
+      const bossSpawnAt = Math.round(bt.spawnAt || 0);
+      const bossPhase2At = Math.round(bt.phase2At || 0);
+      const bossKillAt = Math.round(bt.killAt || 0);
+      const victoryInt = report.victory ? 1 : 0;
+
+      const weaponsStr = (report.weapons || [])
+        .map((w) => `${w.id}:${w.level}:${Math.round(w.damage || 0)}`)
+        .join(',');
+      const timelineStr = (report.timeline || [])
+        .map((pt) => `${pt.t}:${pt.k}:${pt.lv}:${pt.d}`)
+        .join(',');
+
+      const sig = this._computeVerifySig(this.currentRunSeed, [
+        elapsedInt,
+        report.kills,
+        report.level,
+        damageInt,
+        evolvedCount,
+        victoryInt,
+        bossHp,
+        bossDmg,
+        bossKillAt,
+      ]);
+
+      // 提交给 Discuz 游戏中心 verify.php (v2) 校验并计入日/周/总榜
       this.discuz.submitScore({
+        v: 2,
         score,
         mode: report.mode?.id || 'standard',
         stage: report.stage.id,
         char: report.character.id,
-        elapsed: Math.round(report.elapsed),
+        charStar: report.charStar || 1,
+        elapsed: elapsedInt,
         kills: report.kills,
         level: report.level,
-        damage: Math.round(report.totalDamage || 0),
+        damage: damageInt,
         evolved: evolvedCount,
-        victory: report.victory ? 1 : 0,
+        victory: victoryInt,
+        bossHp,
+        bossDmg,
+        bossSpawnAt,
+        bossPhase2At,
+        bossKillAt,
+        weapons: weaponsStr,
+        timeline: timelineStr,
+        sig,
       });
 
       this.ui.showResultModal(report);
     });
   }
 
+  _computeVerifySig(seed, nums) {
+    let s = Math.max(1, Number(seed) || 1) % 2147483647;
+    for (let i = 0; i < nums.length; i++) {
+      const v = Math.abs(Math.trunc(Number(nums[i]) || 0)) % 2147483647;
+      s = ((s + v + (i + 1) * 131) % 2147483647);
+      if (s <= 0) s = 1;
+      s = (s * 48271) % 2147483647;
+    }
+    return s;
+  }
+
   startRun(charId, stageId, modeId = 'standard') {
     this.audio.unlock();
-    this.discuz.startRun();
+    this.currentRunSeed = 0;
+    this.discuz.startRun().then((ack) => {
+      if (ack && ack.seed) this.currentRunSeed = Number(ack.seed) || 0;
+    });
     const character = getCharacterById(charId);
     const stage = getStageById(stageId);
 

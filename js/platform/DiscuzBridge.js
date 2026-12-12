@@ -33,11 +33,12 @@ export class DiscuzBridge {
 
   _postToHost(type, payload = {}) {
     if (!this.isEmbedded) return;
-    window.parent.postMessage({ source: 'angel_survivors_game', type, payload }, '*');
+    window.parent.postMessage({ source: 'angel_survivors_game', type, payload }, window.location.origin);
   }
 
   _bindHostMessages() {
     window.addEventListener('message', (ev) => {
+      if (ev.origin !== window.location.origin || ev.source !== window.parent) return;
       const msg = ev.data;
       if (!msg || msg.source !== 'dz_gamecenter_host') return;
       const p = msg.payload || {};

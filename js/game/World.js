@@ -56,6 +56,17 @@ export class World {
     this.activeBoss = null;
     this.currentWaveLabel = stage.waves[0]?.label || '第 1 波';
 
+    // 服务端防绕过遥测：Boss 战证据链 + 30 秒时间轴心跳快照
+    this.bossTelemetry = {
+      maxHp: 0,
+      damageDealt: 0,
+      spawnAt: 0,
+      phase2At: 0,
+      killAt: 0,
+    };
+    this.timeline = [];
+    this._nextSnapshotAt = 30;
+
     this.camera = { x: 0, y: 0, shake: 0 };
 
     // 开局少量接敌，温和起步
@@ -191,6 +202,17 @@ export class World {
 
     this.elapsed += dt;
     this.player.update(dt, moveVec);
+
+    // 每 30 秒记录一次单调递增时间轴快照（用于 verify.php 校验）
+    if (this.elapsed >= this._nextSnapshotAt) {
+      this.timeline.push({
+        t: Math.round(this.elapsed),
+        k: this.kills,
+        lv: this.player.level,
+        d: Math.round(this.totalDamage),
+      });
+      this._nextSnapshotAt += 30;
+    }
 
     // 觉醒持续效果
     if (this.player.ultActiveTimer > 0) {
@@ -340,6 +362,8 @@ export class World {
       const bossScale = this.stage.difficulty * (this.mode.bossMult || 1.0) * powerMult;
       const boss = this._spawnEnemy('boss_abyss_lord', bossScale);
       this.activeBoss = boss;
+      this.bossTelemetry.maxHp = boss.maxHp;
+      this.bossTelemetry.spawnAt = Math.round(this.elapsed);
       this.audio.playBgm('boss');
       this.audio.playExplosion(true);
       this.bus.emit('banner', '🔥 终局 Boss · 深渊堕落领主 萨麦尔 降临！');
@@ -485,6 +509,7 @@ export class World {
         finalDmg = Math.max(1, Math.round(normalPart + reducedPart));
       }
       enemy.armorDamageWindow += finalDmg;
+      this.bossTelemetry.damageDealt += finalDmg;
     }
 
     enemy.hp -= finalDmg;
@@ -493,6 +518,7 @@ export class World {
       enemy.hp = Math.round(enemy.maxHp * 0.5);
       enemy.bossPhase = 2;
       enemy.phaseInvulnTimer = 1.5;
+      this.bossTelemetry.phase2At = Math.round(this.elapsed);
       enemy.speed *= 1.2;
       this.shakeCamera(12);
       this.addVisualEffect({
@@ -572,6 +598,7 @@ export class World {
 
     if (enemy.isBoss) {
       this.activeBoss = null;
+      this.bossTelemetry.killAt = Math.round(this.elapsed);
       this.runFeathers += 30;
       this._finishRun(true);
     }
@@ -1187,6 +1214,14 @@ export class World {
     );
     this.runFeathers = Math.max(5, totalFeathers);
 
+    // 补录结算最终快照
+    this.timeline.push({
+      t: Math.round(this.elapsed),
+      k: this.kills,
+      lv: this.player.level,
+      d: Math.round(this.totalDamage),
+    });
+
     this.bus.emit('game_over', {
       victory,
       mode: this.mode,
@@ -1199,6 +1234,8 @@ export class World {
       feathersEarned: this.runFeathers,
       character: this.character,
       stage: this.stage,
+      bossTelemetry: { ...this.bossTelemetry },
+      timeline: [...this.timeline],
       weapons: this.weapons.slots.map((s) => ({
         id: s.id,
         level: s.level,

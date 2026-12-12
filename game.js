@@ -58,11 +58,11 @@
 
     function postToGame(type, payload) {
       if (!iframe.contentWindow) return;
-      iframe.contentWindow.postMessage({ source: 'dz_gamecenter_host', type: type, payload: payload || {} }, '*');
+      iframe.contentWindow.postMessage({ source: 'dz_gamecenter_host', type: type, payload: payload || {} }, window.location.origin);
     }
 
     window.addEventListener('message', function (ev) {
-      if (ev.source !== iframe.contentWindow) return;
+      if (ev.origin !== window.location.origin || ev.source !== iframe.contentWindow) return;
       var msg = ev.data;
       if (!msg || msg.source !== 'angel_survivors_game') return;
 
@@ -94,17 +94,26 @@
         submittedForRun = true;
         var p = msg.payload || {};
         var submitData = {
-          v: 1,
+          v: 2,
           score: Math.round(Number(p.score) || 0),
           mode: String(p.mode || 'standard'),
           stage: String(p.stage || 'cathedral_yard'),
           char: String(p.char || 'seraphina'),
+          charStar: Math.round(Number(p.charStar) || 1),
           elapsed: Math.round(Number(p.elapsed) || 0),
           kills: Math.round(Number(p.kills) || 0),
           level: Math.round(Number(p.level) || 1),
           damage: Math.round(Number(p.damage) || 0),
           evolved: Math.round(Number(p.evolved) || 0),
           victory: p.victory ? 1 : 0,
+          bossHp: Math.round(Number(p.bossHp) || 0),
+          bossDmg: Math.round(Number(p.bossDmg) || 0),
+          bossSpawnAt: Math.round(Number(p.bossSpawnAt) || 0),
+          bossPhase2At: Math.round(Number(p.bossPhase2At) || 0),
+          bossKillAt: Math.round(Number(p.bossKillAt) || 0),
+          weapons: String(p.weapons || '').slice(0, 600),
+          timeline: String(p.timeline || '').slice(0, 2000),
+          sig: Math.round(Number(p.sig) || 0),
         };
         var title = p.victory ? '圣域凯旋 · 击败萨麦尔' : '战局结算';
         api.submit(activeRunInfo, submitData, title).then(function (res) {

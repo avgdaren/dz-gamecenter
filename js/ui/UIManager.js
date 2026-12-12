@@ -12,10 +12,21 @@ function formatTime(sec) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function renderIconHtml(item, className = 'ui-icon-img') {
-  const fallback = item?.icon || '✦';
-  if (item?.iconUrl) {
-    return `<img class="${className}" src="${item.iconUrl}" alt="${item.name || ''}" onerror="this.replaceWith(document.createTextNode('${fallback}'))" />`;
+  const fallback = escapeHtml(item?.icon || '✦');
+  const url = item?.iconUrl ? String(item.iconUrl) : '';
+  // 仅允许相对路径静态资源，禁止 javascript:/data: 等协议注入
+  if (url && /^\.\/assets\/[a-zA-Z0-9_./-]+(\?v=[0-9]+)?$/.test(url)) {
+    return `<img class="${escapeHtml(className)}" src="${escapeHtml(url)}" alt="${escapeHtml(item?.name || '')}" />`;
   }
   return fallback;
 }
@@ -253,7 +264,7 @@ export class UIManager {
 
     this.el.lobbyStigmaCount.textContent = `(${this.storage.data.equippedStigmata.length}/${MAX_EQUIPPED_STIGMATA})`;
     this.el.heroPortrait.innerHTML = char.portraitUrl
-      ? `<img src="${char.portraitUrl}" alt="${char.name}" />`
+      ? `<img src="${escapeHtml(char.portraitUrl)}" alt="${escapeHtml(char.name)}" />`
       : buildCharacterSvg(char);
     this.el.heroRoleTag.textContent = char.title;
     this.el.heroName.textContent = char.name;
@@ -441,7 +452,7 @@ export class UIManager {
 
   showUltimateCutin(character) {
     this.el.cutinPortrait.innerHTML = character.portraitUrl
-      ? `<img src="${character.portraitUrl}" alt="${character.name}" />`
+      ? `<img src="${escapeHtml(character.portraitUrl)}" alt="${escapeHtml(character.name)}" />`
       : buildCharacterSvg(character);
     this.el.cutinTitle.textContent = character.ultimate.name;
     this.el.cutinQuote.textContent = character.ultimate.quote;
@@ -706,11 +717,11 @@ export class UIManager {
         <div class="rank-left">
           <div class="rank-num">${idx + 1}</div>
           <div>
-            <strong>${r.username}</strong>
-            <div class="section-hint">${r.characterName} · ${r.stageName}</div>
+            <strong>${escapeHtml(r.username)}</strong>
+            <div class="section-hint">${escapeHtml(r.characterName)} · ${escapeHtml(r.stageName)}</div>
           </div>
         </div>
-        <div class="section-hint">${r.isPlatformRow ? `🏆 ${r.score.toLocaleString()} 分` : `⏱ ${formatTime(r.elapsed)} · 💀 ${r.kills} · 评级 ${r.rank}`}</div>
+        <div class="section-hint">${r.isPlatformRow ? `🏆 ${Number(r.score || 0).toLocaleString()} 分` : `⏱ ${formatTime(r.elapsed)} · 💀 ${Number(r.kills || 0)} · 评级 ${escapeHtml(r.rank)}`}</div>
       </div>
     `).join('');
   }
